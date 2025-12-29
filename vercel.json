@@ -3,5 +3,10 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "installCommand": "",
-  "email": "nathanamankwah@polarity-lab.com"
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

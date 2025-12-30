@@ -7,7 +7,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Nathan Amankwah - Developer, Researcher, Creative. Building at the intersection of technology and innovation.">
-  <link rel="canonical" href="https://nathanamankwah.com">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Nathan Amankwah</title>
   <style>
@@ -540,7 +539,7 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       opacity: 0.3;
-      margin-bottom: clamp(60px, 10vw, 120px);
+      margin-bottom: clamp(20px, 3vw, 40px);
     }
 
     .footer-links {
@@ -685,13 +684,10 @@
     <footer class="footer">
       <p class="footer-tagline" id="footer-tagline">your mountain is waiting.</p>
 
-      <div class="footer-links">
-        <button class="contact-trigger" id="contact-trigger" onclick="toggleContact()">let's connect</button>
-      </div>
-
-      <!-- Expanded contact section -->
-      <div class="contact-expanded" id="contact-expanded">
-        <div class="contact-content">
+      <div class="footer-links" style="flex-direction: column; align-items: center; gap: 15px;">
+        <p style="color: #fff; font-size: clamp(36px, 8vw, 80px); font-weight: 700; letter-spacing: -0.02em; line-height: 0.95; margin: 0; opacity: 0.7;">let's connect</p>
+        
+        <div class="contact-content" style="display: flex; flex-direction: column; align-items: center; gap: clamp(20px, 3vw, 30px);">
           <!-- Email contacts with descriptions -->
           <div class="contact-links">
             <button class="contact-link" data-contact="email" data-email="nathan.amankw@gmail.com" onclick="showContactInfo('email')">
@@ -700,15 +696,6 @@
                 <polyline points="22,6 12,13 2,6"/>
               </svg>
               email
-            </button>
-            <button class="contact-link" data-contact="polarity" data-email="nathan@polarity-lab.com" onclick="showContactInfo('polarity')">
-              <svg width="18" height="18" viewBox="0 0 100 100">
-                <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="currentColor" stroke-width="6" transform="rotate(-60 50 50)" opacity="0.8"/>
-                <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="currentColor" stroke-width="6" transform="rotate(60 50 50)" opacity="0.8"/>
-                <ellipse cx="50" cy="50" rx="40" ry="12" fill="none" stroke="currentColor" stroke-width="6" opacity="0.8"/>
-                <circle cx="50" cy="50" r="10" fill="currentColor"/>
-              </svg>
-              polarity
             </button>
           </div>
 
@@ -724,31 +711,16 @@
               </svg>
               github
             </a>
-            <a class="contact-link" href="https://www.linkedin.com/in/nathanamankwah" target="_blank">
+            <a class="contact-link" href="https://linkedin.com/in/nathan-amankwah-09217227b" target="_blank">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
               </svg>
               linkedin
             </a>
           </div>
-
-          <!-- Resume link -->
-          <div class="contact-links-social">
-            <a class="contact-link" href="resume november 26 pm geared?.pdf" target="_blank">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
-                <polyline points="10 9 9 9 8 9"/>
-              </svg>
-              resume
-            </a>
-          </div>
         </div>
       </div>
 
-      <p class="footer-copyright">uottawa '26</p>
     </footer>
   </div>
 
@@ -814,14 +786,6 @@
 
 Feel free to reach out if you'd like to work together, have a question, or just want to chat about technology, design, or anything else that interests you.`,
         email: 'nathan.amankw@gmail.com'
-      },
-      polarity: {
-        description: `The first time I built something that made me realize "oh, this works" was back when Polarity was running off paper and pencil. I had become suspicious of the way the brain connects information. I believed that information you engage with in relation to the same location or type of music is likely more closely related in the brain than information you don't, so I began keeping to-do and notes lists within every room in my home to see if patterns arose. It helped me get organized, but like all manual systems, it became too much to handle.
-
-Now Polarity listens, responds, and organizes what you say to engage with later. You talk to Polarity like you're thinking out loud. It captures what you say, organizes it into a knowledge graph (concepts, connections, tasks, ideas), and surfaces relevant information back when you need it. If you mention "zebrafish" today and "brain imaging" next week, Polarity connects them because they're part of the same conceptual territory. It's externalizing how the brain naturally organizes information so you can see the structure of your own thinking.
-
-Polarity feels effortless because to most accurately map the brain, it needs to feel like thoughts are just flowing. That conversational data reveals patterns in how the Default Mode Network organizes knowledge, which can eventually be correlated with actual brain imaging. The gap between internal understanding and external articulation closes when you can externalize cognitive patterns and see them. If you're interested in research collaboration, computational psychiatry, early access, or just want to talk about how we instrument cognition, reach out.`,
-        email: 'nathan@polarity-lab.com'
       }
     };
 

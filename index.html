@@ -423,14 +423,118 @@
     }
 
     .project-thumbnail img,
-    .project-thumbnail iframe {
+    .project-thumbnail iframe,
+    .project-thumbnail object {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
     .project-thumbnail iframe {
+      background: #0A0A0A;
+    }
+
+    /* Resume PDF iframe - allow interaction */
+    .resume-preview iframe {
+      pointer-events: auto;
+    }
+
+    /* Resume preview styling */
+    .resume-preview {
+      background: #0A0A0A;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-card {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .project-card:hover {
+      cursor: pointer;
+    }
+
+    /* Ensure resume card link is clickable */
+    .project-card[href*="Resume"] {
+      pointer-events: auto;
+    }
+
+    .project-card[href*="Resume"] * {
       pointer-events: none;
+    }
+
+    .resume-preview-content {
+      width: 100%;
+      max-width: 100%;
+      background: #0f0f0f;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      padding: 16px;
+      font-size: 10px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.8);
+      transform: scale(0.85);
+      transform-origin: top left;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .resume-header h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .resume-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 8px;
+      opacity: 0.6;
+      margin-bottom: 8px;
+    }
+
+    .resume-section {
+      margin-bottom: 8px;
+    }
+
+    .resume-section h5 {
+      font-size: 9px;
+      font-weight: 600;
+      color: #4ECDC4;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .resume-section p {
+      font-size: 8px;
+      margin: 2px 0;
+      opacity: 0.7;
+      line-height: 1.3;
+    }
+
+    .resume-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 7px;
+      opacity: 0.5;
+      color: #4ECDC4;
+    }
+
+    .resume-footer svg {
+      width: 12px;
+      height: 12px;
     }
 
     /* Polarity card special styling */
@@ -665,18 +769,18 @@
           </div>
         </a>
 
-        <!-- Project 2 -->
-        <a href="#" target="_blank" class="project-card">
-          <div class="project-thumbnail">
-            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #111;">
-              <span style="opacity: 0.3; font-size: 14px;">Project 2</span>
-            </div>
+        <!-- Resume -->
+        <div class="project-card">
+          <div class="project-thumbnail resume-preview">
+            <object data="Nathan_Amankwah_Resume.pdf#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" style="width: 100%; height: 100%; border: none; background: #0A0A0A;">
+              <iframe src="Nathan_Amankwah_Resume.pdf#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" style="width: 100%; height: 100%; border: none; background: #0A0A0A;"></iframe>
+            </object>
           </div>
           <div class="project-info">
-            <h3>project two</h3>
-            <p>your project description goes here</p>
+            <h3>resume</h3>
+            <p><a href="Nathan_Amankwah_Resume.pdf" target="_blank" style="color: inherit; text-decoration: underline; opacity: 0.7;">view full resume</a></p>
           </div>
-        </a>
+        </div>
       </div>
     </section>
 

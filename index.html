@@ -95,6 +95,71 @@
         radial-gradient(ellipse 45vw 30vh at 50% 80%, rgba(187, 143, 206, 0.02) 0%, transparent 50%);
     }
 
+    /* Shooting stars */
+    .shooting-stars {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, #fff, rgba(255,255,255,0.6), transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,0.9));
+      opacity: 0;
+      transform: rotate(-35deg);
+      animation: shoot linear infinite;
+    }
+
+    .shooting-star::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: 4px;
+      height: 4px;
+      margin-top: -2px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 8px 2px rgba(255,255,255,0.9);
+    }
+
+    @keyframes shoot {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+      }
+      8% { opacity: 1; }
+      55% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(-90vw, 63vh) rotate(-35deg);
+      }
+    }
+
+    /* Tint a few of the trails with the brand accents */
+    .shooting-star.teal-star { background: linear-gradient(90deg, #4ECDC4, rgba(78,205,196,0.5), transparent); filter: drop-shadow(0 0 6px rgba(78,205,196,0.9)); }
+    .shooting-star.teal-star::before { background: #4ECDC4; box-shadow: 0 0 8px 2px rgba(78,205,196,0.9); }
+    .shooting-star.coral-star { background: linear-gradient(90deg, #FFA07A, rgba(255,160,122,0.5), transparent); filter: drop-shadow(0 0 6px rgba(255,160,122,0.9)); }
+    .shooting-star.coral-star::before { background: #FFA07A; box-shadow: 0 0 8px 2px rgba(255,160,122,0.9); }
+    .shooting-star.purple-star { background: linear-gradient(90deg, #BB8FCE, rgba(187,143,206,0.5), transparent); filter: drop-shadow(0 0 6px rgba(187,143,206,0.9)); }
+    .shooting-star.purple-star::before { background: #BB8FCE; box-shadow: 0 0 8px 2px rgba(187,143,206,0.9); }
+
+    /* Star positioning & timing */
+    .shooting-star:nth-child(1)  { top: 5%;  left: 80%; animation-duration: 3.2s; animation-delay: 0s; }
+    .shooting-star:nth-child(2)  { top: 12%; left: 95%; animation-duration: 4.1s; animation-delay: 1.4s; }
+    .shooting-star:nth-child(3)  { top: 0%;  left: 60%; animation-duration: 3.7s; animation-delay: 2.9s; }
+    .shooting-star:nth-child(4)  { top: 20%; left: 88%; animation-duration: 4.6s; animation-delay: 4.2s; }
+    .shooting-star:nth-child(5)  { top: 8%;  left: 70%; animation-duration: 3.4s; animation-delay: 5.6s; }
+    .shooting-star:nth-child(6)  { top: 30%; left: 98%; animation-duration: 5.0s; animation-delay: 6.8s; }
+    .shooting-star:nth-child(7)  { top: 2%;  left: 45%; animation-duration: 4.3s; animation-delay: 8.1s; }
+    .shooting-star:nth-child(8)  { top: 16%; left: 78%; animation-duration: 3.9s; animation-delay: 9.4s; }
+
     /* Main content */
     .container {
       position: relative;
@@ -206,6 +271,27 @@
         opacity: 1;
         transform: translateY(0);
       }
+    }
+
+    /* Centered resume showcase */
+    .resume-center {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: clamp(80px, 12vw, 160px);
+    }
+
+    .resume-card {
+      width: 100%;
+      max-width: 520px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+
+    .resume-card .project-thumbnail {
+      aspect-ratio: 8.5 / 11;
     }
 
     /* Projects grid */
@@ -723,20 +809,37 @@
 <body>
   <div class="backdrop"></div>
 
-  <div class="container">
-    <!-- Header with newsletter -->
-    <header class="header">
-      <form class="newsletter-form" id="newsletter-form">
-        <span>stay updated with my journey</span>
-        <input type="email" name="email" placeholder="enter your email" required>
-        <button type="submit" aria-label="Subscribe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-      </form>
-      <p id="newsletter-message" class="form-message"></p>
-    </header>
+  <!-- Shooting stars -->
+  <div class="shooting-stars" aria-hidden="true">
+    <div class="shooting-star"></div>
+    <div class="shooting-star teal-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star coral-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star purple-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star teal-star"></div>
+  </div>
 
+  <div class="container">
     <!-- Hero -->
     <section class="hero">
       <h1>hi, I'm nathan</h1>
+    </section>
+
+    <!-- Resume: dead center -->
+    <section class="resume-center">
+      <div class="project-card resume-card">
+        <div class="project-thumbnail resume-preview">
+          <object data="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" style="width: 100%; height: 100%; border: none; background: #0A0A0A;">
+            <iframe src="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" style="width: 100%; height: 100%; border: none; background: #0A0A0A;"></iframe>
+          </object>
+        </div>
+        <div class="project-info">
+          <h3>resume</h3>
+          <p><a href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank" style="color: inherit; text-decoration: underline; opacity: 0.7;">view full resume</a></p>
+        </div>
+      </div>
     </section>
 
     <!-- Projects -->
@@ -752,19 +855,6 @@
             <p>AI exocortex - map your brain, know yourself</p>
           </div>
         </a>
-
-        <!-- Resume -->
-        <div class="project-card">
-          <div class="project-thumbnail resume-preview">
-            <object data="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" style="width: 100%; height: 100%; border: none; background: #0A0A0A;">
-              <iframe src="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" style="width: 100%; height: 100%; border: none; background: #0A0A0A;"></iframe>
-            </object>
-          </div>
-          <div class="project-info">
-            <h3>resume</h3>
-            <p><a href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank" style="color: inherit; text-decoration: underline; opacity: 0.7;">view full resume</a></p>
-          </div>
-        </div>
       </div>
     </section>
 

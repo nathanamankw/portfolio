@@ -95,8 +95,16 @@
         radial-gradient(ellipse 45vw 30vh at 50% 80%, rgba(187, 143, 206, 0.02) 0%, transparent 50%);
     }
 
-    /* Shooting stars + asteroids field */
-    .shooting-stars,
+    /* Canvas particle sky (3D starfield + meteors) */
+    #space {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .asteroids {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -104,76 +112,6 @@
       z-index: 0;
       overflow: hidden;
     }
-
-    /* --- Realistic white meteors --- */
-    .shooting-star {
-      --tilt: 35deg;
-      --dx: -82vw;
-      --dy: 57vh;
-      position: absolute;
-      width: 260px;
-      height: 1.5px;
-      background: linear-gradient(90deg,
-        rgba(255,255,255,0.95) 0%,
-        rgba(255,255,255,0.85) 4%,
-        rgba(255,255,255,0.35) 45%,
-        transparent 100%);
-      border-radius: 999px;
-      opacity: 0;
-      transform: translate(0, 0) rotate(var(--tilt));
-      animation: shoot linear infinite;
-      will-change: transform, opacity;
-    }
-
-    /* bright leading head with soft bloom */
-    .shooting-star::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: -1px;
-      width: 3px;
-      height: 3px;
-      margin-top: -1.5px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow:
-        0 0 8px 2px rgba(255,255,255,0.95),
-        0 0 16px 5px rgba(255,255,255,0.5),
-        0 0 30px 10px rgba(180,220,255,0.25);
-    }
-
-    /* Meteors appear briefly then rest — sporadic, like the real sky */
-    @keyframes shoot {
-      0%   { opacity: 0; transform: translate(0, 0) rotate(var(--tilt)) scaleX(0.35); }
-      2%   { opacity: 1; }
-      4%   { transform: translate(calc(var(--dx) * 0.12), calc(var(--dy) * 0.12)) rotate(var(--tilt)) scaleX(1); }
-      15%  { opacity: 1; }
-      19%  { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--tilt)) scaleX(1); }
-      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--tilt)) scaleX(1); }
-    }
-
-    /* angle variants for variety */
-    .shooting-star.shallow { --tilt: 25deg; --dx: -88vw; --dy: 41vh; }
-    .shooting-star.steep   { --tilt: 47deg; --dx: -66vw; --dy: 71vh; }
-    /* thin faint distant ones */
-    .shooting-star.faint   { height: 1px; width: 180px; opacity: 0; }
-    .shooting-star.faint::before { box-shadow: 0 0 5px 1px rgba(255,255,255,0.7); }
-
-    /* positioning + sporadic timing (long duration, short visible window) */
-    .shooting-star:nth-child(1)  { top: -4%; left: 62%; width: 300px; animation-duration: 6.5s;  animation-delay: 0.4s; }
-    .shooting-star:nth-child(2)  { top: 8%;  left: 88%; animation-duration: 8.2s;  animation-delay: 2.1s; }
-    .shooting-star:nth-child(3)  { top: 2%;  left: 74%; width: 220px; animation-duration: 7.1s;  animation-delay: 3.8s; }
-    .shooting-star:nth-child(4)  { top: 18%; left: 96%; animation-duration: 9.0s;  animation-delay: 5.2s; }
-    .shooting-star:nth-child(5)  { top: -2%; left: 48%; width: 240px; animation-duration: 6.8s;  animation-delay: 6.9s; }
-    .shooting-star:nth-child(6)  { top: 26%; left: 90%; animation-duration: 8.6s;  animation-delay: 8.3s; }
-    .shooting-star:nth-child(7)  { top: 6%;  left: 55%; width: 200px; animation-duration: 7.6s;  animation-delay: 10.1s; }
-    .shooting-star:nth-child(8)  { top: 12%; left: 80%; width: 320px; animation-duration: 8.9s;  animation-delay: 12.4s; }
-    .shooting-star:nth-child(9)  { top: 0%;  left: 40%; animation-duration: 7.3s;  animation-delay: 14.0s; }
-    .shooting-star:nth-child(10) { top: 22%; left: 70%; animation-duration: 9.4s;  animation-delay: 16.2s; }
-    .shooting-star:nth-child(11) { top: 4%;  left: 98%; width: 210px; animation-duration: 6.9s;  animation-delay: 18.5s; }
-    .shooting-star:nth-child(12) { top: 32%; left: 84%; animation-duration: 8.1s;  animation-delay: 20.3s; }
-    .shooting-star:nth-child(13) { top: -3%; left: 66%; animation-duration: 7.8s;  animation-delay: 22.6s; }
-    .shooting-star:nth-child(14) { top: 10%; left: 92%; width: 190px; animation-duration: 8.4s;  animation-delay: 24.9s; }
 
     /* --- Drifting asteroids --- */
     .asteroid {
@@ -382,20 +320,68 @@
     .resume-card {
       position: relative;
       z-index: 5;
-      width: 210px;
-      max-width: 60%;
+      width: 240px;
+      height: 240px;
+      max-width: 62%;
+      display: block;
+      text-decoration: none;
       opacity: 0;
       transform: translateY(20px);
       animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
     }
 
-    .resume-card .project-thumbnail {
-      aspect-ratio: 1 / 1;              /* square preview */
+    .resume-circle {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 0 0 6px rgba(10, 10, 10, 0.6),
+        0 0 46px rgba(180, 220, 255, 0.10),
+        0 12px 46px rgba(0, 0, 0, 0.55);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s;
     }
 
-    .resume-card .resume-preview img {
+    .resume-card:hover .resume-circle {
+      transform: scale(1.05);
+      box-shadow:
+        0 0 0 6px rgba(10, 10, 10, 0.6),
+        0 0 40px rgba(78, 205, 196, 0.45),
+        0 12px 46px rgba(0, 0, 0, 0.6);
+    }
+
+    .resume-circle img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: top center;      /* show the top of the page */
+      object-position: top center;      /* show Nathan's name at the top */
+      display: block;
+    }
+
+    /* "resume" text over the preview */
+    .resume-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: clamp(20px, 4vw, 30px);
+      background: linear-gradient(to top,
+        rgba(0,0,0,0.78) 0%,
+        rgba(0,0,0,0.35) 26%,
+        transparent 52%);
+      pointer-events: none;
+    }
+
+    .resume-overlay span {
+      font-weight: 700;
+      font-size: clamp(18px, 2.4vw, 24px);
+      letter-spacing: 0.01em;
+      color: #fff;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.7);
     }
 
     /* Orbit rings */
@@ -506,7 +492,7 @@
     /* Sizing down on small screens so orbits don't get clipped */
     @media (max-width: 620px) {
       .planet { width: 38px; height: 38px; }
-      .resume-card { width: 150px; }
+      .resume-card { width: 170px; height: 170px; }
     }
 
     /* Projects grid */
@@ -1024,23 +1010,180 @@
 <body>
   <div class="backdrop"></div>
 
-  <!-- Shooting stars -->
-  <div class="shooting-stars" aria-hidden="true">
-    <div class="shooting-star"></div>
-    <div class="shooting-star shallow"></div>
-    <div class="shooting-star"></div>
-    <div class="shooting-star steep"></div>
-    <div class="shooting-star faint"></div>
-    <div class="shooting-star"></div>
-    <div class="shooting-star shallow"></div>
-    <div class="shooting-star"></div>
-    <div class="shooting-star steep"></div>
-    <div class="shooting-star faint"></div>
-    <div class="shooting-star"></div>
-    <div class="shooting-star shallow"></div>
-    <div class="shooting-star"></div>
-    <div class="shooting-star faint"></div>
-  </div>
+  <!-- Particle sky: 3D starfield + physics-driven meteors -->
+  <canvas id="space" aria-hidden="true"></canvas>
+  <script>
+  (function () {
+    const canvas = document.getElementById('space');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let W = 0, H = 0, DPR = 1;
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.width = Math.floor(innerWidth * DPR);
+      H = canvas.height = Math.floor(innerHeight * DPR);
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Reusable soft round glow sprites (cheap volumetric look)
+    function makeGlow(r, g, b) {
+      const s = 64, c = document.createElement('canvas');
+      c.width = c.height = s;
+      const g2 = c.getContext('2d');
+      const grd = g2.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+      grd.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',1)');
+      grd.addColorStop(0.3, 'rgba(' + r + ',' + g + ',' + b + ',0.45)');
+      grd.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+      g2.fillStyle = grd; g2.fillRect(0, 0, s, s);
+      return c;
+    }
+    const glowWhite = makeGlow(255, 255, 255);
+    const glowBlue = makeGlow(190, 220, 255);
+    const glowWarm = makeGlow(255, 240, 210);
+
+    // --- 3D starfield (perspective flythrough) ---
+    const NUM = Math.max(90, Math.min(300, Math.floor((innerWidth * innerHeight) / 6000)));
+    const stars = [];
+    function newStar(far) {
+      return {
+        x: Math.random() * 2 - 1,
+        y: Math.random() * 2 - 1,
+        z: far ? 1 : Math.random(),
+        tw: Math.random() * Math.PI * 2,
+        tws: 0.6 + Math.random() * 1.8
+      };
+    }
+    for (let i = 0; i < NUM; i++) stars.push(newStar(false));
+
+    // gentle camera parallax from pointer
+    let camX = 0, camY = 0, tCamX = 0, tCamY = 0;
+    window.addEventListener('pointermove', function (e) {
+      tCamX = (e.clientX / innerWidth - 0.5);
+      tCamY = (e.clientY / innerHeight - 0.5);
+    }, { passive: true });
+
+    // --- meteors + particle trails (physics) ---
+    const meteors = [];
+    const parts = [];
+    let nextMeteor = 500;
+
+    function spawnMeteor() {
+      const z = 0.5 + Math.random() * 0.85;             // depth: bigger = closer
+      const speed = (0.16 + Math.random() * 0.13) * z;  // fraction of viewport / frame
+      const dir = (127 + Math.random() * 28) * Math.PI / 180; // down-left
+      meteors.push({
+        x: (0.32 + Math.random() * 0.78) * W,
+        y: (-0.1 + Math.random() * 0.25) * H,
+        vx: Math.cos(dir) * speed * H,
+        vy: Math.sin(dir) * speed * H,
+        z: z,
+        life: 0,
+        max: 1.0 + Math.random() * 0.8,
+        warm: Math.random() < 0.25
+      });
+    }
+
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const step = dt * 60;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+
+      camX += (tCamX - camX) * 0.04;
+      camY += (tCamY - camY) * 0.04;
+
+      // stars
+      for (const s of stars) {
+        if (!reduce) {
+          s.z -= dt * 0.055;
+          if (s.z <= 0.02) { const n = newStar(true); s.x = n.x; s.y = n.y; s.z = 1; s.tws = n.tws; s.tw = n.tw; }
+        }
+        const persp = 0.34 / s.z;
+        const px = W / 2 + (s.x + camX * 0.25) * persp * W * 0.5;
+        const py = H / 2 + (s.y + camY * 0.25) * persp * H * 0.5;
+        if (px < -20 || px > W + 20 || py < -20 || py > H + 20) continue;
+        const depth = 1 - s.z;
+        const size = (0.5 + depth * 2.4) * DPR;
+        const tw = 0.65 + 0.35 * Math.sin(s.tw + now * 0.001 * s.tws);
+        ctx.globalAlpha = Math.min(1, (0.22 + depth * 0.8) * tw);
+        const d = size * 6;
+        ctx.drawImage(glowWhite, px - d / 2, py - d / 2, d, d);
+      }
+
+      // meteor scheduling
+      if (!reduce) {
+        nextMeteor -= dt * 1000;
+        if (nextMeteor <= 0) {
+          spawnMeteor();
+          if (Math.random() < 0.25) spawnMeteor();
+          nextMeteor = 1100 + Math.random() * 2600;
+        }
+      }
+
+      // meteors
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.life += dt;
+        m.vy += 9 * DPR * step;      // slight gravity
+        m.vx *= 0.995; m.vy *= 0.995;
+        m.x += m.vx * step;
+        m.y += m.vy * step;
+
+        const fade = Math.max(0, 1 - m.life / m.max);
+        const emit = 2 + Math.floor(m.z * 4);
+        for (let k = 0; k < emit; k++) {
+          const t = k / emit;
+          parts.push({
+            x: m.x - m.vx * step * t,
+            y: m.y - m.vy * step * t,
+            vx: (Math.random() - 0.5) * 0.5 * DPR - m.vx * 0.015,
+            vy: (Math.random() - 0.5) * 0.5 * DPR - m.vy * 0.015,
+            life: 0,
+            max: 0.45 + Math.random() * 0.6,
+            size: (1 + Math.random() * 1.6) * m.z * DPR,
+            warm: m.warm && Math.random() < 0.5
+          });
+        }
+
+        // glowing head + bloom
+        const hs = (9 + m.z * 16) * DPR;
+        ctx.globalAlpha = fade;
+        ctx.drawImage(m.warm ? glowWarm : glowWhite, m.x - hs / 2, m.y - hs / 2, hs, hs);
+        ctx.globalAlpha = fade * 0.5;
+        ctx.drawImage(glowBlue, m.x - hs, m.y - hs, hs * 2, hs * 2);
+
+        if (m.life > m.max || m.x < -60 || m.y > H + 60 || m.x > W + 60) meteors.splice(i, 1);
+      }
+
+      // trail particles
+      if (parts.length > 1400) parts.splice(0, parts.length - 1400);
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.life += dt;
+        if (p.life >= p.max) { parts.splice(i, 1); continue; }
+        p.x += p.vx * step;
+        p.y += p.vy * step;
+        p.vx *= 0.95; p.vy *= 0.95;
+        const a = 1 - p.life / p.max;
+        const d = p.size * 7 * a + p.size;
+        ctx.globalAlpha = a * 0.85;
+        ctx.drawImage(p.warm ? glowWarm : glowWhite, p.x - d / 2, p.y - d / 2, d, d);
+      }
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
 
   <!-- Drifting asteroids -->
   <div class="asteroids" aria-hidden="true">
@@ -1117,14 +1260,11 @@
           </div>
         </div>
 
-        <!-- Sun = resume -->
-        <a class="project-card resume-card" href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank">
-          <div class="project-thumbnail resume-preview">
+        <!-- Sun = resume (circular) -->
+        <a class="resume-card" href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank" aria-label="View full resume">
+          <div class="resume-circle">
             <img src="resume-preview.png?v=1" alt="Nathan Amankwah resume preview" />
-          </div>
-          <div class="project-info">
-            <h3>resume</h3>
-            <p>view full resume</p>
+            <div class="resume-overlay"><span>resume</span></div>
           </div>
         </a>
       </div>

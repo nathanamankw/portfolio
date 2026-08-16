@@ -427,8 +427,6 @@
       height: clamp(40px, 5vw, 58px);
       pointer-events: auto;
       will-change: transform;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
     }
 
     .floater a {
@@ -492,42 +490,6 @@
     }
 
     .floater:hover .floater-label { opacity: 0.75; }
-
-    /* slow, free drifting paths */
-    .floater-1 { animation-name: drift1; animation-duration: 116s; }
-    .floater-2 { animation-name: drift2; animation-duration: 138s; }
-    .floater-3 { animation-name: drift3; animation-duration: 99s; }
-    .floater-4 { animation-name: drift4; animation-duration: 125s; }
-
-    @keyframes drift1 {
-      0%   { transform: translate(8vw, 26vh); }
-      22%  { transform: translate(24vw, 68vh); }
-      46%  { transform: translate(62vw, 82vh); }
-      70%  { transform: translate(84vw, 42vh); }
-      88%  { transform: translate(50vw, 14vh); }
-      100% { transform: translate(8vw, 26vh); }
-    }
-    @keyframes drift2 {
-      0%   { transform: translate(86vw, 18vh); }
-      25%  { transform: translate(58vw, 52vh); }
-      50%  { transform: translate(14vw, 44vh); }
-      74%  { transform: translate(34vw, 84vh); }
-      100% { transform: translate(86vw, 18vh); }
-    }
-    @keyframes drift3 {
-      0%   { transform: translate(18vw, 82vh); }
-      26%  { transform: translate(76vw, 72vh); }
-      52%  { transform: translate(90vw, 24vh); }
-      78%  { transform: translate(44vw, 30vh); }
-      100% { transform: translate(18vw, 82vh); }
-    }
-    @keyframes drift4 {
-      0%   { transform: translate(72vw, 86vh); }
-      30%  { transform: translate(28vw, 30vh); }
-      56%  { transform: translate(9vw, 62vh); }
-      82%  { transform: translate(56vw, 74vh); }
-      100% { transform: translate(72vw, 86vh); }
-    }
 
     /* Projects grid */
     .projects-section {
@@ -1410,6 +1372,99 @@ Feel free to reach out if you'd like to work together, have a question, or just 
         }
       }, 2000);
     }
+  </script>
+
+  <!-- Floating icons physics: drift + bounce off the resume and screen edges -->
+  <script>
+  (function () {
+    const els = Array.prototype.slice.call(document.querySelectorAll('.floater'));
+    if (!els.length) return;
+    const resumeEl = document.querySelector('.resume-card');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let W = innerWidth, H = innerHeight;
+
+    const items = els.map(function (el) {
+      const rad = (el.offsetWidth || 48) / 2;
+      const speed = reduce ? 0 : (24 + Math.random() * 26);   // px/s (slow)
+      const ang = Math.random() * Math.PI * 2;
+      return {
+        el: el,
+        rad: rad,
+        x: rad + Math.random() * (W - 2 * rad),
+        y: rad + Math.random() * (H - 2 * rad),
+        vx: Math.cos(ang) * speed,
+        vy: Math.sin(ang) * speed
+      };
+    });
+
+    function resumeRect() {
+      if (!resumeEl) return null;
+      const r = resumeEl.getBoundingClientRect();
+      if (!r.width) return null;
+      return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    }
+
+    // don't start on top of the resume
+    (function place() {
+      const R = resumeRect();
+      if (!R) return;
+      items.forEach(function (o) {
+        let n = 0;
+        while (n++ < 60 &&
+          o.x > R.left - o.rad && o.x < R.right + o.rad &&
+          o.y > R.top - o.rad && o.y < R.bottom + o.rad) {
+          o.x = o.rad + Math.random() * (W - 2 * o.rad);
+          o.y = o.rad + Math.random() * (H - 2 * o.rad);
+        }
+        o.el.style.transform = 'translate3d(' + (o.x - o.rad) + 'px,' + (o.y - o.rad) + 'px,0)';
+      });
+    })();
+
+    function resize() {
+      W = innerWidth; H = innerHeight;
+      items.forEach(function (o) { o.rad = (o.el.offsetWidth || 48) / 2; });
+    }
+    window.addEventListener('resize', resize);
+
+    if (reduce) return; // static placement, no motion
+
+    let last = performance.now();
+    function tick(now) {
+      let dt = (now - last) / 1000; last = now;
+      if (dt > 0.05) dt = 0.05;
+      const R = resumeRect();
+
+      for (const o of items) {
+        o.x += o.vx * dt;
+        o.y += o.vy * dt;
+
+        // screen edges
+        if (o.x < o.rad) { o.x = o.rad; o.vx = Math.abs(o.vx); }
+        else if (o.x > W - o.rad) { o.x = W - o.rad; o.vx = -Math.abs(o.vx); }
+        if (o.y < o.rad) { o.y = o.rad; o.vy = Math.abs(o.vy); }
+        else if (o.y > H - o.rad) { o.y = H - o.rad; o.vy = -Math.abs(o.vy); }
+
+        // bounce off the resume rectangle (expanded by the icon radius)
+        if (R) {
+          const exL = R.left - o.rad, exR = R.right + o.rad;
+          const exT = R.top - o.rad, exB = R.bottom + o.rad;
+          if (o.x > exL && o.x < exR && o.y > exT && o.y < exB) {
+            const dl = o.x - exL, dr = exR - o.x, dtp = o.y - exT, dbp = exB - o.y;
+            const m = Math.min(dl, dr, dtp, dbp);
+            if (m === dl) { o.x = exL; o.vx = -Math.abs(o.vx); }
+            else if (m === dr) { o.x = exR; o.vx = Math.abs(o.vx); }
+            else if (m === dtp) { o.y = exT; o.vy = -Math.abs(o.vy); }
+            else { o.y = exB; o.vy = Math.abs(o.vy); }
+          }
+        }
+
+        o.el.style.transform = 'translate3d(' + (o.x - o.rad) + 'px,' + (o.y - o.rad) + 'px,0)';
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
   </script>
 </body>
 </html>

@@ -1127,27 +1127,6 @@
       tCamY = (e.clientY / innerHeight - 0.5);
     }, { passive: true });
 
-    // --- meteors + particle trails (physics) ---
-    const meteors = [];
-    const parts = [];
-    let nextMeteor = 500;
-
-    function spawnMeteor() {
-      const z = 0.5 + Math.random() * 0.85;             // depth: bigger = closer
-      const speed = (0.045 + Math.random() * 0.04) * z; // fraction of viewport / frame (slow)
-      const dir = (127 + Math.random() * 28) * Math.PI / 180; // down-left
-      meteors.push({
-        x: (0.32 + Math.random() * 0.78) * W,
-        y: (-0.1 + Math.random() * 0.25) * H,
-        vx: Math.cos(dir) * speed * H,
-        vy: Math.sin(dir) * speed * H,
-        z: z,
-        life: 0,
-        max: 2.2 + Math.random() * 1.6,
-        warm: Math.random() < 0.25
-      });
-    }
-
     let last = performance.now();
     function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -1196,69 +1175,6 @@
         ctx.drawImage(o.sprite, -half, -half, o.size, o.size);
         ctx.restore();
       }
-      ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = 'lighter';
-
-      // meteor scheduling
-      if (!reduce) {
-        nextMeteor -= dt * 1000;
-        if (nextMeteor <= 0) {
-          spawnMeteor();
-          if (Math.random() < 0.25) spawnMeteor();
-          nextMeteor = 1100 + Math.random() * 2600;
-        }
-      }
-
-      // meteors
-      for (let i = meteors.length - 1; i >= 0; i--) {
-        const m = meteors[i];
-        m.life += dt;
-        m.vy += 3 * DPR * step;      // gentle gravity
-        m.vx *= 0.997; m.vy *= 0.997;
-        m.x += m.vx * step;
-        m.y += m.vy * step;
-
-        const fade = Math.max(0, 1 - m.life / m.max);
-        const emit = 2 + Math.floor(m.z * 4);
-        for (let k = 0; k < emit; k++) {
-          const t = k / emit;
-          parts.push({
-            x: m.x - m.vx * step * t,
-            y: m.y - m.vy * step * t,
-            vx: (Math.random() - 0.5) * 0.5 * DPR - m.vx * 0.015,
-            vy: (Math.random() - 0.5) * 0.5 * DPR - m.vy * 0.015,
-            life: 0,
-            max: 0.45 + Math.random() * 0.6,
-            size: (1 + Math.random() * 1.6) * m.z * DPR,
-            warm: m.warm && Math.random() < 0.5
-          });
-        }
-
-        // glowing head + bloom
-        const hs = (9 + m.z * 16) * DPR;
-        ctx.globalAlpha = fade;
-        ctx.drawImage(m.warm ? glowWarm : glowWhite, m.x - hs / 2, m.y - hs / 2, hs, hs);
-        ctx.globalAlpha = fade * 0.5;
-        ctx.drawImage(glowBlue, m.x - hs, m.y - hs, hs * 2, hs * 2);
-
-        if (m.life > m.max || m.x < -60 || m.y > H + 60 || m.x > W + 60) meteors.splice(i, 1);
-      }
-
-      // trail particles
-      if (parts.length > 1400) parts.splice(0, parts.length - 1400);
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i];
-        p.life += dt;
-        if (p.life >= p.max) { parts.splice(i, 1); continue; }
-        p.x += p.vx * step;
-        p.y += p.vy * step;
-        p.vx *= 0.95; p.vy *= 0.95;
-        const a = 1 - p.life / p.max;
-        const d = p.size * 7 * a + p.size;
-        ctx.globalAlpha = a * 0.85;
-        ctx.drawImage(p.warm ? glowWarm : glowWhite, p.x - d / 2, p.y - d / 2, d, d);
-      }
-
       ctx.globalAlpha = 1;
       requestAnimationFrame(frame);
     }

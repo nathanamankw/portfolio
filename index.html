@@ -105,55 +105,6 @@
       z-index: 0;
     }
 
-    .asteroids {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    /* --- Drifting asteroids --- */
-    .asteroid {
-      position: absolute;
-      background: radial-gradient(circle at 34% 28%, #767067, #45403a 52%, #221f1b 100%);
-      border-radius: 47% 53% 43% 57% / 55% 47% 53% 45%;
-      box-shadow:
-        inset -6px -5px 12px rgba(0,0,0,0.65),
-        inset 4px 4px 7px rgba(255,255,255,0.07),
-        0 0 14px rgba(0,0,0,0.5);
-      opacity: 0.6;
-      animation: drift linear infinite, tumble linear infinite;
-      will-change: transform;
-    }
-
-    /* craters */
-    .asteroid::before,
-    .asteroid::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle at 42% 36%, #35302b, #17140f);
-      box-shadow: inset 1.5px 1.5px 2px rgba(0,0,0,0.7);
-    }
-    .asteroid::before { width: 24%; height: 24%; top: 22%; left: 30%; }
-    .asteroid::after  { width: 15%; height: 15%; top: 56%; left: 60%; border-radius: 50%; }
-
-    @keyframes drift {
-      from { translate: 0 0; }
-      to   { translate: -118vw 16vh; }
-    }
-    @keyframes tumble {
-      from { rotate: 0deg; }
-      to   { rotate: 360deg; }
-    }
-
-    .asteroid:nth-child(1) { width: 52px; height: 46px; top: 14%; left: 105%; opacity: 0.65; animation-duration: 62s, 16s; animation-delay: 0s, 0s; }
-    .asteroid:nth-child(2) { width: 26px; height: 23px; top: 40%; left: 108%; opacity: 0.4;  animation-duration: 48s, 11s; animation-delay: -12s, 0s; }
-    .asteroid:nth-child(3) { width: 68px; height: 60px; top: 66%; left: 112%; opacity: 0.7;  animation-duration: 80s, 22s; animation-delay: -30s, 0s; }
-    .asteroid:nth-child(4) { width: 18px; height: 16px; top: 78%; left: 104%; opacity: 0.35; animation-duration: 40s, 9s;  animation-delay: -20s, 0s; }
-    .asteroid:nth-child(5) { width: 38px; height: 34px; top: 54%; left: 110%; opacity: 0.5;  animation-duration: 70s, 18s; animation-delay: -50s, 0s; }
-
     /* Main content — fills the viewport in one view */
     .container {
       position: relative;
@@ -1042,6 +993,119 @@
     const glowBlue = makeGlow(190, 220, 255);
     const glowWarm = makeGlow(255, 240, 210);
 
+    // --- Procedural, hyperreal asteroid sprite (baked lighting + craters) ---
+    // Light comes from the upper-left; everything is shaded consistently.
+    const LX = -0.62, LY = -0.5;
+    const LN = Math.hypot(LX, LY);
+    const lx = LX / LN, ly = LY / LN;   // normalized light direction
+
+    function makeAsteroid(seed) {
+      const S = 256;
+      const c = document.createElement('canvas');
+      c.width = c.height = S;
+      const g = c.getContext('2d');
+      const cx = S / 2, cy = S / 2, R = S * 0.37;
+      let st = (seed * 9301 + 49297) % 233280;
+      function rnd() { st = (st * 9301 + 49297) % 233280; return st / 233280; }
+
+      // 1) irregular rocky silhouette (smoothed through jittered points)
+      const N = 16, a0 = rnd() * 6.283, rad = [];
+      for (let i = 0; i < N; i++) rad.push(R * (0.78 + rnd() * 0.36));
+      function pt(i) { const a = a0 + (i % N) / N * 6.283, r = rad[(i % N + N) % N]; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }
+      function trace() {
+        const p0 = pt(0), pl = pt(N - 1);
+        g.moveTo((pl[0] + p0[0]) / 2, (pl[1] + p0[1]) / 2);
+        for (let i = 0; i < N; i++) { const a = pt(i), b = pt(i + 1); g.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+        g.closePath();
+      }
+
+      g.save();
+      g.beginPath(); trace(); g.clip();
+
+      // 2) spherical body shading (bright toward the light, dark terminator)
+      const grad = g.createRadialGradient(cx + lx * R * 0.55, cy + ly * R * 0.55, R * 0.05, cx, cy, R * 1.28);
+      grad.addColorStop(0.0, '#b9b1a5');
+      grad.addColorStop(0.45, '#867e73');
+      grad.addColorStop(0.78, '#48413a');
+      grad.addColorStop(1.0, '#1c1815');
+      g.fillStyle = grad; g.fillRect(0, 0, S, S);
+
+      // 3) fine surface speckle (grain / regolith)
+      for (let k = 0; k < 1100; k++) {
+        const a = rnd() * 6.283, rr = Math.sqrt(rnd()) * R * 1.05;
+        const xx = cx + Math.cos(a) * rr, yy = cy + Math.sin(a) * rr;
+        const v = rnd() < 0.5 ? 0 : 255;
+        g.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',' + (0.025 + rnd() * 0.05) + ')';
+        const d = 0.6 + rnd() * 1.7; g.fillRect(xx, yy, d, d);
+      }
+
+      // 4) craters — shadowed pit, lit far wall, raised rim highlight + cast shadow
+      const nc = 4 + Math.floor(rnd() * 4);
+      for (let k = 0; k < nc; k++) {
+        const a = rnd() * 6.283, rr = Math.sqrt(rnd()) * R * 0.8;
+        const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+        const cr = R * (0.07 + rnd() * 0.17);
+        g.save(); g.translate(px, py);
+        // pit shadow (deepest on the light-facing wall)
+        let cg = g.createRadialGradient(-lx * cr * 0.4, -ly * cr * 0.4, cr * 0.1, 0, 0, cr);
+        cg.addColorStop(0, 'rgba(0,0,0,0.62)');
+        cg.addColorStop(0.65, 'rgba(0,0,0,0.24)');
+        cg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = cg; g.beginPath(); g.arc(0, 0, cr, 0, 6.283); g.fill();
+        // lit far inner wall (opposite the light)
+        let hg = g.createRadialGradient(lx * cr * 0.55, ly * cr * 0.55, 0, lx * cr * 0.4, ly * cr * 0.4, cr);
+        hg.addColorStop(0, 'rgba(255,244,225,0.22)');
+        hg.addColorStop(0.85, 'rgba(255,244,225,0)');
+        g.fillStyle = hg; g.beginPath(); g.arc(0, 0, cr, 0, 6.283); g.fill();
+        // raised rim: bright on light side, dark on the far side
+        const dir = Math.atan2(-ly, -lx);
+        g.lineWidth = Math.max(1, cr * 0.16);
+        g.strokeStyle = 'rgba(255,250,238,0.16)';
+        g.beginPath(); g.arc(0, 0, cr * 0.96, dir - 1.2, dir + 1.2); g.stroke();
+        g.strokeStyle = 'rgba(0,0,0,0.32)';
+        g.beginPath(); g.arc(0, 0, cr * 0.96, dir + Math.PI - 1.0, dir + Math.PI + 1.0); g.stroke();
+        g.restore();
+      }
+
+      // 5) edge ambient occlusion — darkens the rim for roundness
+      const ao = g.createRadialGradient(cx, cy, R * 0.55, cx, cy, R * 1.12);
+      ao.addColorStop(0, 'rgba(0,0,0,0)');
+      ao.addColorStop(1, 'rgba(0,0,0,0.55)');
+      g.fillStyle = ao; g.fillRect(0, 0, S, S);
+      g.restore();
+
+      // 6) thin rim light on the illuminated edge
+      g.save();
+      g.beginPath(); trace(); g.clip();
+      g.lineWidth = R * 0.06;
+      g.strokeStyle = 'rgba(225,232,255,0.32)';
+      const la = Math.atan2(ly, lx) + Math.PI;
+      g.beginPath(); g.arc(cx, cy, R * 1.0, la - 1.05, la + 1.05); g.stroke();
+      g.restore();
+
+      return c;
+    }
+
+    // build a small set of asteroids drifting + slowly tumbling
+    const AST_N = reduce ? 3 : (innerWidth < 700 ? 4 : 6);
+    const asteroids = [];
+    for (let i = 0; i < AST_N; i++) {
+      const z = 0.35 + Math.random() * 0.85;                 // depth (near = bigger/faster)
+      const spd = (4 + Math.random() * 9) * z * DPR;         // px/sec (slow)
+      const a = Math.random() * 6.283;
+      asteroids.push({
+        sprite: makeAsteroid(Math.floor(Math.random() * 99999) + 1),
+        x: Math.random() * W,
+        y: Math.random() * H,
+        size: (46 + Math.random() * 66) * z * DPR,           // draw diameter
+        z: z,
+        rot: Math.random() * 6.283,
+        vr: (Math.random() * 2 - 1) * 0.05,                  // rad/sec (slow tumble)
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd
+      });
+    }
+
     // --- 3D starfield (perspective flythrough) ---
     const NUM = Math.max(90, Math.min(300, Math.floor((innerWidth * innerHeight) / 6000)));
     const stars = [];
@@ -1114,6 +1178,27 @@
         ctx.drawImage(glowWhite, px - d / 2, py - d / 2, d, d);
       }
 
+      // asteroids (opaque, shaded rocks — drawn over the stars)
+      ctx.globalCompositeOperation = 'source-over';
+      for (const o of asteroids) {
+        if (!reduce) {
+          o.x += o.vx * dt;
+          o.y += o.vy * dt;
+          o.rot += o.vr * dt;
+        }
+        const half = o.size / 2;
+        if (o.x < -half) o.x = W + half; else if (o.x > W + half) o.x = -half;
+        if (o.y < -half) o.y = H + half; else if (o.y > H + half) o.y = -half;
+        ctx.globalAlpha = 0.55 + o.z * 0.45;
+        ctx.save();
+        ctx.translate(o.x, o.y);
+        ctx.rotate(o.rot);
+        ctx.drawImage(o.sprite, -half, -half, o.size, o.size);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'lighter';
+
       // meteor scheduling
       if (!reduce) {
         nextMeteor -= dt * 1000;
@@ -1180,15 +1265,6 @@
     requestAnimationFrame(frame);
   })();
   </script>
-
-  <!-- Drifting asteroids -->
-  <div class="asteroids" aria-hidden="true">
-    <div class="asteroid"></div>
-    <div class="asteroid"></div>
-    <div class="asteroid"></div>
-    <div class="asteroid"></div>
-    <div class="asteroid"></div>
-  </div>
 
   <!-- Free-floating site icons drifting through space (clickable) -->
   <div class="floaters">

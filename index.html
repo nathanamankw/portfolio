@@ -95,8 +95,9 @@
         radial-gradient(ellipse 45vw 30vh at 50% 80%, rgba(187, 143, 206, 0.02) 0%, transparent 50%);
     }
 
-    /* Shooting stars */
-    .shooting-stars {
+    /* Shooting stars + asteroids field */
+    .shooting-stars,
+    .asteroids {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
       pointer-events: none;
@@ -104,61 +105,116 @@
       overflow: hidden;
     }
 
+    /* --- Realistic white meteors --- */
     .shooting-star {
+      --tilt: 35deg;
+      --dx: -82vw;
+      --dy: 57vh;
       position: absolute;
-      width: 120px;
-      height: 2px;
-      background: linear-gradient(90deg, #fff, rgba(255,255,255,0.6), transparent);
+      width: 260px;
+      height: 1.5px;
+      background: linear-gradient(90deg,
+        rgba(255,255,255,0.95) 0%,
+        rgba(255,255,255,0.85) 4%,
+        rgba(255,255,255,0.35) 45%,
+        transparent 100%);
       border-radius: 999px;
-      filter: drop-shadow(0 0 6px rgba(255,255,255,0.9));
       opacity: 0;
-      transform: rotate(-35deg);
+      transform: translate(0, 0) rotate(var(--tilt));
       animation: shoot linear infinite;
+      will-change: transform, opacity;
     }
 
+    /* bright leading head with soft bloom */
     .shooting-star::before {
       content: '';
       position: absolute;
       top: 50%;
-      right: 0;
-      width: 4px;
-      height: 4px;
-      margin-top: -2px;
+      left: -1px;
+      width: 3px;
+      height: 3px;
+      margin-top: -1.5px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 0 8px 2px rgba(255,255,255,0.9);
+      box-shadow:
+        0 0 8px 2px rgba(255,255,255,0.95),
+        0 0 16px 5px rgba(255,255,255,0.5),
+        0 0 30px 10px rgba(180,220,255,0.25);
     }
 
+    /* Meteors appear briefly then rest — sporadic, like the real sky */
     @keyframes shoot {
-      0% {
-        opacity: 0;
-        transform: translate(0, 0) rotate(-35deg);
-      }
-      8% { opacity: 1; }
-      55% { opacity: 1; }
-      100% {
-        opacity: 0;
-        transform: translate(-90vw, 63vh) rotate(-35deg);
-      }
+      0%   { opacity: 0; transform: translate(0, 0) rotate(var(--tilt)) scaleX(0.35); }
+      2%   { opacity: 1; }
+      4%   { transform: translate(calc(var(--dx) * 0.12), calc(var(--dy) * 0.12)) rotate(var(--tilt)) scaleX(1); }
+      15%  { opacity: 1; }
+      19%  { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--tilt)) scaleX(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--tilt)) scaleX(1); }
     }
 
-    /* Tint a few of the trails with the brand accents */
-    .shooting-star.teal-star { background: linear-gradient(90deg, #4ECDC4, rgba(78,205,196,0.5), transparent); filter: drop-shadow(0 0 6px rgba(78,205,196,0.9)); }
-    .shooting-star.teal-star::before { background: #4ECDC4; box-shadow: 0 0 8px 2px rgba(78,205,196,0.9); }
-    .shooting-star.coral-star { background: linear-gradient(90deg, #FFA07A, rgba(255,160,122,0.5), transparent); filter: drop-shadow(0 0 6px rgba(255,160,122,0.9)); }
-    .shooting-star.coral-star::before { background: #FFA07A; box-shadow: 0 0 8px 2px rgba(255,160,122,0.9); }
-    .shooting-star.purple-star { background: linear-gradient(90deg, #BB8FCE, rgba(187,143,206,0.5), transparent); filter: drop-shadow(0 0 6px rgba(187,143,206,0.9)); }
-    .shooting-star.purple-star::before { background: #BB8FCE; box-shadow: 0 0 8px 2px rgba(187,143,206,0.9); }
+    /* angle variants for variety */
+    .shooting-star.shallow { --tilt: 25deg; --dx: -88vw; --dy: 41vh; }
+    .shooting-star.steep   { --tilt: 47deg; --dx: -66vw; --dy: 71vh; }
+    /* thin faint distant ones */
+    .shooting-star.faint   { height: 1px; width: 180px; opacity: 0; }
+    .shooting-star.faint::before { box-shadow: 0 0 5px 1px rgba(255,255,255,0.7); }
 
-    /* Star positioning & timing */
-    .shooting-star:nth-child(1)  { top: 5%;  left: 80%; animation-duration: 3.2s; animation-delay: 0s; }
-    .shooting-star:nth-child(2)  { top: 12%; left: 95%; animation-duration: 4.1s; animation-delay: 1.4s; }
-    .shooting-star:nth-child(3)  { top: 0%;  left: 60%; animation-duration: 3.7s; animation-delay: 2.9s; }
-    .shooting-star:nth-child(4)  { top: 20%; left: 88%; animation-duration: 4.6s; animation-delay: 4.2s; }
-    .shooting-star:nth-child(5)  { top: 8%;  left: 70%; animation-duration: 3.4s; animation-delay: 5.6s; }
-    .shooting-star:nth-child(6)  { top: 30%; left: 98%; animation-duration: 5.0s; animation-delay: 6.8s; }
-    .shooting-star:nth-child(7)  { top: 2%;  left: 45%; animation-duration: 4.3s; animation-delay: 8.1s; }
-    .shooting-star:nth-child(8)  { top: 16%; left: 78%; animation-duration: 3.9s; animation-delay: 9.4s; }
+    /* positioning + sporadic timing (long duration, short visible window) */
+    .shooting-star:nth-child(1)  { top: -4%; left: 62%; width: 300px; animation-duration: 6.5s;  animation-delay: 0.4s; }
+    .shooting-star:nth-child(2)  { top: 8%;  left: 88%; animation-duration: 8.2s;  animation-delay: 2.1s; }
+    .shooting-star:nth-child(3)  { top: 2%;  left: 74%; width: 220px; animation-duration: 7.1s;  animation-delay: 3.8s; }
+    .shooting-star:nth-child(4)  { top: 18%; left: 96%; animation-duration: 9.0s;  animation-delay: 5.2s; }
+    .shooting-star:nth-child(5)  { top: -2%; left: 48%; width: 240px; animation-duration: 6.8s;  animation-delay: 6.9s; }
+    .shooting-star:nth-child(6)  { top: 26%; left: 90%; animation-duration: 8.6s;  animation-delay: 8.3s; }
+    .shooting-star:nth-child(7)  { top: 6%;  left: 55%; width: 200px; animation-duration: 7.6s;  animation-delay: 10.1s; }
+    .shooting-star:nth-child(8)  { top: 12%; left: 80%; width: 320px; animation-duration: 8.9s;  animation-delay: 12.4s; }
+    .shooting-star:nth-child(9)  { top: 0%;  left: 40%; animation-duration: 7.3s;  animation-delay: 14.0s; }
+    .shooting-star:nth-child(10) { top: 22%; left: 70%; animation-duration: 9.4s;  animation-delay: 16.2s; }
+    .shooting-star:nth-child(11) { top: 4%;  left: 98%; width: 210px; animation-duration: 6.9s;  animation-delay: 18.5s; }
+    .shooting-star:nth-child(12) { top: 32%; left: 84%; animation-duration: 8.1s;  animation-delay: 20.3s; }
+    .shooting-star:nth-child(13) { top: -3%; left: 66%; animation-duration: 7.8s;  animation-delay: 22.6s; }
+    .shooting-star:nth-child(14) { top: 10%; left: 92%; width: 190px; animation-duration: 8.4s;  animation-delay: 24.9s; }
+
+    /* --- Drifting asteroids --- */
+    .asteroid {
+      position: absolute;
+      background: radial-gradient(circle at 34% 28%, #767067, #45403a 52%, #221f1b 100%);
+      border-radius: 47% 53% 43% 57% / 55% 47% 53% 45%;
+      box-shadow:
+        inset -6px -5px 12px rgba(0,0,0,0.65),
+        inset 4px 4px 7px rgba(255,255,255,0.07),
+        0 0 14px rgba(0,0,0,0.5);
+      opacity: 0.6;
+      animation: drift linear infinite, tumble linear infinite;
+      will-change: transform;
+    }
+
+    /* craters */
+    .asteroid::before,
+    .asteroid::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 36%, #35302b, #17140f);
+      box-shadow: inset 1.5px 1.5px 2px rgba(0,0,0,0.7);
+    }
+    .asteroid::before { width: 24%; height: 24%; top: 22%; left: 30%; }
+    .asteroid::after  { width: 15%; height: 15%; top: 56%; left: 60%; border-radius: 50%; }
+
+    @keyframes drift {
+      from { translate: 0 0; }
+      to   { translate: -118vw 16vh; }
+    }
+    @keyframes tumble {
+      from { rotate: 0deg; }
+      to   { rotate: 360deg; }
+    }
+
+    .asteroid:nth-child(1) { width: 52px; height: 46px; top: 14%; left: 105%; opacity: 0.65; animation-duration: 62s, 16s; animation-delay: 0s, 0s; }
+    .asteroid:nth-child(2) { width: 26px; height: 23px; top: 40%; left: 108%; opacity: 0.4;  animation-duration: 48s, 11s; animation-delay: -12s, 0s; }
+    .asteroid:nth-child(3) { width: 68px; height: 60px; top: 66%; left: 112%; opacity: 0.7;  animation-duration: 80s, 22s; animation-delay: -30s, 0s; }
+    .asteroid:nth-child(4) { width: 18px; height: 16px; top: 78%; left: 104%; opacity: 0.35; animation-duration: 40s, 9s;  animation-delay: -20s, 0s; }
+    .asteroid:nth-child(5) { width: 38px; height: 34px; top: 54%; left: 110%; opacity: 0.5;  animation-duration: 70s, 18s; animation-delay: -50s, 0s; }
 
     /* Main content */
     .container {
@@ -305,24 +361,152 @@
       }
     }
 
-    /* Centered resume showcase */
+    /* Centered resume showcase + orbiting sites */
     .resume-center {
-      min-height: 55vh;
+      min-height: 78vh;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    /* Solar system: resume = sun, sites = planets */
+    .solar-system {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(620px, 92vw);
+      height: min(620px, 92vw);
+    }
+
     .resume-card {
-      width: 100%;
-      max-width: 340px;
+      position: relative;
+      z-index: 5;
+      width: 210px;
+      max-width: 60%;
       opacity: 0;
       transform: translateY(20px);
       animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
     }
 
     .resume-card .project-thumbnail {
-      aspect-ratio: 8.5 / 11;
+      aspect-ratio: 1 / 1;              /* square preview */
+    }
+
+    .resume-card .resume-preview img {
+      object-fit: cover;
+      object-position: top center;      /* show the top of the page */
+    }
+
+    /* Orbit rings */
+    .orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: orbit-spin linear infinite;
+    }
+
+    .orbit-1 { width: 46%;  height: 46%;  animation-duration: 18s; }
+    .orbit-2 { width: 66%;  height: 66%;  animation-duration: 27s; animation-direction: reverse; }
+    .orbit-3 { width: 85%;  height: 85%;  animation-duration: 38s; }
+    .orbit-4 { width: 100%; height: 100%; animation-duration: 52s; animation-direction: reverse; }
+
+    @keyframes orbit-spin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Planet = a site icon sitting on its ring */
+    .planet {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 48px;
+      height: 48px;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      animation: planet-upright linear infinite;
+      animation-duration: inherit;
+    }
+
+    .orbit-1 .planet { animation-duration: 18s; }
+    .orbit-2 .planet { animation-duration: 27s; animation-direction: reverse; }
+    .orbit-3 .planet { animation-duration: 38s; }
+    .orbit-4 .planet { animation-duration: 52s; animation-direction: reverse; }
+
+    /* keep the icon upright while its ring rotates */
+    @keyframes planet-upright {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(-360deg); }
+    }
+    .orbit-2 .planet, .orbit-4 .planet {
+      /* rings 2 & 4 spin in reverse, so counter-rotate the other way */
+    }
+
+    .planet a {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5), 0 0 0 4px rgba(10,10,10,0.6);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .planet a:hover {
+      transform: scale(1.18);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.6), 0 0 18px rgba(78,205,196,0.5), 0 0 0 4px rgba(10,10,10,0.6);
+    }
+
+    .planet img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Polarity logo reads on dark, not white */
+    .planet.dark a { background: #0A0A0A; }
+    .planet.dark img { object-fit: contain; padding: 6px; }
+
+    /* Temporary placeholder for the Hoist icon until its URL is set */
+    .planet.placeholder a {
+      background: linear-gradient(135deg, #4ECDC4, #2b8f88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: #0A0A0A;
+    }
+
+    .planet .planet-label {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: lowercase;
+      white-space: nowrap;
+      opacity: 0;
+      color: #fff;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .planet:hover .planet-label { opacity: 0.7; }
+
+    /* Sizing down on small screens so orbits don't get clipped */
+    @media (max-width: 620px) {
+      .planet { width: 38px; height: 38px; }
+      .resume-card { width: 150px; }
     }
 
     /* Projects grid */
@@ -843,13 +1027,28 @@
   <!-- Shooting stars -->
   <div class="shooting-stars" aria-hidden="true">
     <div class="shooting-star"></div>
-    <div class="shooting-star teal-star"></div>
+    <div class="shooting-star shallow"></div>
     <div class="shooting-star"></div>
-    <div class="shooting-star coral-star"></div>
+    <div class="shooting-star steep"></div>
+    <div class="shooting-star faint"></div>
     <div class="shooting-star"></div>
-    <div class="shooting-star purple-star"></div>
+    <div class="shooting-star shallow"></div>
     <div class="shooting-star"></div>
-    <div class="shooting-star teal-star"></div>
+    <div class="shooting-star steep"></div>
+    <div class="shooting-star faint"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star shallow"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star faint"></div>
+  </div>
+
+  <!-- Drifting asteroids -->
+  <div class="asteroids" aria-hidden="true">
+    <div class="asteroid"></div>
+    <div class="asteroid"></div>
+    <div class="asteroid"></div>
+    <div class="asteroid"></div>
+    <div class="asteroid"></div>
   </div>
 
   <div class="container">
@@ -859,12 +1058,11 @@
 
       <!-- Social icons -->
       <div class="social-icons">
-        <a class="social-icon" href="mailto:nathan.amankw@gmail.com" aria-label="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
+        <a class="social-icon" href="https://linkedin.com/in/nathan-amankwah-09217227b" target="_blank" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
           </svg>
-          <span>email</span>
+          <span>linkedin</span>
         </a>
         <a class="social-icon" href="https://github.com/nathanamankw" target="_blank" aria-label="GitHub">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -872,27 +1070,63 @@
           </svg>
           <span>github</span>
         </a>
-        <a class="social-icon" href="https://linkedin.com/in/nathan-amankwah-09217227b" target="_blank" aria-label="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+        <a class="social-icon" href="mailto:nathan.amankw@gmail.com" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
           </svg>
-          <span>linkedin</span>
+          <span>email</span>
         </a>
       </div>
     </section>
 
-    <!-- Resume: dead center -->
+    <!-- Resume: dead center, with orbiting sites -->
     <section class="resume-center">
-      <div class="project-card resume-card">
-        <div class="project-thumbnail resume-preview">
-          <object data="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" style="width: 100%; height: 100%; border: none; background: #0A0A0A;">
-            <iframe src="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" style="width: 100%; height: 100%; border: none; background: #0A0A0A;"></iframe>
-          </object>
+      <div class="solar-system">
+        <!-- Orbiting site "planets" -->
+        <div class="orbit orbit-1">
+          <div class="planet dark">
+            <a href="https://polarity-lab.com/" target="_blank" aria-label="Polarity">
+              <img src="polarity-logo.png?v=1" alt="Polarity" />
+            </a>
+            <span class="planet-label">polarity</span>
+          </div>
         </div>
-        <div class="project-info">
-          <h3>resume</h3>
-          <p><a href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank" style="color: inherit; text-decoration: underline; opacity: 0.7;">view full resume</a></p>
+        <div class="orbit orbit-2">
+          <div class="planet">
+            <a href="https://hoist.tech/" target="_blank" aria-label="Hoist">
+              <img src="icon-hoist.png" alt="Hoist" />
+            </a>
+            <span class="planet-label">hoist</span>
+          </div>
         </div>
+        <div class="orbit orbit-3">
+          <div class="planet">
+            <a href="https://www.uottawa.ca/" target="_blank" aria-label="University of Ottawa">
+              <img src="icon-uottawa.png" alt="University of Ottawa" />
+            </a>
+            <span class="planet-label">uottawa</span>
+          </div>
+        </div>
+        <div class="orbit orbit-4">
+          <div class="planet">
+            <a href="https://www.ashbury.ca/" target="_blank" aria-label="Ashbury College">
+              <img src="icon-ashbury.png" alt="Ashbury College" />
+            </a>
+            <span class="planet-label">ashbury</span>
+          </div>
+        </div>
+
+        <!-- Sun = resume -->
+        <a class="project-card resume-card" href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank">
+          <div class="project-thumbnail resume-preview">
+            <img src="resume-preview.png?v=1" alt="Nathan Amankwah resume preview" />
+          </div>
+          <div class="project-info">
+            <h3>resume</h3>
+            <p>view full resume</p>
+          </div>
+        </a>
       </div>
     </section>
   </div>

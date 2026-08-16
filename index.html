@@ -154,13 +154,17 @@
     .asteroid:nth-child(4) { width: 18px; height: 16px; top: 78%; left: 104%; opacity: 0.35; animation-duration: 40s, 9s;  animation-delay: -20s, 0s; }
     .asteroid:nth-child(5) { width: 38px; height: 34px; top: 54%; left: 110%; opacity: 0.5;  animation-duration: 70s, 18s; animation-delay: -50s, 0s; }
 
-    /* Main content */
+    /* Main content — fills the viewport in one view */
     .container {
       position: relative;
       z-index: 1;
       max-width: 1200px;
       margin: 0 auto;
-      padding: clamp(20px, 3vw, 40px) clamp(20px, 5vw, 60px) clamp(40px, 8vw, 100px);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(16px, 2.5vw, 32px) clamp(20px, 5vw, 60px) clamp(16px, 3vw, 36px);
     }
 
     /* Navigation / Header */
@@ -245,16 +249,17 @@
 
     /* Hero section */
     .hero {
-      margin-bottom: clamp(30px, 5vw, 60px);
+      flex: 0 0 auto;
+      margin-bottom: clamp(14px, 2.5vw, 28px);
       text-align: center;
     }
 
     .hero h1 {
       font-weight: 700;
-      font-size: clamp(36px, 8vw, 80px);
+      font-size: clamp(34px, 7vw, 72px);
       letter-spacing: -0.02em;
       line-height: 0.95;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       opacity: 0;
       transform: translateY(30px);
       animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -299,34 +304,63 @@
       }
     }
 
-    /* Centered resume showcase + orbiting sites */
+    /* Centered resume showcase + orbiting sites (fills the view below hero) */
     .resume-center {
-      min-height: 78vh;
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      perspective: 1150px;
+      perspective-origin: 50% 42%;
     }
 
-    /* Solar system: resume = sun, sites = planets */
+    /* Solar system: resume = sun, sites = planets on a tilted 3D plane */
     .solar-system {
+      --S: min(660px, 92vw, 62vh);
+      --tilt: 56deg;
       position: relative;
+      width: var(--S);
+      height: var(--S);
       display: flex;
       align-items: center;
       justify-content: center;
-      width: min(620px, 92vw);
-      height: min(620px, 92vw);
+      perspective: 1250px;
+      perspective-origin: 50% 44%;
     }
 
+    /* soft central glow to seat the composition */
+    .solar-system::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 62%; height: 62%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(120,170,255,0.10) 0%, rgba(120,170,255,0.04) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* the tilted 3D orbit plane, composited as one layer behind the sun */
+    .orbits {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* --- The Sun: circular resume, always in front of the orbit plane --- */
     .resume-card {
       position: relative;
-      z-index: 5;
-      width: 240px;
-      height: 240px;
-      max-width: 62%;
+      z-index: 2;
+      width: 38%;
+      height: 38%;
       display: block;
       text-decoration: none;
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(16px);
       animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
     }
 
@@ -337,20 +371,34 @@
       border-radius: 50%;
       overflow: hidden;
       background: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow:
-        0 0 0 6px rgba(10, 10, 10, 0.6),
-        0 0 46px rgba(180, 220, 255, 0.10),
-        0 12px 46px rgba(0, 0, 0, 0.55);
+        0 0 0 5px rgba(10, 10, 10, 0.6),
+        inset 0 0 30px rgba(0,0,0,0.15),
+        0 0 60px rgba(150, 200, 255, 0.18),
+        0 22px 60px rgba(0, 0, 0, 0.6);
       transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s;
     }
 
+    /* glossy spherical shading over the sun */
+    .resume-circle::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 26%, rgba(255,255,255,0.28), rgba(255,255,255,0) 42%),
+        radial-gradient(circle at 72% 82%, rgba(0,0,0,0.32), rgba(0,0,0,0) 55%);
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
     .resume-card:hover .resume-circle {
-      transform: scale(1.05);
+      transform: scale(1.06);
       box-shadow:
-        0 0 0 6px rgba(10, 10, 10, 0.6),
-        0 0 40px rgba(78, 205, 196, 0.45),
-        0 12px 46px rgba(0, 0, 0, 0.6);
+        0 0 0 5px rgba(10, 10, 10, 0.6),
+        0 0 50px rgba(78, 205, 196, 0.5),
+        0 22px 60px rgba(0, 0, 0, 0.65);
     }
 
     .resume-circle img {
@@ -368,86 +416,103 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: clamp(20px, 4vw, 30px);
+      padding-bottom: 16%;
       background: linear-gradient(to top,
         rgba(0,0,0,0.78) 0%,
-        rgba(0,0,0,0.35) 26%,
-        transparent 52%);
+        rgba(0,0,0,0.35) 24%,
+        transparent 50%);
       pointer-events: none;
     }
 
     .resume-overlay span {
       font-weight: 700;
-      font-size: clamp(18px, 2.4vw, 24px);
+      font-size: clamp(15px, 2.2vw, 22px);
       letter-spacing: 0.01em;
       color: #fff;
       text-shadow: 0 2px 14px rgba(0,0,0,0.7);
     }
 
-    /* Orbit rings */
+    /* --- Orbit rings on the tilted plane --- */
     .orbit {
       position: absolute;
       top: 50%;
       left: 50%;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 0 24px rgba(120, 170, 255, 0.04) inset;
+      transform: translate(-50%, -50%) rotateX(var(--tilt));
+      transform-style: preserve-3d;
       pointer-events: none;
       animation: orbit-spin linear infinite;
     }
 
-    .orbit-1 { width: 46%;  height: 46%;  animation-duration: 18s; }
-    .orbit-2 { width: 66%;  height: 66%;  animation-duration: 27s; animation-direction: reverse; }
-    .orbit-3 { width: 85%;  height: 85%;  animation-duration: 38s; }
-    .orbit-4 { width: 100%; height: 100%; animation-duration: 52s; animation-direction: reverse; }
+    .orbit-1 { width: 52%;  height: 52%;  animation-duration: 24s; animation-delay: 0s; }
+    .orbit-2 { width: 70%;  height: 70%;  animation-duration: 34s; animation-direction: reverse; animation-delay: -9s; }
+    .orbit-3 { width: 85%;  height: 85%;  animation-duration: 46s; animation-delay: -22s; }
+    .orbit-4 { width: 100%; height: 100%; animation-duration: 62s; animation-direction: reverse; animation-delay: -40s; }
 
     @keyframes orbit-spin {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to   { transform: translate(-50%, -50%) rotate(360deg); }
+      from { transform: translate(-50%, -50%) rotateX(var(--tilt)) rotateZ(0deg); }
+      to   { transform: translate(-50%, -50%) rotateX(var(--tilt)) rotateZ(360deg); }
     }
 
-    /* Planet = a site icon sitting on its ring */
+    /* Planet = a site icon riding its ring, kept upright & facing camera */
     .planet {
       position: absolute;
       top: 0;
       left: 50%;
-      width: 48px;
-      height: 48px;
-      transform: translate(-50%, -50%);
+      width: clamp(30px, 5.6vmin, 48px);
+      height: clamp(30px, 5.6vmin, 48px);
+      transform: translate(-50%, -50%) rotateX(calc(-1 * var(--tilt)));
+      transform-style: preserve-3d;
       pointer-events: auto;
-      animation: planet-upright linear infinite;
-      animation-duration: inherit;
+      animation: planet-face linear infinite;
     }
 
-    .orbit-1 .planet { animation-duration: 18s; }
-    .orbit-2 .planet { animation-duration: 27s; animation-direction: reverse; }
-    .orbit-3 .planet { animation-duration: 38s; }
-    .orbit-4 .planet { animation-duration: 52s; animation-direction: reverse; }
+    .orbit-1 .planet { animation-duration: 24s; animation-delay: 0s; }
+    .orbit-2 .planet { animation-duration: 34s; animation-direction: reverse; animation-delay: -9s; }
+    .orbit-3 .planet { animation-duration: 46s; animation-delay: -22s; }
+    .orbit-4 .planet { animation-duration: 62s; animation-direction: reverse; animation-delay: -40s; }
 
-    /* keep the icon upright while its ring rotates */
-    @keyframes planet-upright {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to   { transform: translate(-50%, -50%) rotate(-360deg); }
-    }
-    .orbit-2 .planet, .orbit-4 .planet {
-      /* rings 2 & 4 spin in reverse, so counter-rotate the other way */
+    @keyframes planet-face {
+      from { transform: translate(-50%, -50%) rotateZ(0deg) rotateX(calc(-1 * var(--tilt))); }
+      to   { transform: translate(-50%, -50%) rotateZ(-360deg) rotateX(calc(-1 * var(--tilt))); }
     }
 
     .planet a {
+      position: relative;
       display: block;
       width: 100%;
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
       background: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.5), 0 0 0 4px rgba(10,10,10,0.6);
+      box-shadow:
+        0 6px 18px rgba(0,0,0,0.6),
+        0 0 0 4px rgba(10,10,10,0.55),
+        inset 0 -4px 8px rgba(0,0,0,0.35),
+        inset 0 3px 6px rgba(255,255,255,0.25);
       transition: transform 0.3s, box-shadow 0.3s;
     }
 
+    /* glossy 3D orb shading */
+    .planet a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 26%, rgba(255,255,255,0.55), rgba(255,255,255,0) 40%),
+        radial-gradient(circle at 68% 80%, rgba(0,0,0,0.45), rgba(0,0,0,0) 55%);
+      pointer-events: none;
+    }
+
     .planet a:hover {
-      transform: scale(1.18);
-      box-shadow: 0 6px 22px rgba(0,0,0,0.6), 0 0 18px rgba(78,205,196,0.5), 0 0 0 4px rgba(10,10,10,0.6);
+      transform: scale(1.16);
+      box-shadow:
+        0 8px 24px rgba(0,0,0,0.65),
+        0 0 20px rgba(78,205,196,0.55),
+        0 0 0 4px rgba(10,10,10,0.55);
     }
 
     .planet img {
@@ -457,24 +522,12 @@
       display: block;
     }
 
-    /* Polarity logo reads on dark, not white */
-    .planet.dark a { background: #0A0A0A; }
-    .planet.dark img { object-fit: contain; padding: 6px; }
-
-    /* Temporary placeholder for the Hoist icon until its URL is set */
-    .planet.placeholder a {
-      background: linear-gradient(135deg, #4ECDC4, #2b8f88);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 20px;
-      color: #0A0A0A;
-    }
+    /* Polarity "P" already sits on black — fill the orb */
+    .planet.polarity-p a { background: #0A0A0A; }
 
     .planet .planet-label {
       position: absolute;
-      top: 52px;
+      top: calc(100% + 6px);
       left: 50%;
       transform: translateX(-50%);
       font-size: 10px;
@@ -488,12 +541,6 @@
     }
 
     .planet:hover .planet-label { opacity: 0.7; }
-
-    /* Sizing down on small screens so orbits don't get clipped */
-    @media (max-width: 620px) {
-      .planet { width: 38px; height: 38px; }
-      .resume-card { width: 170px; height: 170px; }
-    }
 
     /* Projects grid */
     .projects-section {
@@ -1226,11 +1273,13 @@
     <!-- Resume: dead center, with orbiting sites -->
     <section class="resume-center">
       <div class="solar-system">
+        <!-- Tilted 3D orbit plane (behind the sun) -->
+        <div class="orbits">
         <!-- Orbiting site "planets" -->
         <div class="orbit orbit-1">
-          <div class="planet dark">
+          <div class="planet polarity-p">
             <a href="https://polarity-lab.com/" target="_blank" aria-label="Polarity">
-              <img src="polarity-logo.png?v=1" alt="Polarity" />
+              <img src="polarity-p.png?v=1" alt="Polarity" />
             </a>
             <span class="planet-label">polarity</span>
           </div>
@@ -1259,6 +1308,7 @@
             <span class="planet-label">ashbury</span>
           </div>
         </div>
+        </div><!-- /.orbits -->
 
         <!-- Sun = resume (circular) -->
         <a class="resume-card" href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank" aria-label="View full resume">

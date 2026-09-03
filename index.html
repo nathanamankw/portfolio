@@ -147,13 +147,28 @@
       gap: 40px;
     }
 
+    .headline-block {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 1.8vw, 26px);
+      max-width: min(720px, 68vw);
+    }
+
     .headline {
       font-weight: 800;
-      font-size: clamp(46px, 10.5vw, 150px);
-      line-height: 0.9;
+      font-size: clamp(42px, 8.4vw, 118px);
+      line-height: 0.92;
       letter-spacing: -0.045em;
       color: var(--cream);
-      max-width: 12ch;
+    }
+
+    .subhead {
+      font-size: clamp(15px, 1.5vw, 20px);
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: 0;
+      color: var(--muted);
+      max-width: 48ch;
     }
 
     .read {
@@ -291,12 +306,12 @@
 
       <nav class="institutions" aria-label="Institutions">
         <a href="https://www.uottawa.ca/" target="_blank" rel="noopener">University&nbsp;of&nbsp;Ottawa</a>
-        <a href="https://www.ashbury.ca/" target="_blank" rel="noopener">Ashbury</a>
+        <a href="https://hoist.tech/" target="_blank" rel="noopener">HOIST</a>
         <a href="https://polarity-lab.com/" target="_blank" rel="noopener">Polarity</a>
       </nav>
 
       <nav class="site-nav" aria-label="Site">
-        <a class="pill" href="https://www.linkedin.com/in/nathan-amankwah-09217227b" target="_blank" rel="noopener">Writing</a>
+        <a class="pill" href="https://github.com/nathanamankw" target="_blank" rel="noopener">Work</a>
         <a class="pill" href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank" rel="noopener">CV</a>
       </nav>
     </header>
@@ -304,7 +319,10 @@
     <!-- Center headline -->
     <main class="main">
       <div class="headline-row">
-        <h1 class="headline">Build what matters.</h1>
+        <div class="headline-block">
+          <h1 class="headline">I turn problems into solutions.</h1>
+          <p class="subhead">A consultant's perspective, a builder's hands &mdash; I see the problem from an angle most engineers don't, then build the solution myself.</p>
+        </div>
         <a class="read" href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank" rel="noopener">Read</a>
       </div>
     </main>

@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0e1520">
   <meta name="description" content="Nathan Amankwah — solutions, data science, and AI. Ottawa.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="preload" as="image" href="hero.jpg?v=2" fetchpriority="high">
   <title>Nathan Amankwah</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,10 +57,13 @@
       inset: 0;
       z-index: -2;
       background-color: var(--ink);
-      background-image: url('hero.jpg?v=1');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      /* full photo on top; tiny inlined blur underneath shows instantly */
+      background-image:
+        url('hero.jpg?v=2'),
+        url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAACCgAwAEAAAAAQAAABUAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIABUAIAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAGr6nzvoOnk6SjFSMrK2pbTk6SjQPW//9oACAEBAAEFAor3FxSplTIVBzSRpAiDtopQ5opVlVuWFNC1JTmpqWp//9oACAEDEQE/AZQiiMU6f//aAAgBAhEBPwGMyXcWOn//2gAIAQEABj8C1Dql+j6lVL9p5IU+pdXx76Or/8QAMxABAAMAAgICAgIDAQEAAAILAREAITFBUWFxgZGhscHw0RDh8SAwQFBgcICQoLDA0OD/2gAIAQEAAT8haAadxfyrO6JPDy1dF4CgpDHeICm5tOLGxmbFyiwtX//aAAwDAQACEQMRAAAQyndO/8QAMxEBAQEAAwABAgUFAQEAAQEJAQARITEQQVFhIHHwkYGhsdHB4fEwQFBgcICQoLDA0OD/2gAIAQMRAT8Q7lv7hZf/2gAIAQIRAT8QcyROrgqTf//aAAgBAQABPxB33lB/mxyc5eFxI4pYsxKJNeaBKCPVJJEa9R4aml6CcPqbK/sv81NJIHl1vVNmgh8v3ZZtVXb/AP/Z');
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat, no-repeat;
       filter: brightness(1.18) saturate(1.06);
     }
 

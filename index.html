@@ -48,22 +48,14 @@
       isolation: isolate;
     }
 
-    /* SVG placeholder (shows until a hero photo is present) */
-    .backdrop {
-      position: absolute;
-      inset: 0;
-      z-index: -3;
-      background: var(--ink);
-    }
-    .backdrop svg { width: 100%; height: 100%; display: block; }
-
     /* Hero photo — drop a file named hero.jpg in this folder to use it.
-       Uses a background layer so a slow/failed load never wipes the hero;
-       the SVG placeholder simply shows through underneath. */
+       Rendered as a background layer over a solid dark base, so while the
+       image loads the hero is simply dark (never a placeholder scene). */
     .hero-photo {
       position: absolute;
       inset: 0;
       z-index: -2;
+      background-color: var(--ink);
       background-image: url('hero.jpg?v=1');
       background-size: cover;
       background-position: center;
@@ -270,47 +262,6 @@
 <body>
   <div class="stage">
 
-    <!-- Atmospheric landscape placeholder — replace .backdrop with your own photo -->
-    <div class="backdrop" aria-hidden="true">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"  stop-color="#0b1220"/>
-            <stop offset="45%" stop-color="#16202f"/>
-            <stop offset="78%" stop-color="#33323c"/>
-            <stop offset="100%" stop-color="#4a3c39"/>
-          </linearGradient>
-          <radialGradient id="sun" cx="72%" cy="72%" r="42%">
-            <stop offset="0%"  stop-color="#caa27a" stop-opacity="0.55"/>
-            <stop offset="35%" stop-color="#8a6f5e" stop-opacity="0.25"/>
-            <stop offset="100%" stop-color="#8a6f5e" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#26303f"/>
-            <stop offset="100%" stop-color="#0c1119"/>
-          </linearGradient>
-        </defs>
-
-        <rect width="1440" height="900" fill="url(#sky)"/>
-        <rect width="1440" height="900" fill="url(#sun)"/>
-
-        <!-- distant ridgelines, fading into fog -->
-        <path d="M0 560 L180 500 L360 545 L560 470 L760 520 L980 455 L1200 510 L1440 470 L1440 640 L0 640 Z" fill="#2b3646" opacity="0.55"/>
-        <path d="M0 600 L240 545 L470 590 L700 520 L960 585 L1200 540 L1440 595 L1440 700 L0 700 Z" fill="#222c3a" opacity="0.7"/>
-        <path d="M0 655 L260 610 L520 660 L820 585 L1120 655 L1440 615 L1440 760 L0 760 Z" fill="#182231" opacity="0.85"/>
-        <!-- near hill -->
-        <path d="M0 720 L320 665 L640 720 L1000 650 L1440 715 L1440 900 L0 900 Z" fill="#0f1826"/>
-
-        <!-- lake -->
-        <rect y="740" width="1440" height="160" fill="url(#water)"/>
-        <g fill="#3a4557" opacity="0.35">
-          <rect x="120" y="770" width="380" height="2"/>
-          <rect x="300" y="800" width="520" height="2"/>
-          <rect x="740" y="785" width="440" height="2"/>
-          <rect x="980" y="820" width="360" height="2"/>
-        </g>
-      </svg>
-    </div>
     <div class="hero-photo" aria-hidden="true"></div>
     <div class="scrim" aria-hidden="true"></div>
 

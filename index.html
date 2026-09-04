@@ -55,7 +55,7 @@
     .hero-photo {
       position: absolute;
       inset: 0;
-      z-index: -3;
+      z-index: -2;
       background-color: var(--ink);
       /* full photo on top; tiny inlined blur underneath shows instantly */
       background-image:
@@ -67,13 +67,6 @@
       filter: brightness(1.18) saturate(1.06);
     }
 
-    /* Live water layer painted over the photo (waterfall + lake ripples) */
-    #water {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-    }
 
     /* legibility scrims: darker toward the bottom-left where the type sits */
     .scrim {
@@ -278,7 +271,6 @@
   <div class="stage">
 
     <div class="hero-photo" aria-hidden="true"></div>
-    <canvas id="water" aria-hidden="true"></canvas>
     <div class="scrim" aria-hidden="true"></div>
 
     <!-- Top bar -->
@@ -311,106 +303,5 @@
 
   </div>
 
-  <!-- Live scene: gently rippling lake + a light breeze through the greenery -->
-  <script>
-  (function () {
-    const canvas = document.getElementById('water');
-    if (!canvas || !canvas.getContext) return;
-    const ctx = canvas.getContext('2d');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const IMG_W = 2400, IMG_H = 1706;
-    // regions as fractions of the photo
-    const LAKE = { topf: 0.648, botf: 0.86 };            // rippling water band
-    const GRASS = { x0f: 0.0, x1f: 0.36, y0f: 0.80, y1f: 1.0 }; // foreground greenery
-
-    let W, H, DPR, scale, offX, offY;
-    function cover() {
-      scale = Math.max(W / IMG_W, H / IMG_H);
-      offX = (W - IMG_W * scale) / 2;
-      offY = (H - IMG_H * scale) / 2;
-    }
-    function resize() {
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.width = Math.floor(innerWidth * DPR);
-      H = canvas.height = Math.floor(innerHeight * DPR);
-      canvas.style.width = innerWidth + 'px';
-      canvas.style.height = innerHeight + 'px';
-      cover();
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    const my = fy => offY + fy * IMG_H * scale;
-    const mx = fx => offX + fx * IMG_W * scale;
-
-    // Pre-adjust the photo once to match the CSS filter, then sample from it.
-    let src = null;
-    const img = new Image();
-    img.onload = function () {
-      const c = document.createElement('canvas');
-      c.width = IMG_W; c.height = IMG_H;
-      const g = c.getContext('2d');
-      g.filter = 'brightness(1.18) saturate(1.06)';
-      g.drawImage(img, 0, 0, IMG_W, IMG_H);
-      g.filter = 'none';
-      src = c;
-    };
-    img.src = 'hero.jpg?v=2';
-
-    const smooth = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
-    let t = 0, last = performance.now();
-
-    function rippleLake() {
-      const yTop = my(LAKE.topf), yBot = my(LAKE.botf), band = yBot - yTop;
-      const strip = 3 * DPR;
-      const dispW = IMG_W * scale;
-      const peak = 3.2 * DPR;
-      for (let Y = yTop; Y < yBot; Y += strip) {
-        const f = (Y - yTop) / band;                    // 0 top .. 1 bottom
-        // seamless: fade amplitude to 0 at both edges; a touch stronger nearer the shore
-        const edge = Math.min(smooth(f / 0.12), smooth((1 - f) / 0.18));
-        const amp = peak * edge * (0.5 + f * 0.7);
-        const dx = Math.sin(Y * 0.020 / DPR + t * 0.85) * amp * 0.6
-                 + Math.sin(Y * 0.047 / DPR - t * 1.25) * amp * 0.4;
-        const sy = (Y - offY) / scale;
-        ctx.drawImage(src, 0, sy, IMG_W, strip / scale + 1, offX + dx, Y, dispW, strip + 1);
-      }
-    }
-
-    function breezeGrass() {
-      const gx = mx(GRASS.x0f), gy0 = my(GRASS.y0f), gy1 = my(GRASS.y1f);
-      const gw = (GRASS.x1f - GRASS.x0f) * IMG_W * scale;
-      const sx = GRASS.x0f * IMG_W, sw = (GRASS.x1f - GRASS.x0f) * IMG_W;
-      const strip = 3 * DPR, tall = gy1 - gy0;
-      // a slow gust envelope so the breeze swells and eases
-      const gust = 0.6 + 0.4 * Math.sin(t * 0.5);
-      for (let Y = gy0; Y < gy1; Y += strip) {
-        const hf = (gy1 - Y) / tall;                    // 0 at roots .. 1 at tips
-        const sway = hf * hf * gust *
-          (Math.sin(t * 1.3 + Y * 0.012 / DPR) * 4.5 * DPR + Math.sin(t * 2.1) * 2 * DPR);
-        const topFade = smooth((Y - gy0) / (tall * 0.22)); // hide the top seam
-        const sy = (Y - offY) / scale;
-        ctx.globalAlpha = topFade;
-        ctx.drawImage(src, sx, sy, sw, strip / scale + 1, gx + sway, Y, gw, strip + 1);
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function frame(now) {
-      let dt = (now - last) / 1000; last = now;
-      if (dt > 0.05) dt = 0.05;
-      t += dt;
-      ctx.clearRect(0, 0, W, H);
-      if (src) {
-        if (reduce) { requestAnimationFrame(frame); return; }
-        rippleLake();
-        breezeGrass();
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  })();
-  </script>
 </body>
 </html>

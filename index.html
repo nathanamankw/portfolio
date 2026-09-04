@@ -55,7 +55,7 @@
     .hero-photo {
       position: absolute;
       inset: 0;
-      z-index: -2;
+      z-index: -3;
       background-color: var(--ink);
       /* full photo on top; tiny inlined blur underneath shows instantly */
       background-image:
@@ -65,6 +65,14 @@
       background-position: center, center;
       background-repeat: no-repeat, no-repeat;
       filter: brightness(1.18) saturate(1.06);
+    }
+
+    /* Live water layer painted over the photo (waterfall + lake ripples) */
+    #water {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
     }
 
     /* legibility scrims: darker toward the bottom-left where the type sits */
@@ -89,13 +97,16 @@
     }
 
     .brand {
-      font-size: 14px;
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+      font-size: clamp(26px, 2.7vw, 36px);
       font-weight: 500;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.04em;
+      line-height: 1;
       color: var(--cream);
       text-decoration: none;
       white-space: nowrap;
       justify-self: start;
+      transition: opacity 0.25s;
     }
     .brand:hover { opacity: 0.8; }
 
@@ -267,11 +278,12 @@
   <div class="stage">
 
     <div class="hero-photo" aria-hidden="true"></div>
+    <canvas id="water" aria-hidden="true"></canvas>
     <div class="scrim" aria-hidden="true"></div>
 
     <!-- Top bar -->
     <header class="topbar">
-      <a class="brand" href="/">nathan amankwah</a>
+      <a class="brand" href="/" aria-label="Nathan Amankwah">NA</a>
 
       <nav class="institutions" aria-label="Institutions">
         <a href="https://www.uottawa.ca/en" target="_blank" rel="noopener">University&nbsp;of&nbsp;Ottawa</a>
@@ -298,5 +310,216 @@
     </main>
 
   </div>
+
+  <!-- Live water: a cascade through the central valley + rippling, reflecting lake -->
+  <script>
+  (function () {
+    const canvas = document.getElementById('water');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // hero.jpg intrinsic size (so we can follow its object-fit: cover crop)
+    const IMG_W = 2400, IMG_H = 1706;
+
+    // Anchors expressed as fractions of the PHOTO, so the water always lands
+    // on the real valley/lake no matter how the photo is cropped.
+    const A = {
+      colXf: 0.492,     // centre of the cascade
+      topYf: 0.470,     // where water leaves the glacier
+      waterYf: 0.640,   // lake surface at the centre
+      lakeBotYf: 0.905, // bottom of animated lake (foreground rocks below this)
+      halfTopf: 0.010,  // half-width at top   (fraction of image width)
+      halfBotf: 0.028   // half-width at lake
+    };
+
+    let W, H, DPR, scale, offX, offY;
+    function cover() {
+      scale = Math.max(W / IMG_W, H / IMG_H);
+      offX = (W - IMG_W * scale) / 2;
+      offY = (H - IMG_H * scale) / 2;
+    }
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.width = Math.floor(innerWidth * DPR);
+      H = canvas.height = Math.floor(innerHeight * DPR);
+      canvas.style.width = innerWidth + 'px';
+      canvas.style.height = innerHeight + 'px';
+      cover();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const mx = fx => offX + fx * IMG_W * scale;
+    const my = fy => offY + fy * IMG_H * scale;
+    const ms = fr => fr * IMG_W * scale;               // image-width fraction -> px
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const halfAt = t => ms(lerp(A.halfTopf, A.halfBotf, t)); // t: 0 top .. 1 lake
+
+    function glow(r, g, b) {
+      const s = 64, c = document.createElement('canvas'); c.width = c.height = s;
+      const gc = c.getContext('2d');
+      const gr = gc.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+      gr.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',0.9)');
+      gr.addColorStop(0.4, 'rgba(' + r + ',' + g + ',' + b + ',0.32)');
+      gr.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+      gc.fillStyle = gr; gc.fillRect(0, 0, s, s);
+      return c;
+    }
+    const foam = glow(238, 246, 255);
+
+    const drops = [], splash = [], mist = [];
+
+    function spawnDrop() {
+      const x = mx(A.colXf) + (Math.random() * 2 - 1) * halfAt(0);
+      drops.push({
+        x, x0: x,
+        y: my(A.topYf) + Math.random() * 6 * DPR,
+        vy: (50 + Math.random() * 70) * DPR * scale,
+        vx: (Math.random() - 0.5) * 6 * DPR,
+        w: (0.7 + Math.random() * 1.3) * DPR,
+        a: 0.22 + Math.random() * 0.45
+      });
+    }
+
+    let t = 0, last = performance.now();
+    const grav = 820;
+
+    function drawBody() {
+      const cx = mx(A.colXf), yT = my(A.topYf), yB = my(A.waterYf);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx - halfAt(0), yT);
+      ctx.lineTo(cx + halfAt(0), yT);
+      ctx.lineTo(cx + halfAt(1), yB);
+      ctx.lineTo(cx - halfAt(1), yB);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(0, yT, 0, yB);
+      g.addColorStop(0, 'rgba(228,240,255,0.06)');
+      g.addColorStop(0.55, 'rgba(222,236,255,0.12)');
+      g.addColorStop(1, 'rgba(236,246,255,0.20)');
+      ctx.fillStyle = g; ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLake() {
+      const yTop = my(A.waterYf), yBot = my(A.lakeBotYf), cx = mx(A.colXf);
+      // wavering reflection of the falls
+      for (let i = 0; i < 28; i++) {
+        const ft = i / 28;
+        const yy = lerp(yTop, yBot, ft);
+        const wob = Math.sin(t * 2.0 + ft * 9) * (5 + ft * 20) * DPR;
+        const half = lerp(halfAt(1) * 0.7, halfAt(1) * 1.9, ft);
+        ctx.globalAlpha = 0.14 * (1 - ft);
+        ctx.fillStyle = 'rgba(233,243,255,1)';
+        ctx.fillRect(cx - half + wob, yy, half * 2, 1.6 * DPR);
+      }
+      ctx.globalAlpha = 1;
+      // moving surface glints across the whole lake
+      for (let i = 0; i < 18; i++) {
+        const ft = i / 18;
+        const yy = lerp(yTop + 5 * DPR, yBot, ft);
+        const amp = (1.0 + ft * 2.4) * DPR;
+        const speed = 0.5 + ft * 0.8;
+        ctx.globalAlpha = 0.045 + 0.05 * (1 - ft);
+        ctx.strokeStyle = 'rgba(240,247,255,1)';
+        ctx.lineWidth = 1 * DPR;
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 16 * DPR) {
+          const yy2 = yy + Math.sin(x * 0.011 / DPR + t * speed + ft * 5) * amp;
+          x === 0 ? ctx.moveTo(x, yy2) : ctx.lineTo(x, yy2);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function frame(now) {
+      let dt = (now - last) / 1000; last = now;
+      if (dt > 0.05) dt = 0.05;
+      t += dt;
+      ctx.clearRect(0, 0, W, H);
+
+      drawLake();
+      drawBody();
+
+      if (!reduce) {
+        const n = Math.max(8, Math.round(22 * (W / 1600)));
+        for (let i = 0; i < n; i++) spawnDrop();
+      }
+
+      ctx.lineCap = 'round';
+      const yTop = my(A.topYf), yWater = my(A.waterYf);
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const d = drops[i];
+        d.vy += grav * DPR * scale * dt;
+        d.y += d.vy * dt;
+        const prog = Math.max(0, Math.min(1, (d.y - yTop) / (yWater - yTop)));
+        d.x = d.x0 + (d.x0 - mx(A.colXf)) * prog * 0.6 + d.vx * prog;
+
+        const len = Math.min(24 * DPR, d.vy * dt * 1.5);
+        ctx.strokeStyle = 'rgba(240,247,255,' + d.a + ')';
+        ctx.lineWidth = d.w;
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x - d.vx * dt, d.y - len);
+        ctx.stroke();
+
+        if (d.y >= yWater) {
+          for (let k = 0; k < 2; k++) splash.push({
+            x: d.x, y: yWater,
+            vx: (Math.random() - 0.5) * 110 * DPR,
+            vy: -(35 + Math.random() * 120) * DPR,
+            life: 0, max: 0.35 + Math.random() * 0.5, r: (1 + Math.random() * 1.6) * DPR
+          });
+          if (Math.random() < 0.22) mist.push({
+            x: d.x + (Math.random() - 0.5) * halfAt(1),
+            y: yWater - Math.random() * 10 * DPR,
+            vy: -(8 + Math.random() * 20) * DPR,
+            vx: (Math.random() - 0.5) * 12 * DPR,
+            life: 0, max: 1.1 + Math.random() * 1.2, r: (14 + Math.random() * 24) * DPR
+          });
+          drops.splice(i, 1);
+        }
+      }
+
+      ctx.globalCompositeOperation = 'lighter';
+      const baseHalf = halfAt(1);
+      for (let i = 0; i < 8; i++) {
+        const fx = mx(A.colXf) + (Math.random() - 0.5) * baseHalf * 2.2;
+        const s = (16 + Math.random() * 20) * DPR;
+        ctx.globalAlpha = 0.08 + Math.random() * 0.08;
+        ctx.drawImage(foam, fx - s/2, yWater - s * 0.5, s, s);
+      }
+      ctx.globalAlpha = 1;
+
+      for (let i = splash.length - 1; i >= 0; i--) {
+        const s = splash[i];
+        s.life += dt; if (s.life >= s.max) { splash.splice(i, 1); continue; }
+        s.vy += grav * 0.6 * DPR * dt;
+        s.x += s.vx * dt; s.y += s.vy * dt;
+        ctx.globalAlpha = (1 - s.life / s.max) * 0.45;
+        const d2 = s.r * 4;
+        ctx.drawImage(foam, s.x - d2/2, s.y - d2/2, d2, d2);
+      }
+      for (let i = mist.length - 1; i >= 0; i--) {
+        const m = mist[i];
+        m.life += dt; if (m.life >= m.max) { mist.splice(i, 1); continue; }
+        m.x += m.vx * dt; m.y += m.vy * dt; m.vy *= 0.99;
+        ctx.globalAlpha = Math.sin((m.life / m.max) * Math.PI) * 0.12;
+        const d3 = m.r * (1 + m.life * 0.6) * 2;
+        ctx.drawImage(foam, m.x - d3/2, m.y - d3/2, d3, d3);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+
+      if (splash.length > 1200) splash.splice(0, splash.length - 1200);
+      if (mist.length > 400) mist.splice(0, mist.length - 400);
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
 </body>
 </html>

@@ -356,79 +356,112 @@
     const lerp = (a, b, t) => a + (b - a) * t;
     const halfAt = t => ms(lerp(A.halfTopf, A.halfBotf, t)); // t: 0 top .. 1 lake
 
-    function glow(r, g, b) {
+    // soft, low-peak sprite for mist (source-over, never additive)
+    function softSprite(r, g, b, peak) {
       const s = 64, c = document.createElement('canvas'); c.width = c.height = s;
       const gc = c.getContext('2d');
       const gr = gc.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
-      gr.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',0.9)');
-      gr.addColorStop(0.4, 'rgba(' + r + ',' + g + ',' + b + ',0.32)');
+      gr.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',' + peak + ')');
+      gr.addColorStop(0.5, 'rgba(' + r + ',' + g + ',' + b + ',' + (peak * 0.3) + ')');
       gr.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
       gc.fillStyle = gr; gc.fillRect(0, 0, s, s);
       return c;
     }
-    const foam = glow(238, 246, 255);
+    // cool dusk-matched water tones (not pure white)
+    const mistSprite = softSprite(205, 220, 232, 0.5);
 
-    const drops = [], splash = [], mist = [];
+    const drops = [], mist = [], rings = [];
+    let ringTimer = 0;
 
     function spawnDrop() {
       const x = mx(A.colXf) + (Math.random() * 2 - 1) * halfAt(0);
       drops.push({
         x, x0: x,
-        y: my(A.topYf) + Math.random() * 6 * DPR,
-        vy: (50 + Math.random() * 70) * DPR * scale,
-        vx: (Math.random() - 0.5) * 6 * DPR,
-        w: (0.7 + Math.random() * 1.3) * DPR,
-        a: 0.22 + Math.random() * 0.45
+        phase: Math.random() * 6.28,
+        y: my(A.topYf) + Math.random() * 8 * DPR,
+        vy: (46 + Math.random() * 60) * DPR * scale,
+        vx: (Math.random() - 0.5) * 5 * DPR,
+        w: (0.6 + Math.random() * 1.1) * DPR,
+        a: 0.10 + Math.random() * 0.20
       });
     }
 
     let t = 0, last = performance.now();
-    const grav = 820;
+    const grav = 760;
 
+    // Translucent falls body — thin at the glacier, feathering wider toward the
+    // lake; low opacity so the mountain reads through it (glacial meltwater).
     function drawBody() {
       const cx = mx(A.colXf), yT = my(A.topYf), yB = my(A.waterYf);
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(cx - halfAt(0), yT);
-      ctx.lineTo(cx + halfAt(0), yT);
-      ctx.lineTo(cx + halfAt(1), yB);
-      ctx.lineTo(cx - halfAt(1), yB);
-      ctx.closePath();
-      const g = ctx.createLinearGradient(0, yT, 0, yB);
-      g.addColorStop(0, 'rgba(228,240,255,0.06)');
-      g.addColorStop(0.55, 'rgba(222,236,255,0.12)');
-      g.addColorStop(1, 'rgba(236,246,255,0.20)');
-      ctx.fillStyle = g; ctx.fill();
-      ctx.restore();
+      for (let pass = 0; pass < 2; pass++) {
+        const spread = pass === 0 ? 1 : 1.9;   // second pass = soft outer haze
+        const alpha = pass === 0 ? 0.10 : 0.05;
+        ctx.beginPath();
+        ctx.moveTo(cx - halfAt(0) * spread, yT);
+        ctx.lineTo(cx + halfAt(0) * spread, yT);
+        ctx.lineTo(cx + halfAt(1) * spread, yB);
+        ctx.lineTo(cx - halfAt(1) * spread, yB);
+        ctx.closePath();
+        const g = ctx.createLinearGradient(0, yT, 0, yB);
+        g.addColorStop(0, 'rgba(206,220,232,0)');
+        g.addColorStop(0.25, 'rgba(210,224,235,' + (alpha * 0.7) + ')');
+        g.addColorStop(1, 'rgba(220,232,242,' + alpha + ')');
+        ctx.fillStyle = g; ctx.fill();
+      }
     }
 
-    function drawLake() {
-      const yTop = my(A.waterYf), yBot = my(A.lakeBotYf), cx = mx(A.colXf);
-      // wavering reflection of the falls
-      for (let i = 0; i < 28; i++) {
-        const ft = i / 28;
-        const yy = lerp(yTop, yBot, ft);
-        const wob = Math.sin(t * 2.0 + ft * 9) * (5 + ft * 20) * DPR;
-        const half = lerp(halfAt(1) * 0.7, halfAt(1) * 1.9, ft);
-        ctx.globalAlpha = 0.14 * (1 - ft);
-        ctx.fillStyle = 'rgba(233,243,255,1)';
-        ctx.fillRect(cx - half + wob, yy, half * 2, 1.6 * DPR);
-      }
-      ctx.globalAlpha = 1;
-      // moving surface glints across the whole lake
+    // Faint wavering reflection just below the impact, fading quickly.
+    function drawReflection() {
+      const yTop = my(A.waterYf), cx = mx(A.colXf);
+      const reflLen = (my(A.lakeBotYf) - yTop) * 0.5;
       for (let i = 0; i < 18; i++) {
         const ft = i / 18;
-        const yy = lerp(yTop + 5 * DPR, yBot, ft);
-        const amp = (1.0 + ft * 2.4) * DPR;
-        const speed = 0.5 + ft * 0.8;
-        ctx.globalAlpha = 0.045 + 0.05 * (1 - ft);
-        ctx.strokeStyle = 'rgba(240,247,255,1)';
-        ctx.lineWidth = 1 * DPR;
+        const yy = yTop + ft * reflLen;
+        const wob = Math.sin(t * 1.8 + ft * 7) * (3 + ft * 12) * DPR;
+        const half = halfAt(1) * (0.6 + ft * 0.9);
+        ctx.globalAlpha = 0.05 * (1 - ft);
+        ctx.fillStyle = 'rgba(214,226,236,1)';
+        ctx.fillRect(cx - half + wob, yy, half * 2, 1.4 * DPR);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // Subtle surface movement across the lake.
+    function drawGlints() {
+      const yTop = my(A.waterYf), yBot = my(A.lakeBotYf);
+      ctx.strokeStyle = 'rgba(226,236,244,1)';
+      ctx.lineWidth = 1 * DPR;
+      for (let i = 0; i < 16; i++) {
+        const ft = i / 16;
+        const yy = lerp(yTop + 6 * DPR, yBot, ft);
+        const amp = (0.8 + ft * 2.0) * DPR;
+        const speed = 0.45 + ft * 0.7;
+        ctx.globalAlpha = 0.03 + 0.035 * (1 - ft);
         ctx.beginPath();
-        for (let x = 0; x <= W; x += 16 * DPR) {
-          const yy2 = yy + Math.sin(x * 0.011 / DPR + t * speed + ft * 5) * amp;
+        for (let x = 0; x <= W; x += 18 * DPR) {
+          const yy2 = yy + Math.sin(x * 0.010 / DPR + t * speed + ft * 5) * amp;
           x === 0 ? ctx.moveTo(x, yy2) : ctx.lineTo(x, yy2);
         }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // Concentric ripples radiating from where the falls meet the lake.
+    function drawRings() {
+      const cy = my(A.waterYf), cx = mx(A.colXf);
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const r = rings[i];
+        r.life += 1 / 60;
+        const p = r.life / r.max;
+        if (p >= 1) { rings.splice(i, 1); continue; }
+        const rx = ms(0.01) + p * ms(0.10);
+        const ry = rx * 0.16;
+        ctx.globalAlpha = 0.14 * (1 - p);
+        ctx.strokeStyle = 'rgba(224,234,242,1)';
+        ctx.lineWidth = 1.2 * DPR;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + ry * 0.6, rx, ry, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
@@ -440,14 +473,20 @@
       t += dt;
       ctx.clearRect(0, 0, W, H);
 
-      drawLake();
+      // lake first (behind the falls), then the cascade, then mist
+      drawReflection();
+      drawRings();
+      drawGlints();
       drawBody();
 
       if (!reduce) {
-        const n = Math.max(8, Math.round(22 * (W / 1600)));
+        const n = Math.max(6, Math.round(16 * (W / 1600)));
         for (let i = 0; i < n; i++) spawnDrop();
+        ringTimer -= dt;
+        if (ringTimer <= 0) { rings.push({ life: 0, max: 2.4 }); ringTimer = 0.5 + Math.random() * 0.5; }
       }
 
+      // fine translucent strands (the water texture)
       ctx.lineCap = 'round';
       const yTop = my(A.topYf), yWater = my(A.waterYf);
       for (let i = drops.length - 1; i >= 0; i--) {
@@ -455,66 +494,42 @@
         d.vy += grav * DPR * scale * dt;
         d.y += d.vy * dt;
         const prog = Math.max(0, Math.min(1, (d.y - yTop) / (yWater - yTop)));
-        d.x = d.x0 + (d.x0 - mx(A.colXf)) * prog * 0.6 + d.vx * prog;
+        // gentle sway + outward spread so it isn't a ruler-straight column
+        const sway = Math.sin(t * 2 + d.phase + prog * 4) * 3 * DPR * prog;
+        d.x = d.x0 + (d.x0 - mx(A.colXf)) * prog * 0.5 + d.vx * prog + sway;
 
-        const len = Math.min(24 * DPR, d.vy * dt * 1.5);
-        ctx.strokeStyle = 'rgba(240,247,255,' + d.a + ')';
+        const len = Math.min(20 * DPR, d.vy * dt * 1.4);
+        ctx.strokeStyle = 'rgba(222,233,242,' + d.a + ')';
         ctx.lineWidth = d.w;
         ctx.beginPath();
         ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x - d.vx * dt, d.y - len);
+        ctx.lineTo(d.x - d.vx * dt * 0.5, d.y - len);
         ctx.stroke();
 
         if (d.y >= yWater) {
-          for (let k = 0; k < 2; k++) splash.push({
-            x: d.x, y: yWater,
-            vx: (Math.random() - 0.5) * 110 * DPR,
-            vy: -(35 + Math.random() * 120) * DPR,
-            life: 0, max: 0.35 + Math.random() * 0.5, r: (1 + Math.random() * 1.6) * DPR
-          });
-          if (Math.random() < 0.22) mist.push({
+          if (Math.random() < 0.5) mist.push({
             x: d.x + (Math.random() - 0.5) * halfAt(1),
-            y: yWater - Math.random() * 10 * DPR,
-            vy: -(8 + Math.random() * 20) * DPR,
-            vx: (Math.random() - 0.5) * 12 * DPR,
-            life: 0, max: 1.1 + Math.random() * 1.2, r: (14 + Math.random() * 24) * DPR
+            y: yWater - Math.random() * 6 * DPR,
+            vy: -(6 + Math.random() * 16) * DPR,
+            vx: (Math.random() - 0.5) * 10 * DPR,
+            life: 0, max: 1.3 + Math.random() * 1.3, r: (14 + Math.random() * 22) * DPR
           });
           drops.splice(i, 1);
         }
       }
 
-      ctx.globalCompositeOperation = 'lighter';
-      const baseHalf = halfAt(1);
-      for (let i = 0; i < 8; i++) {
-        const fx = mx(A.colXf) + (Math.random() - 0.5) * baseHalf * 2.2;
-        const s = (16 + Math.random() * 20) * DPR;
-        ctx.globalAlpha = 0.08 + Math.random() * 0.08;
-        ctx.drawImage(foam, fx - s/2, yWater - s * 0.5, s, s);
-      }
-      ctx.globalAlpha = 1;
-
-      for (let i = splash.length - 1; i >= 0; i--) {
-        const s = splash[i];
-        s.life += dt; if (s.life >= s.max) { splash.splice(i, 1); continue; }
-        s.vy += grav * 0.6 * DPR * dt;
-        s.x += s.vx * dt; s.y += s.vy * dt;
-        ctx.globalAlpha = (1 - s.life / s.max) * 0.45;
-        const d2 = s.r * 4;
-        ctx.drawImage(foam, s.x - d2/2, s.y - d2/2, d2, d2);
-      }
+      // soft mist rising at the base, blending into the lake
       for (let i = mist.length - 1; i >= 0; i--) {
         const m = mist[i];
         m.life += dt; if (m.life >= m.max) { mist.splice(i, 1); continue; }
-        m.x += m.vx * dt; m.y += m.vy * dt; m.vy *= 0.99;
-        ctx.globalAlpha = Math.sin((m.life / m.max) * Math.PI) * 0.12;
-        const d3 = m.r * (1 + m.life * 0.6) * 2;
-        ctx.drawImage(foam, m.x - d3/2, m.y - d3/2, d3, d3);
+        m.x += m.vx * dt; m.y += m.vy * dt; m.vy *= 0.985;
+        ctx.globalAlpha = Math.sin((m.life / m.max) * Math.PI) * 0.09;
+        const d3 = m.r * (1 + m.life * 0.7) * 2;
+        ctx.drawImage(mistSprite, m.x - d3/2, m.y - d3/2, d3, d3);
       }
       ctx.globalAlpha = 1;
-      ctx.globalCompositeOperation = 'source-over';
 
-      if (splash.length > 1200) splash.splice(0, splash.length - 1200);
-      if (mist.length > 400) mist.splice(0, mist.length - 400);
+      if (mist.length > 500) mist.splice(0, mist.length - 500);
 
       requestAnimationFrame(frame);
     }

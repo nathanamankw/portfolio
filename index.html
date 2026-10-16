@@ -3,305 +3,244 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0e1520">
-  <meta name="description" content="Nathan Amankwah — solutions, data science, and AI. Ottawa.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-  <link rel="preload" as="image" href="hero.jpg?v=2" fetchpriority="high">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Nathan Amankwah — documentation, website, memoir.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
   <title>Nathan Amankwah</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <!-- Bodoni Moda: a high-contrast Didone, the closest free match to the Vogue masthead -->
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --ink: #0e1520;          /* deep base behind the photo */
-      --cream: #f4f0e6;        /* headline / primary text */
-      --muted: rgba(244,240,230,0.72);
-      --faint: rgba(244,240,230,0.5);
-      --line: rgba(244,240,230,0.28);
-      --glass: rgba(20,26,36,0.35);
-      --glass-line: rgba(244,240,230,0.35);
-      --pad: clamp(18px, 3.2vw, 40px);
+      --bg: #000000;
+      --ink: #ffffff;
+      --sub: rgba(255,255,255,0.55);
+      --pad: clamp(20px, 4vw, 56px);
     }
 
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-      background: var(--ink);
-      color: var(--cream);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* ---------- Full-bleed hero background ---------- */
-    .stage {
+    /* ---------- Scroll container: move up & down between full screens ---------- */
+    .scroller {
+      height: 100vh;
+      height: 100dvh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .scroller::-webkit-scrollbar { display: none; }
+
+    .screen {
       position: relative;
-      min-height: 100vh;
-      min-height: 100dvh;
+      height: 100vh;
+      height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      padding: var(--pad);
       isolation: isolate;
     }
 
-    /* Hero photo — drop a file named hero.jpg in this folder to use it.
-       Rendered as a background layer over a solid dark base, so while the
-       image loads the hero is simply dark (never a placeholder scene). */
-    .hero-photo {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      background-color: var(--ink);
-      /* full photo on top; tiny inlined blur underneath shows instantly */
-      background-image:
-        url('hero.jpg?v=2'),
-        url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAACCgAwAEAAAAAQAAABUAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/CABEIABUAIAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAADAgQBBQAGBwgJCgv/xADDEAABAwMCBAMEBgQHBgQIBnMBAgADEQQSIQUxEyIQBkFRMhRhcSMHgSCRQhWhUjOxJGIwFsFy0UOSNIII4VNAJWMXNfCTc6JQRLKD8SZUNmSUdMJg0oSjGHDiJ0U3ZbNVdaSVw4Xy00Z2gONHVma0CQoZGigpKjg5OkhJSldYWVpnaGlqd3h5eoaHiImKkJaXmJmaoKWmp6ipqrC1tre4ubrAxMXGx8jJytDU1dbX2Nna4OTl5ufo6erz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAECAAMEBQYHCAkKC//EAMMRAAICAQMDAwIDBQIFAgQEhwEAAhEDEBIhBCAxQRMFMCIyURRABjMjYUIVcVI0gVAkkaFDsRYHYjVT8NElYMFE4XLxF4JjNnAmRVSSJ6LSCAkKGBkaKCkqNzg5OkZHSElKVVZXWFlaZGVmZ2hpanN0dXZ3eHl6gIOEhYaHiImKkJOUlZaXmJmaoKOkpaanqKmqsLKztLW2t7i5usDCw8TFxsfIycrQ09TV1tfY2drg4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAHBwcHBwcMBwcMEQwMDBEXERERERceFxcXFxceJB4eHh4eHiQkJCQkJCQkKysrKysrMjIyMjI4ODg4ODg4ODg4/9sAQwEJCQkODQ4ZDQ0ZOyghKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/9oADAMBAAIRAxEAAAGr6nzvoOnk6SjFSMrK2pbTk6SjQPW//9oACAEBAAEFAor3FxSplTIVBzSRpAiDtopQ5opVlVuWFNC1JTmpqWp//9oACAEDEQE/AZQiiMU6f//aAAgBAhEBPwGMyXcWOn//2gAIAQEABj8C1Dql+j6lVL9p5IU+pdXx76Or/8QAMxABAAMAAgICAgIDAQEAAAILAREAITFBUWFxgZGhscHw0RDh8SAwQFBgcICQoLDA0OD/2gAIAQEAAT8haAadxfyrO6JPDy1dF4CgpDHeICm5tOLGxmbFyiwtX//aAAwDAQACEQMRAAAQyndO/8QAMxEBAQEAAwABAgUFAQEAAQEJAQARITEQQVFhIHHwkYGhsdHB4fEwQFBgcICQoLDA0OD/2gAIAQMRAT8Q7lv7hZf/2gAIAQIRAT8QcyROrgqTf//aAAgBAQABPxB33lB/mxyc5eFxI4pYsxKJNeaBKCPVJJEa9R4aml6CcPqbK/sv81NJIHl1vVNmgh8v3ZZtVXb/AP/Z');
-      background-size: cover, cover;
-      background-position: center, center;
-      background-repeat: no-repeat, no-repeat;
-      filter: brightness(1.18) saturate(1.06);
-    }
-
-
-    /* legibility scrims: darker toward the bottom-left where the type sits */
-    .scrim {
+    /* Faint ambient light so the glass has something to refract — stays nearly black */
+    .screen::before {
+      content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
       background:
-        linear-gradient(to top, rgba(6,10,16,0.58) 0%, rgba(6,10,16,0.10) 38%, rgba(6,10,16,0) 60%),
-        linear-gradient(100deg, rgba(6,10,16,0.46) 0%, rgba(6,10,16,0) 44%),
-        linear-gradient(to bottom, rgba(6,10,16,0.24) 0%, rgba(6,10,16,0) 22%);
+        radial-gradient(60% 55% at 50% 42%, rgba(120,150,255,0.10), transparent 70%),
+        radial-gradient(45% 40% at 72% 70%, rgba(80,200,230,0.06), transparent 70%);
       pointer-events: none;
     }
 
-    /* ---------- Top bar ---------- */
-    .topbar {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 20px;
-      padding: clamp(8px, 1.4vw, 16px) var(--pad);
+    /* ======================= LIQUID GLASS NAME ======================= */
+    .glass-name {
+      position: relative;
+      display: inline-block;
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: 0.02em;
+      text-align: center;
+      text-transform: uppercase;
+      /* frosted translucent glass fill */
+      color: transparent;
+      background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.98) 0%,
+        rgba(255,255,255,0.72) 34%,
+        rgba(255,255,255,0.28) 52%,
+        rgba(255,255,255,0.62) 70%,
+        rgba(255,255,255,0.95) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      /* glass thickness: soft outer glow + crisp specular edge */
+      filter:
+        drop-shadow(0 1px 0 rgba(255,255,255,0.35))
+        drop-shadow(0 0 22px rgba(150,180,255,0.22))
+        drop-shadow(0 8px 34px rgba(0,0,0,0.6));
     }
 
-    .brand {
-      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-      font-size: clamp(26px, 2.7vw, 36px);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      line-height: 1;
-      color: var(--cream);
-      text-decoration: none;
-      white-space: nowrap;
-      justify-self: start;
-      transition: opacity 0.25s;
+    /* moving specular sheen clipped to the letters */
+    .glass-name::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      background: linear-gradient(
+        105deg,
+        transparent 32%,
+        rgba(255,255,255,0.85) 48%,
+        rgba(255,255,255,0.0) 64%
+      );
+      background-size: 280% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: sheen 6.5s ease-in-out infinite;
     }
-    .brand:hover { opacity: 0.8; }
+    @keyframes sheen {
+      0%   { background-position: 180% 0; opacity: 0; }
+      12%  { opacity: 1; }
+      55%  { opacity: 1; }
+      70%  { background-position: -80% 0; opacity: 0; }
+      100% { background-position: -80% 0; opacity: 0; }
+    }
 
-    .institutions {
-      display: flex;
-      align-items: center;
-      gap: clamp(18px, 3vw, 40px);
-      justify-self: center;
-    }
-    .institutions a {
-      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-      font-size: clamp(15px, 1.5vw, 19px);
-      font-weight: 500;
+    /* ---------- Screen 1 ---------- */
+    .hero-name {
+      font-size: clamp(28px, 7.9vw, 158px);
       letter-spacing: 0.01em;
-      color: var(--muted);
-      text-decoration: none;
+      max-width: 100%;
+    }
+
+    .eyebrow {
+      margin-top: clamp(18px, 2.4vw, 30px);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.42em;
+      font-size: clamp(10px, 1.1vw, 14px);
+      color: var(--sub);
+      text-align: center;
       white-space: nowrap;
-      transition: color 0.25s, opacity 0.25s;
     }
-    .institutions a:hover { color: var(--cream); }
+    .eyebrow .dot {
+      display: inline-block;
+      margin: 0 0.1em;
+      opacity: 0.8;
+    }
 
-    .site-nav {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      justify-self: end;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 18px;
+    /* ---------- Down / up scroll buttons ---------- */
+    .scroll-btn {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: clamp(26px, 5vh, 54px);
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: none;
+      cursor: pointer;
       border-radius: 999px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--cream);
-      text-decoration: none;
-      background: var(--glass);
-      border: 1px solid var(--glass-line);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      transition: background 0.25s, transform 0.25s, color 0.25s;
+      color: var(--ink);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.18);
+      -webkit-backdrop-filter: blur(14px) saturate(1.3);
+      backdrop-filter: blur(14px) saturate(1.3);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.35),
+        inset 0 -8px 18px rgba(255,255,255,0.05),
+        0 10px 30px rgba(0,0,0,0.45);
+      transition: transform 0.3s ease, background 0.3s ease;
     }
-    .pill:hover { background: rgba(244,240,230,0.14); transform: translateY(-1px); }
+    .scroll-btn:hover { background: rgba(255,255,255,0.12); }
+    .scroll-btn.down { animation: bob 2.4s ease-in-out infinite; }
+    .scroll-btn.down:hover { animation-play-state: paused; transform: translateX(-50%) translateY(3px); }
+    .scroll-btn svg { width: 20px; height: 20px; display: block; }
+    .scroll-btn.up { top: clamp(26px, 5vh, 46px); bottom: auto; }
 
-    /* ---------- Center stage ---------- */
-    .main {
-      flex: 1 1 auto;
-      display: flex;
-      align-items: center;
-      padding: var(--pad);
-    }
-    .headline-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 40px;
+    @keyframes bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
     }
 
-    .headline-block {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(14px, 1.3vw, 20px);
-      max-width: min(540px, 56vw);
+    /* ---------- Screen 2 ---------- */
+    .screen-synopsis { justify-content: flex-start; }
+    .synopsis-title {
+      margin-top: clamp(40px, 12vh, 140px);
+      font-size: clamp(34px, 7.5vw, 110px);
+      text-align: center;
     }
 
-    .headline {
-      font-weight: 800;
-      font-size: clamp(30px, 4.4vw, 60px);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-      color: var(--cream);
-    }
-
-    .subhead {
-      font-size: clamp(14px, 1.15vw, 17px);
-      font-weight: 400;
-      line-height: 1.6;
-      letter-spacing: 0;
-      color: var(--muted);
-      max-width: 42ch;
-    }
-
-    .read {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 40px;
-      border-radius: 999px;
-      background: var(--cream);
-      color: #14171d;
-      font-size: 17px;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
-      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
-    }
-    .read:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.36);
-      background: #fff;
-    }
-
-    /* ---------- Footer ---------- */
-    .footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: clamp(16px, 2.6vw, 30px) var(--pad);
-    }
-    .footer .brand-foot {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--faint);
-      text-decoration: none;
-    }
-    .footer .brand-foot:hover { color: var(--cream); }
-    .elsewhere {
-      display: flex;
-      align-items: center;
-      gap: clamp(16px, 2.4vw, 28px);
-    }
-    .elsewhere a {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--faint);
-      text-decoration: none;
-      transition: color 0.25s;
-    }
-    .elsewhere a:hover { color: var(--cream); }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 820px) {
-      .topbar {
-        grid-template-columns: 1fr auto;
-        row-gap: 16px;
-      }
-      .brand { grid-column: 1; grid-row: 1; }
-      .site-nav { grid-column: 2; grid-row: 1; }
-      .institutions {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        justify-self: start;
-        flex-wrap: wrap;
-        gap: 16px 22px;
-      }
-      .headline-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 28px;
-      }
-      .headline { max-width: 100%; }
-    }
-
-    @media (max-width: 480px) {
-      .institutions a { font-size: 15px; }
-      .read { padding: 14px 30px; font-size: 16px; }
+    @media (max-width: 600px) {
+      .eyebrow { letter-spacing: 0.3em; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { transition-duration: 0.01ms !important; }
+      html, .scroller { scroll-behavior: auto; }
+      .glass-name::after, .scroll-btn.down { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="stage">
+  <div class="scroller" id="scroller">
 
-    <div class="hero-photo" aria-hidden="true"></div>
-    <div class="scrim" aria-hidden="true"></div>
+    <!-- ===== Screen 1 ===== -->
+    <section class="screen" id="top">
+      <h1 class="glass-name hero-name" data-text="NATHAN&nbsp;AMANKWAH">NATHAN&nbsp;AMANKWAH</h1>
+      <p class="eyebrow">Documentation<span class="dot">•</span>Website<span class="dot">•</span>Memoir</p>
 
-    <!-- Top bar -->
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="Nathan Amankwah">NA</a>
+      <button class="scroll-btn down" id="goDown" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+    </section>
 
-      <nav class="institutions" aria-label="Institutions">
-        <a href="https://www.uottawa.ca/en" target="_blank" rel="noopener">University&nbsp;of&nbsp;Ottawa</a>
-        <a href="https://hoist.tech/" target="_blank" rel="noopener">HOIST</a>
-        <a href="https://polarity-lab.com/" target="_blank" rel="noopener">Polarity</a>
-        <a href="https://www.carecentreottawa.ca/" target="_blank" rel="noopener">Care&nbsp;Centre&nbsp;Ottawa</a>
-      </nav>
+    <!-- ===== Screen 2 ===== -->
+    <section class="screen screen-synopsis" id="synopsis">
+      <h2 class="glass-name synopsis-title" data-text="SYNOPSIS&nbsp;&amp;&nbsp;IDEOLOGY">SYNOPSIS&nbsp;&amp;&nbsp;IDEOLOGY</h2>
 
-      <nav class="site-nav" aria-label="Site">
-        <a class="pill" href="Nathan_Amankwah_Professional_Resume_2026.pdf?v=1" target="_blank" rel="noopener">CV</a>
-        <a class="pill" href="https://www.linkedin.com/in/nathan-amankwah-09217227b" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="pill" href="mailto:nathan.amankw@gmail.com">Email</a>
-      </nav>
-    </header>
-
-    <!-- Center headline -->
-    <main class="main">
-      <div class="headline-row">
-        <div class="headline-block">
-          <h1 class="headline">I engineer solutions to complex problems.</h1>
-          <p class="subhead">I work at the intersection of business, finance, technology, and AI, pairing a consultant's broad perspective with the engineering ability to build the solutions I design.</p>
-        </div>
-      </div>
-    </main>
+      <button class="scroll-btn up" id="goUp" aria-label="Scroll up">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 15l6-6 6 6"/>
+        </svg>
+      </button>
+    </section>
 
   </div>
 
+  <script>
+    const scroller = document.getElementById('scroller');
+    const synopsis = document.getElementById('synopsis');
+    const top = document.getElementById('top');
+    document.getElementById('goDown').addEventListener('click', () => {
+      synopsis.scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('goUp').addEventListener('click', () => {
+      top.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
 </body>
 </html>

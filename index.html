@@ -1120,7 +1120,8 @@
       const steps = Math.abs(i - index);
       if (!steps && !instant) return;
       index = i;
-      const dur = instant || reduceMotion ? 0 : Math.min(1150, 760 + (steps - 1) * 95);
+      gestureUsed = true;
+      const dur = instant || reduceMotion ? 0 : Math.min(1300, 880 + (steps - 1) * 100);
       track.style.transition = dur ? 'transform ' + dur + 'ms ' + EASE : 'none';
       track.style.transform = 'translate3d(0,' + (-sections[i].offsetTop) + 'px,0)';
       setCurrent(i);
@@ -1159,19 +1160,26 @@
       }
     }
 
-    /* wheel and trackpad: one page per gesture. A burst of events (a spun
-       wheel, or trackpad momentum) counts as one gesture until it pauses. */
+    /* wheel and trackpad: one page per swipe. Mac trackpads keep sending
+       "momentum" events for about a second after the fingers lift, so those are
+       ignored; a new swipe is recognised either after a short pause or when the
+       scroll speed jumps up again (fresh finger movement), even mid-momentum. */
     let lastWheel = 0;
+    let lastMag = 0;
     let gestureUsed = false;
-    scroller.addEventListener('wheel', (e) => {
-      if (!fullpage) return;
-      if (e.target.closest('.timeline-scroll') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    document.addEventListener('wheel', (e) => {
+      if (!fullpage || e.ctrlKey) return;
+      if (e.target.closest && e.target.closest('.timeline-scroll') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       e.preventDefault();
       const now = performance.now();
+      const mag = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : 1);
       const gap = now - lastWheel;
       lastWheel = now;
-      if (gap > 180) gestureUsed = false;
-      if (animating || gestureUsed || Math.abs(e.deltaY) < 3) return;
+      if (animating) { lastMag = mag; return; }
+      const fresh = gap > 160 || (mag > lastMag * 1.8 && mag > 10);
+      lastMag = mag;
+      if (fresh) gestureUsed = false;
+      if (gestureUsed || mag < 3) return;
       gestureUsed = true;
       slideTo(index + (e.deltaY > 0 ? 1 : -1));
     }, { passive: false });

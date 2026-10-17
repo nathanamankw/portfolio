@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Nathan Amankwah. Website, documentation, memoir.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
-  <title>NATHAN'S SPACE</title>
+  <title>NATHAN AMANKWAH</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Bodoni Moda: a high-contrast Didone, the closest free match to the Vogue masthead -->
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -23,7 +23,7 @@
       --pad: clamp(20px, 4vw, 56px);
     }
 
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
       background: var(--bg);
@@ -118,9 +118,7 @@
       background-size: 280% 100%;
       -webkit-background-clip: text;
       background-clip: text;
-      mix-blend-mode: screen;
       pointer-events: none;
-      will-change: background-position, opacity;
       animation: sheen 6.5s ease-in-out infinite;
     }
     /* stop animating while the hero is scrolled out of view */
@@ -134,10 +132,23 @@
     }
 
     /* ---------- Screen 1 ---------- */
+    /* The hero glow is a separate, static, blurred copy of the name behind it,
+       so the animated shine never forces the blur to be recomputed. */
     .hero-name {
       font-size: clamp(28px, 7.9vw, 158px);
       letter-spacing: 0.01em;
       max-width: 100%;
+      filter: none;
+    }
+    .hero-name::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      color: rgba(150,185,255,0.34);
+      -webkit-text-stroke: 0;
+      filter: blur(16px);
+      pointer-events: none;
     }
 
     .eyebrow {
@@ -180,8 +191,6 @@
       color: #fff;
       background: rgba(255,255,255,0.07);
       border: 1px solid rgba(255,255,255,0.18);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
       box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.32),
         inset 0 -7px 14px rgba(255,255,255,0.04),
@@ -232,8 +241,6 @@
       border-radius: 999px;
       background: rgba(255,255,255,0.07);
       border: 1px solid rgba(255,255,255,0.16);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
       box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.32),
         inset 0 -7px 14px rgba(255,255,255,0.04),
@@ -287,27 +294,6 @@
     .page-list {
       width: 100%;
       max-width: 900px;
-    }
-
-    /* Synopsis prose */
-    .prose {
-      max-width: 760px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .prose .lede {
-      font-family: 'Bodoni Moda', Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(20px, 2.6vw, 34px);
-      line-height: 1.35;
-      color: rgba(255,255,255,0.92);
-      letter-spacing: 0.005em;
-    }
-    .prose p {
-      margin-top: clamp(18px, 2.4vh, 28px);
-      font-size: clamp(14px, 1.15vw, 17px);
-      line-height: 1.75;
-      color: rgba(255,255,255,0.6);
     }
 
     /* Education + experience entries */
@@ -365,8 +351,6 @@
       border-radius: 18px;
       background: rgba(255,255,255,0.035);
       border: 1px solid rgba(255,255,255,0.1);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
     }
     .pillar h3 {
@@ -583,8 +567,6 @@
       background: rgba(255,255,255,0.035);
       border: 1px solid rgba(var(--rgb), 0.3);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 0 28px rgba(var(--rgb), 0.1);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
       text-align: left;
     }
     .tl-panel.show { display: block; animation: panelIn 0.35s ease both; }
@@ -789,28 +771,17 @@
 
     /* --- Network diagram --- */
     .net { display: block; width: 100%; height: 100%; }
-    .net .net-drift { animation: netDrift 12s ease-in-out infinite alternate; transform-origin: 150px 100px; }
-    .net .edge { stroke: rgba(150,180,255,0.28); stroke-width: 0.8; animation: edgeGlow 3s ease-in-out infinite; }
+    .net .edge { stroke: rgba(150,180,255,0.24); stroke-width: 0.8; }
     .net .node { fill: rgba(190,210,255,0.9); animation: nodePulse 2.8s ease-in-out infinite; }
     .net .node.hub { fill: #cfe0ff; }
-    @keyframes netDrift {
-      0%   { transform: translate(0,0) scale(1); }
-      100% { transform: translate(-5px,3px) scale(1.015); }
-    }
     @keyframes nodePulse {
       0%, 100% { opacity: 0.4; }
       50%      { opacity: 1; }
-    }
-    @keyframes edgeGlow {
-      0%, 100% { stroke-opacity: 0.5; }
-      50%      { stroke-opacity: 1; }
     }
 
     /* Pause all of the above while the section is scrolled out of view */
     .screen:not(.inview) .drop,
     .screen:not(.inview) .ring,
-    .screen:not(.inview) .net-drift,
-    .screen:not(.inview) .edge,
     .screen:not(.inview) .node,
     .screen:not(.inview) .tl-seg.proj { animation-play-state: paused; }
 
@@ -828,7 +799,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html, .scroller { scroll-behavior: auto; }
-      .glass-name::after, .drop, .ring, .net-drift, .edge, .node, .tl-seg.proj { animation: none; }
+      .hero-name::after, .drop, .ring, .node, .tl-seg.proj { animation: none; }
     }
   </style>
 </head>
@@ -882,7 +853,7 @@
           <div class="viz-wrap">
             <div class="viz" aria-hidden="true">
               <svg class="net" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet">
-                <g class="net-drift">
+                <g>
                   <g stroke-linecap="round">
                     <line class="edge" x1="35" y1="60" x2="72" y2="32"/>
                     <line class="edge" x1="35" y1="60" x2="80" y2="112"/>
@@ -1099,21 +1070,53 @@
   <script>
     const scroller = document.getElementById('scroller');
 
-    // Smooth-scroll from the top nav
+    /* Quick, eased jump between pages (about 0.3 to 0.5s) instead of the
+       browser's slow long-distance smooth scroll. Snapping is switched off
+       while it runs, and any wheel, touch or key press hands control back. */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scrollJob = 0;
+    function restoreSnap() {
+      scroller.style.scrollSnapType = '';
+      scroller.style.scrollBehavior = '';
+    }
+    function goTo(el) {
+      if (!el) return;
+      const job = ++scrollJob;
+      const start = scroller.scrollTop;
+      const target = Math.round(el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + start);
+      const dist = target - start;
+      if (!dist) return;
+      if (reduceMotion) { scroller.scrollTop = target; return; }
+      const dur = Math.min(520, 240 + (Math.abs(dist) / scroller.clientHeight) * 90);
+      const t0 = performance.now();
+      scroller.style.scrollSnapType = 'none';
+      scroller.style.scrollBehavior = 'auto';
+      (function step() {
+        if (job !== scrollJob) return;
+        const t = Math.min(1, (performance.now() - t0) / dur);
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        scroller.scrollTop = start + dist * e;
+        if (t < 1) requestAnimationFrame(step); else restoreSnap();
+      })();
+    }
+    ['wheel', 'touchstart', 'keydown'].forEach((type) => {
+      scroller.addEventListener(type, () => { scrollJob++; restoreSnap(); }, { passive: true });
+    });
+
+    // Jump from the top nav
     document.querySelectorAll('.nav button').forEach((link) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         const el = document.getElementById(link.dataset.target);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        goTo(el);
         document.querySelectorAll('.nav button').forEach((l) => l.classList.toggle('active', l === link));
       });
     });
 
-    // Build per-page controls: a "Learn More" CTA plus up/down buttons.
+    // Build per-page controls: up/down buttons.
     const sections = Array.from(document.querySelectorAll('.screen'));
     const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
     const CHEV_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';
-    const goto = (el) => el && el.scrollIntoView({ behavior: 'smooth' });
 
     sections.forEach((section, i) => {
       const prev = sections[i - 1];
@@ -1126,7 +1129,7 @@
         up.className = 'scroll-btn up';
         up.setAttribute('aria-label', 'Previous section');
         up.innerHTML = CHEV_UP;
-        up.addEventListener('click', () => goto(prev));
+        up.addEventListener('click', () => goTo(prev));
         controls.appendChild(up);
       }
       if (next) {
@@ -1134,7 +1137,7 @@
         down.className = 'scroll-btn down';
         down.setAttribute('aria-label', 'Next section');
         down.innerHTML = CHEV_DOWN;
-        down.addEventListener('click', () => goto(next));
+        down.addEventListener('click', () => goTo(next));
         controls.appendChild(down);
       }
       section.appendChild(controls);

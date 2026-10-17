@@ -255,6 +255,7 @@
     .top-aligned {
       justify-content: flex-start;
       padding-top: clamp(78px, 9vh, 116px);
+      padding-bottom: clamp(96px, 13vh, 128px);
     }
     .section-title {
       font-size: clamp(26px, 4.6vw, 58px);
@@ -378,6 +379,139 @@
       color: rgba(255,255,255,0.6);
     }
 
+    /* ===================== Synopsis content ===================== */
+    .syn-body {
+      width: 100%;
+      max-width: 1120px;
+      margin: clamp(20px, 3vh, 38px) auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(20px, 3.2vh, 36px);
+    }
+    .syn-text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      max-width: 68ch;
+      text-align: center;
+      font-size: clamp(13px, 1.08vw, 16px);
+      line-height: 1.75;
+      color: rgba(255,255,255,0.72);
+    }
+    .syn-quote {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(18px, 2vw, 27px);
+      line-height: 1.4;
+      color: rgba(255,255,255,0.92);
+      text-align: center;
+      max-width: 22ch;
+    }
+    .syn-quote cite {
+      display: block;
+      margin-top: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-style: normal;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(160,190,255,0.85);
+    }
+
+    .viz-row {
+      display: flex;
+      gap: clamp(18px, 2.6vw, 40px);
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .viz-wrap { display: flex; flex-direction: column; align-items: center; }
+    .viz {
+      position: relative;
+      width: clamp(230px, 29vw, 320px);
+      height: 180px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .viz-cap {
+      margin-top: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      max-width: 30ch;
+    }
+
+    /* --- Water drop + ripple (transform/opacity only) --- */
+    .ripple { background: radial-gradient(120% 90% at 50% 125%, rgba(90,140,230,0.42), rgba(10,16,30,0.65)); }
+    .ripple .drop {
+      position: absolute;
+      left: 50%; top: 0;
+      width: 7px; height: 11px;
+      margin-left: -3.5px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 45% 45%;
+      background: linear-gradient(180deg, #d4e2ff, #7ea6f0);
+      box-shadow: 0 0 8px rgba(150,185,255,0.6);
+      animation: dropFall 3s ease-in infinite;
+    }
+    .ripple .ring {
+      position: absolute;
+      left: 50%; top: 63%;
+      width: 16px; height: 16px;
+      margin: -8px 0 0 -8px;
+      border: 1.5px solid rgba(175,205,255,0.7);
+      border-radius: 50%;
+      transform: scale(0);
+      opacity: 0;
+      animation: ripple 3s ease-out infinite;
+    }
+    .ripple .ring.r2 { animation-delay: 0.18s; }
+    .ripple .ring.r3 { animation-delay: 0.36s; }
+    @keyframes dropFall {
+      0%   { transform: translateY(-8px) scaleY(1);   opacity: 0; }
+      8%   { opacity: 1; }
+      36%  { transform: translateY(118px) scaleY(1.15); opacity: 1; }
+      41%  { transform: translateY(126px) scaleY(0.35); opacity: 0.2; }
+      45%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes ripple {
+      0%   { transform: scale(0);   opacity: 0; }
+      40%  { transform: scale(0);   opacity: 0; }
+      46%  { opacity: 0.85; }
+      100% { transform: scale(7);   opacity: 0; }
+    }
+
+    /* --- Network diagram --- */
+    .net { display: block; width: 100%; height: 100%; }
+    .net .net-drift { animation: netDrift 12s ease-in-out infinite alternate; transform-origin: 150px 100px; }
+    .net .edge { stroke: rgba(150,180,255,0.28); stroke-width: 0.8; animation: edgeGlow 3s ease-in-out infinite; }
+    .net .node { fill: rgba(190,210,255,0.9); animation: nodePulse 2.8s ease-in-out infinite; }
+    .net .node.hub { fill: #cfe0ff; }
+    @keyframes netDrift {
+      0%   { transform: translate(0,0) scale(1); }
+      100% { transform: translate(-5px,3px) scale(1.015); }
+    }
+    @keyframes nodePulse {
+      0%, 100% { opacity: 0.4; }
+      50%      { opacity: 1; }
+    }
+    @keyframes edgeGlow {
+      0%, 100% { stroke-opacity: 0.5; }
+      50%      { stroke-opacity: 1; }
+    }
+
+    /* Pause all of the above while the section is scrolled out of view */
+    .screen:not(.inview) .drop,
+    .screen:not(.inview) .ring,
+    .screen:not(.inview) .net-drift,
+    .screen:not(.inview) .edge,
+    .screen:not(.inview) .node { animation-play-state: paused; }
+
     @media (max-width: 760px) {
       .pillars { grid-template-columns: 1fr; }
       .entry { grid-template-columns: 1fr; }
@@ -392,7 +526,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html, .scroller { scroll-behavior: auto; }
-      .glass-name::after { animation: none; }
+      .glass-name::after, .drop, .ring, .net-drift, .edge, .node { animation: none; }
     }
   </style>
 </head>
@@ -418,6 +552,70 @@
     <!-- ===== Synopsis & Ideology ===== -->
     <section class="screen top-aligned" id="synopsis">
       <h2 class="glass-name section-title">SYNOPSIS &amp; IDEOLOGY</h2>
+
+      <div class="syn-body">
+        <p class="syn-text">
+          I'm a person that believes in holistic living — that everything in life and in work is interconnected. If a student does not prepare for an upcoming exam, the most likely result is failure. In the same fashion, if someone at work does not understand or have the capabilities to perform their role on a project team, the whole team is bottlenecked and the project stalls. These anecdotes exemplify interconnected actions and results. I live by this thesis, in my personal life and in my work: ultimately, actions have consequences — and you can often understand the outcomes, and the why, through data, inference, and similar historical events.
+        </p>
+
+        <blockquote class="syn-quote">
+          “Shallow men believe in luck. Strong men believe in cause and effect.”
+          <cite>Ralph Waldo Emerson</cite>
+        </blockquote>
+
+        <div class="viz-row">
+          <!-- Water drop + ripple -->
+          <div class="viz-wrap">
+            <div class="viz ripple" aria-hidden="true">
+              <span class="drop"></span>
+              <span class="ring r1"></span>
+              <span class="ring r2"></span>
+              <span class="ring r3"></span>
+            </div>
+            <p class="viz-cap">One action sends ripples outward</p>
+          </div>
+
+          <!-- Network of influence -->
+          <div class="viz-wrap">
+            <div class="viz" aria-hidden="true">
+              <svg class="net" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet">
+                <g class="net-drift">
+                  <g stroke-linecap="round">
+                    <line class="edge" x1="35" y1="60" x2="72" y2="32"/>
+                    <line class="edge" x1="35" y1="60" x2="80" y2="112"/>
+                    <line class="edge" x1="72" y1="32" x2="120" y2="70"/>
+                    <line class="edge" x1="80" y1="112" x2="120" y2="70"/>
+                    <line class="edge" x1="80" y1="112" x2="130" y2="165"/>
+                    <line class="edge" x1="120" y1="70" x2="160" y2="40"/>
+                    <line class="edge" x1="120" y1="70" x2="150" y2="128"/>
+                    <line class="edge" x1="160" y1="40" x2="205" y2="92"/>
+                    <line class="edge" x1="150" y1="128" x2="205" y2="92"/>
+                    <line class="edge" x1="150" y1="128" x2="130" y2="165"/>
+                    <line class="edge" x1="205" y1="92" x2="242" y2="58"/>
+                    <line class="edge" x1="205" y1="92" x2="212" y2="150"/>
+                    <line class="edge" x1="242" y1="58" x2="270" y2="118"/>
+                    <line class="edge" x1="212" y1="150" x2="270" y2="118"/>
+                  </g>
+                  <g>
+                    <circle class="node"      cx="35"  cy="60"  r="4"   style="animation-delay:0s"/>
+                    <circle class="node"      cx="72"  cy="32"  r="3.4" style="animation-delay:0.15s"/>
+                    <circle class="node"      cx="80"  cy="112" r="3.4" style="animation-delay:0.3s"/>
+                    <circle class="node hub"  cx="120" cy="70"  r="5.5" style="animation-delay:0.45s"/>
+                    <circle class="node"      cx="130" cy="165" r="3.4" style="animation-delay:0.6s"/>
+                    <circle class="node"      cx="160" cy="40"  r="3.4" style="animation-delay:0.7s"/>
+                    <circle class="node"      cx="150" cy="128" r="3.8" style="animation-delay:0.85s"/>
+                    <circle class="node"      cx="205" cy="92"  r="4.4" style="animation-delay:1s"/>
+                    <circle class="node"      cx="242" cy="58"  r="3.4" style="animation-delay:1.15s"/>
+                    <circle class="node"      cx="212" cy="150" r="3.4" style="animation-delay:1.25s"/>
+                    <circle class="node"      cx="270" cy="118" r="3.8" style="animation-delay:1.4s"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <p class="viz-cap">…and through the whole system — the “rippling effect” (Irvin&nbsp;D.&nbsp;Yalom)</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Education ===== -->
@@ -492,6 +690,8 @@
     const heroName = document.querySelector('.hero-name');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
+        // run a section's animations only while it is on screen
+        entry.target.classList.toggle('inview', entry.isIntersecting);
         if (entry.target.id === 'top' && heroName) {
           heroName.classList.toggle('paused', !entry.isIntersecting);
         }
@@ -499,7 +699,7 @@
           navLinks.forEach((l) => l.classList.toggle('active', l.dataset.target === entry.target.id));
         }
       });
-    }, { root: scroller, threshold: 0.6 });
+    }, { root: scroller, threshold: 0.4 });
     document.querySelectorAll('.screen').forEach((s) => io.observe(s));
 
     /* Fit each headline to the viewport width so it's always fully visible

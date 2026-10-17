@@ -17,7 +17,7 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #000000;
+      --bg: #0a0d15;
       --ink: #ffffff;
       --sub: rgba(255,255,255,0.55);
       --pad: clamp(20px, 4vw, 56px);
@@ -59,15 +59,16 @@
       isolation: isolate;
     }
 
-    /* Faint ambient light so the glass has something to refract — stays nearly black */
+    /* Ambient light so the glass has something to refract — a soft lift, not overblown */
     .screen::before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(60% 55% at 50% 42%, rgba(120,150,255,0.10), transparent 70%),
-        radial-gradient(45% 40% at 72% 70%, rgba(80,200,230,0.06), transparent 70%);
+        radial-gradient(70% 60% at 50% 40%, rgba(130,160,255,0.16), transparent 72%),
+        radial-gradient(50% 45% at 74% 72%, rgba(90,205,235,0.10), transparent 72%),
+        radial-gradient(60% 50% at 22% 78%, rgba(120,150,255,0.07), transparent 72%);
       pointer-events: none;
     }
 
@@ -200,30 +201,45 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: clamp(14px, 2.4vw, 40px);
-      padding: clamp(16px, 2.2vh, 26px) clamp(16px, 4vw, 48px);
-      background: linear-gradient(to bottom, rgba(0,0,0,0.72), rgba(0,0,0,0));
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
+      gap: clamp(8px, 1vw, 14px);
+      padding: clamp(14px, 2vh, 22px) clamp(14px, 3vw, 40px);
+      background: linear-gradient(to bottom, rgba(6,9,16,0.55), rgba(6,9,16,0));
     }
+    /* liquid-glass pill buttons */
     .nav a {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
       font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.26em;
-      font-size: clamp(9px, 0.85vw, 12px);
-      color: var(--sub);
+      letter-spacing: 0.16em;
+      font-size: clamp(9px, 0.82vw, 12px);
+      color: rgba(255,255,255,0.78);
       text-decoration: none;
       white-space: nowrap;
-      padding-bottom: 3px;
-      border-bottom: 1px solid transparent;
-      transition: color 0.3s ease, border-color 0.3s ease, text-shadow 0.3s ease;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      backdrop-filter: blur(16px) saturate(1.4);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.32),
+        inset 0 -7px 14px rgba(255,255,255,0.04),
+        0 6px 18px rgba(0,0,0,0.3);
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
     }
-    .nav a:hover { color: #fff; }
+    .nav a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.13);
+      transform: translateY(-1px);
+    }
     .nav a.active {
       color: #fff;
-      border-bottom-color: rgba(160,190,255,0.7);
-      text-shadow: 0 0 18px rgba(150,185,255,0.5);
+      background: rgba(150,185,255,0.16);
+      border-color: rgba(160,190,255,0.5);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        0 0 22px rgba(150,185,255,0.32),
+        0 6px 18px rgba(0,0,0,0.3);
     }
 
     /* ---------- Top-aligned section headings ---------- */
@@ -372,11 +388,11 @@
   <!-- Fixed top navigation -->
   <nav class="nav" id="nav" aria-label="Sections">
     <a href="#top" data-target="top">Home</a>
-    <a href="#synopsis" data-target="synopsis">Synopsis &amp; Ideology</a>
+    <a href="#synopsis" data-target="synopsis">Synopsis</a>
     <a href="#education" data-target="education">Education</a>
     <a href="#experience" data-target="experience">Professional Experience</a>
-    <a href="#consistency" data-target="consistency">Consistency in Holistic Endeavours</a>
-    <a href="#connect" data-target="connect">Connect With Me</a>
+    <a href="#consistency" data-target="consistency">Holistic Endeavours</a>
+    <a href="#connect" data-target="connect">Connect</a>
   </nav>
 
   <div class="scroller" id="scroller">

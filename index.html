@@ -388,6 +388,103 @@
       color: rgba(255,255,255,0.6);
     }
 
+    /* ===================== Education timeline (number line) =====================
+       Positions are in years since 2004 (--s start, --e end); --n is the span
+       of the axis (2004 to 2027), so everything scales as a percentage. */
+    .page-list.wide { max-width: 1080px; }
+    .tl { --n: 23; padding: 0 18px; }
+    .tl-track { position: relative; }
+
+    /* school names + dates, in two staggered rows with leader lines */
+    .tl-labels { position: relative; height: 124px; }
+    .tl-label {
+      position: absolute;
+      left: calc((var(--s) + var(--e)) / 2 / var(--n) * 100%);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .tl-label.a { bottom: 16px; --lead: 16px; }
+    .tl-label.b { bottom: 74px; --lead: 74px; }
+    .tl-label::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 1px;
+      height: var(--lead);
+      background: rgba(160,190,255,0.4);
+    }
+    .tl-name {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-size: clamp(13px, 1.2vw, 17px);
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+    .tl-date {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(9px, 0.72vw, 10.5px);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(160,190,255,0.85);
+    }
+
+    /* the number line itself, with a |------| bracket per school */
+    .tl-axis { position: relative; height: 1px; background: rgba(255,255,255,0.22); }
+    .tl-seg {
+      position: absolute;
+      top: -1px;
+      left: calc(var(--s) / var(--n) * 100%);
+      width: calc((var(--e) - var(--s)) / var(--n) * 100%);
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(175,200,255,0.95), rgba(125,165,255,0.6));
+      box-shadow: 0 0 12px rgba(150,185,255,0.35);
+    }
+    .tl-seg::before, .tl-seg::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 2px;
+      height: 20px;
+      border-radius: 1px;
+      background: rgba(190,210,255,0.95);
+      transform: translate(-50%, -50%);
+    }
+    .tl-seg::before { left: 0; }
+    .tl-seg::after { left: 100%; }
+
+    /* year ticks and labels under the line */
+    .tl-years { position: relative; height: 34px; }
+    .tl-years span {
+      position: absolute;
+      top: 12px;
+      left: calc(var(--i) / var(--n) * 100%);
+      transform: translateX(-50%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(9px, 0.72vw, 10.5px);
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.5);
+    }
+    .tl-years span::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -16px;
+      width: 1px;
+      height: 9px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 760px) {
+      .timeline-scroll { overflow-x: auto; }
+      .timeline-scroll .tl { min-width: 720px; }
+    }
+
     /* ===================== Synopsis content ===================== */
     .syn-body {
       width: 100%;
@@ -636,21 +733,33 @@
       <div class="title-rule" aria-hidden="true"></div>
 
       <div class="syn-body">
-        <p class="syn-text">Placeholder introduction for the education page. A short line or two that sets the context for the schooling and credentials listed below.</p>
+        <p class="syn-text">Placeholder introduction for the education page. A short line that sets the context for the timeline below.</p>
 
-        <div class="page-list body-sans">
-          <div class="entries">
-            <div class="entry">
-              <div class="role">Degree or Program Title</div>
-              <div class="meta">20XX – 20XX</div>
-              <div class="org">Institution Name</div>
-              <div class="detail">Placeholder description of the program, focus areas, honours, or involvement.</div>
-            </div>
-            <div class="entry">
-              <div class="role">Diploma or Certificate Title</div>
-              <div class="meta">20XX</div>
-              <div class="org">Institution Name</div>
-              <div class="detail">Placeholder description of the credential and what it covered.</div>
+        <div class="page-list wide body-sans timeline-scroll">
+          <div class="tl" role="img" aria-label="Education timeline from 2004 to 2027: Turnbull Elementary School, Sept 2010 to June 2016; Ashbury Middle School, 2016 to 2018; Ashbury High School, Sept 2018 to June 2022; University of Ottawa, Sept 2022 to May 2026.">
+            <div class="tl-track">
+              <div class="tl-labels">
+                <div class="tl-label a" style="--s:6.67;--e:12.5"><span class="tl-name">Turnbull Elementary School</span><span class="tl-date">Sept 2010 to June 2016</span></div>
+                <div class="tl-label b" style="--s:12.67;--e:14.5"><span class="tl-name">Ashbury Middle School</span><span class="tl-date">2016 to 2018</span></div>
+                <div class="tl-label a" style="--s:14.67;--e:18.5"><span class="tl-name">Ashbury High School</span><span class="tl-date">Sept 2018 to June 2022</span></div>
+                <div class="tl-label b" style="--s:18.67;--e:22.4"><span class="tl-name">University of Ottawa</span><span class="tl-date">Sept 2022 to May 2026</span></div>
+              </div>
+
+              <div class="tl-axis">
+                <span class="tl-seg" style="--s:6.67;--e:12.5"></span>
+                <span class="tl-seg" style="--s:12.67;--e:14.5"></span>
+                <span class="tl-seg" style="--s:14.67;--e:18.5"></span>
+                <span class="tl-seg" style="--s:18.67;--e:22.4"></span>
+              </div>
+
+              <div class="tl-years">
+                <span style="--i:0">2004</span><span style="--i:1">2005</span><span style="--i:2">2006</span><span style="--i:3">2007</span>
+                <span style="--i:4">2008</span><span style="--i:5">2009</span><span style="--i:6">2010</span><span style="--i:7">2011</span>
+                <span style="--i:8">2012</span><span style="--i:9">2013</span><span style="--i:10">2014</span><span style="--i:11">2015</span>
+                <span style="--i:12">2016</span><span style="--i:13">2017</span><span style="--i:14">2018</span><span style="--i:15">2019</span>
+                <span style="--i:16">2020</span><span style="--i:17">2021</span><span style="--i:18">2022</span><span style="--i:19">2023</span>
+                <span style="--i:20">2024</span><span style="--i:21">2025</span><span style="--i:22">2026</span><span style="--i:23">2027</span>
+              </div>
             </div>
           </div>
         </div>

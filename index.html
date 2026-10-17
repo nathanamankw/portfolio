@@ -197,13 +197,7 @@
       transform: translateY(-1px);
     }
     .scroll-btn svg { width: 20px; height: 20px; display: block; }
-    .scroll-btn.down { animation: bob 2.4s ease-in-out infinite; }
-    .scroll-btn.down:hover { animation-play-state: paused; }
 
-    @keyframes bob {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(6px); }
-    }
 
     /* ---------- Fixed top navigation ---------- */
     .nav {
@@ -263,8 +257,11 @@
       padding-top: clamp(78px, 9vh, 116px);
     }
     .section-title {
-      font-size: clamp(30px, 7vw, 104px);
+      font-size: clamp(26px, 4.6vw, 58px);
+      letter-spacing: 0.04em;
       text-align: center;
+      /* lighter stroke so the smaller heading stays refined */
+      -webkit-text-stroke: 0.5px rgba(255,255,255,0.8);
     }
 
     /* ---------- Section content ---------- */
@@ -395,7 +392,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html, .scroller { scroll-behavior: auto; }
-      .glass-name::after, .scroll-btn.down { animation: none; }
+      .glass-name::after { animation: none; }
     }
   </style>
 </head>
@@ -420,27 +417,27 @@
 
     <!-- ===== Synopsis & Ideology ===== -->
     <section class="screen top-aligned" id="synopsis">
-      <h2 class="glass-name section-title fit" data-frac="0.82" data-cap="120" data-text="SYNOPSIS&nbsp;&amp;&nbsp;IDEOLOGY">SYNOPSIS&nbsp;&amp;&nbsp;IDEOLOGY</h2>
+      <h2 class="glass-name section-title">SYNOPSIS &amp; IDEOLOGY</h2>
     </section>
 
     <!-- ===== Education ===== -->
     <section class="screen top-aligned" id="education">
-      <h2 class="glass-name section-title fit" data-frac="0.6" data-cap="120" data-text="EDUCATION">EDUCATION</h2>
+      <h2 class="glass-name section-title">EDUCATION</h2>
     </section>
 
     <!-- ===== Professional Experience ===== -->
     <section class="screen top-aligned" id="experience">
-      <h2 class="glass-name section-title fit" data-frac="0.86" data-cap="120" data-text="PROFESSIONAL&nbsp;EXPERIENCE">PROFESSIONAL&nbsp;EXPERIENCE</h2>
+      <h2 class="glass-name section-title">PROFESSIONAL EXPERIENCE</h2>
     </section>
 
     <!-- ===== Consistency in Holistic Endeavours ===== -->
     <section class="screen top-aligned" id="consistency">
-      <h2 class="glass-name section-title fit" data-frac="0.9" data-cap="110" data-text="CONSISTENCY&nbsp;IN&nbsp;HOLISTIC&nbsp;ENDEAVOURS">CONSISTENCY&nbsp;IN&nbsp;HOLISTIC&nbsp;ENDEAVOURS</h2>
+      <h2 class="glass-name section-title">CONSISTENCY IN HOLISTIC ENDEAVOURS</h2>
     </section>
 
     <!-- ===== Connect With Me ===== -->
     <section class="screen top-aligned" id="connect">
-      <h2 class="glass-name section-title fit" data-frac="0.78" data-cap="120" data-text="CONNECT&nbsp;WITH&nbsp;ME">CONNECT&nbsp;WITH&nbsp;ME</h2>
+      <h2 class="glass-name section-title">CONNECT WITH ME</h2>
     </section>
 
   </div>

@@ -77,6 +77,8 @@
       display: inline-block;
       font-weight: 500;
       line-height: 0.98;
+      /* thicken the thin hairlines without bulking the stems */
+      -webkit-text-stroke: 1.1px rgba(255,255,255,0.9);
       letter-spacing: 0.02em;
       text-align: center;
       text-transform: uppercase;
@@ -92,11 +94,13 @@
       );
       -webkit-background-clip: text;
       background-clip: text;
-      /* glass thickness: soft outer glow + crisp specular edge */
+      /* glass thickness: soft bluish glow + crisp specular edge */
       filter:
-        drop-shadow(0 1px 0 rgba(255,255,255,0.35))
-        drop-shadow(0 0 22px rgba(150,180,255,0.22))
-        drop-shadow(0 8px 34px rgba(0,0,0,0.6));
+        drop-shadow(0 1px 0 rgba(255,255,255,0.45))
+        drop-shadow(0 0 26px rgba(160,190,255,0.42))
+        drop-shadow(0 0 64px rgba(120,160,255,0.28))
+        drop-shadow(0 0 120px rgba(100,145,255,0.16))
+        drop-shadow(0 8px 34px rgba(0,0,0,0.55));
     }
 
     /* moving specular sheen clipped to the letters */

@@ -260,7 +260,7 @@
     /* Synopsis content sits centered, biased a little lower toward the controls */
     #synopsis {
       justify-content: center;
-      padding-top: clamp(104px, 12.5vh, 172px);
+      padding-top: clamp(88px, 11vh, 150px);
     }
     /* thin divider under the Synopsis heading */
     .title-rule {
@@ -449,23 +449,14 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
     }
     .viz-cap {
-      margin-top: 14px;
+      margin-top: 12px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
-      text-align: center;
-      max-width: 26ch;
-    }
-    .viz-section { display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 2vh, 22px); }
-    .viz-note {
-      font-family: 'Bodoni Moda', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(12px, 1vw, 14px);
-      letter-spacing: 0.02em;
       color: rgba(255,255,255,0.5);
       text-align: center;
+      max-width: 30ch;
     }
 
     /* --- Water drop + ripple (transform/opacity only) --- */
@@ -578,7 +569,7 @@
 
       <div class="syn-body">
         <p class="syn-text">
-          I'm a person that believes in holistic living, that everything in life and in work is interconnected. If a student does not prepare for an upcoming exam, the most likely result is failure. In the same fashion, if someone at work does not understand or have the capabilities to perform their role on a project team, the whole team is bottlenecked and the project stalls. These anecdotes exemplify interconnected actions and results. I live by this thesis, in my personal life and in my work: ultimately, actions have consequences, and you can often understand the outcomes, and the why, through data, inference, and similar&nbsp;historical&nbsp;events.
+          I'm a person that believes in holistic living, that everything in life and in work is interconnected. If a student does not prepare for an upcoming exam, the most likely result is failure. In the same fashion, if someone at work does not understand or have the capabilities to perform their role on a project team, the whole team is bottlenecked and the project stalls. These anecdotes exemplify interconnected actions and results. I live by this thesis, in my personal life and in my work: ultimately, actions have consequences, and you can often understand the outcomes, and the why, through data, inference, and similar historical events.
         </p>
 
         <blockquote class="syn-quote">
@@ -586,7 +577,6 @@
           <cite>Ralph Waldo Emerson</cite>
         </blockquote>
 
-        <div class="viz-section">
         <div class="viz-row">
           <!-- Water drop + ripple -->
           <div class="viz-wrap">
@@ -596,7 +586,7 @@
               <span class="ring r2"></span>
               <span class="ring r3"></span>
             </div>
-            <p class="viz-cap">One action creates a ripple</p>
+            <p class="viz-cap">One action sends ripples outward</p>
           </div>
 
           <!-- Network of influence -->
@@ -636,11 +626,8 @@
                 </g>
               </svg>
             </div>
-            <p class="viz-cap">The ripple reaches the whole system</p>
+            <p class="viz-cap">…and through the whole system, the “rippling effect” (Irvin&nbsp;D.&nbsp;Yalom)</p>
           </div>
-        </div>
-
-        <p class="viz-note">the “rippling effect,” after Irvin&nbsp;D.&nbsp;Yalom</p>
         </div>
       </div>
     </section>

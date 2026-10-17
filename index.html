@@ -212,7 +212,7 @@
 
     <!-- ===== Screen 1 ===== -->
     <section class="screen" id="top">
-      <h1 class="glass-name hero-name" data-text="NATHAN&nbsp;AMANKWAH">NATHAN&nbsp;AMANKWAH</h1>
+      <h1 class="glass-name hero-name fit" data-frac="0.88" data-cap="170" data-text="NATHAN&nbsp;AMANKWAH">NATHAN&nbsp;AMANKWAH</h1>
       <p class="eyebrow">Documentation<span class="dot">•</span>Website<span class="dot">•</span>Memoir</p>
 
       <button class="scroll-btn down" id="goDown" aria-label="Scroll down">
@@ -224,7 +224,7 @@
 
     <!-- ===== Screen 2 ===== -->
     <section class="screen screen-synopsis" id="synopsis">
-      <h2 class="glass-name synopsis-title" data-text="SYNOPSIS&nbsp;&amp;&nbsp;IDEOLOGY">SYNOPSIS&nbsp;&amp;&nbsp;IDEOLOGY</h2>
+      <h2 class="glass-name synopsis-title fit" data-frac="0.82" data-cap="120" data-text="SYNOPSIS&nbsp;&amp;&nbsp;IDEOLOGY">SYNOPSIS&nbsp;&amp;&nbsp;IDEOLOGY</h2>
 
       <button class="scroll-btn up" id="goUp" aria-label="Scroll up">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -245,6 +245,23 @@
     document.getElementById('goUp').addEventListener('click', () => {
       top.scrollIntoView({ behavior: 'smooth' });
     });
+
+    /* Fit each headline to the viewport width so it's always fully visible
+       and perfectly centered, with equal margins on both sides. */
+    function fitHeadlines() {
+      document.querySelectorAll('.fit').forEach((el) => {
+        const frac = parseFloat(el.dataset.frac || '0.9');
+        const cap = parseFloat(el.dataset.cap || '170');
+        el.style.fontSize = '100px';
+        const avail = window.innerWidth * frac;
+        const w = el.scrollWidth || 1;
+        el.style.fontSize = Math.min(cap, (100 * avail) / w) + 'px';
+      });
+    }
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(fitHeadlines);
+    fitHeadlines();
+    window.addEventListener('resize', fitHeadlines);
   </script>
 </body>
 </html>

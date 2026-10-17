@@ -200,37 +200,6 @@
     .scroll-btn.down { animation: bob 2.4s ease-in-out infinite; }
     .scroll-btn.down:hover { animation-play-state: paused; }
 
-    /* Learn More — liquid-glass CTA pill */
-    .cta {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      font-size: clamp(11px, 1vw, 13px);
-      color: #fff;
-      cursor: pointer;
-      padding: 14px 26px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.2);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.38),
-        inset 0 -8px 16px rgba(255,255,255,0.05),
-        0 10px 26px rgba(0,0,0,0.4);
-      transition: background 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
-    }
-    .cta:hover {
-      background: rgba(150,185,255,0.2);
-      border-color: rgba(160,190,255,0.55);
-      transform: translateY(-1px);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.45),
-        0 0 26px rgba(150,185,255,0.4),
-        0 10px 26px rgba(0,0,0,0.4);
-    }
-
     @keyframes bob {
       0%, 100% { transform: translateY(0); }
       50%      { transform: translateY(6px); }
@@ -510,12 +479,6 @@
         controls.appendChild(up);
       }
       if (next) {
-        const cta = document.createElement('button');
-        cta.className = 'cta';
-        cta.textContent = 'Learn More';
-        cta.addEventListener('click', () => goto(next));
-        controls.appendChild(cta);
-
         const down = document.createElement('button');
         down.className = 'scroll-btn down';
         down.setAttribute('aria-label', 'Next section');

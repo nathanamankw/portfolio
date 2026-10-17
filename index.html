@@ -393,11 +393,19 @@
     }
     .syn-text {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      max-width: 90ch;
+      max-width: 58ch;
       text-align: center;
-      font-size: clamp(13px, 1.08vw, 16px);
-      line-height: 2.05;
+      font-size: clamp(14px, 1.1vw, 17px);
+      line-height: 2;
       color: rgba(255,255,255,0.72);
+    }
+    .viz-note {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(12px, 1vw, 14px);
+      letter-spacing: 0.02em;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
     }
     .syn-quote {
       font-family: 'Bodoni Moda', Georgia, serif;
@@ -558,7 +566,7 @@
 
       <div class="syn-body">
         <p class="syn-text">
-          I'm a person that believes in holistic living, that everything in life and in work is interconnected. If a student does not prepare for an upcoming exam, the most likely result is failure. In the same fashion, if someone at work does not understand or have the capabilities to perform their role on a project team, the whole team is bottlenecked and the project stalls. These anecdotes exemplify interconnected actions and results. I live by this thesis, in my personal life and in my work: ultimately, actions have consequences, and you can often understand the outcomes, and the why, through data, inference, and similar historical events.
+          I believe in holistic living: everything in life and work is interconnected. A student who skips studying fails the exam. A teammate who cannot carry their role stalls the whole project. Actions have consequences, and with data, inference, and past patterns, the why is rarely a mystery.
         </p>
 
         <blockquote class="syn-quote">
@@ -575,7 +583,7 @@
               <span class="ring r2"></span>
               <span class="ring r3"></span>
             </div>
-            <p class="viz-cap">One action sends ripples outward</p>
+            <p class="viz-cap">A single action</p>
           </div>
 
           <!-- Network of influence -->
@@ -615,9 +623,11 @@
                 </g>
               </svg>
             </div>
-            <p class="viz-cap">…and through the whole system, the “rippling effect” (Irvin&nbsp;D.&nbsp;Yalom)</p>
+            <p class="viz-cap">Ripples through the whole system</p>
           </div>
         </div>
+
+        <p class="viz-note">the rippling effect, after Irvin&nbsp;D.&nbsp;Yalom</p>
       </div>
     </section>
 

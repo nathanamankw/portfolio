@@ -556,9 +556,9 @@
     }
 
     /* tighter vertical rhythm on this page so the details clear the buttons */
-    #education .syn-body { gap: clamp(16px, 3.4vh, 46px); }
+    #education .syn-body { gap: clamp(22px, 4.4vh, 56px); }
     @media (min-height: 801px) and (max-height: 940px) {
-      #education .syn-body { gap: 20px; }
+      #education .syn-body { gap: 30px; }
     }
     .tl-years { height: 30px; }
     .tl-hint {
@@ -570,12 +570,12 @@
       color: rgba(255,255,255,0.4);
     }
 
-    /* details for the selected school */
-    .tl-detail { width: 100%; max-width: 940px; }
+    /* details for the selected school (compact card) */
+    .tl-detail { width: 100%; max-width: 1040px; }
     .tl-panel {
       display: none;
-      padding: clamp(16px, 1.8vw, 24px) clamp(18px, 2.2vw, 28px);
-      border-radius: 18px;
+      padding: clamp(12px, 1.1vw, 16px) clamp(16px, 1.8vw, 24px);
+      border-radius: 16px;
       background: rgba(255,255,255,0.035);
       border: 1px solid rgba(var(--rgb), 0.3);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 0 28px rgba(var(--rgb), 0.1);
@@ -588,40 +588,51 @@
       from { opacity: 0; transform: translateY(6px); }
       to   { opacity: 1; transform: none; }
     }
+    .pn-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
     .pn-tag {
-      display: block;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.16em;
+      white-space: nowrap;
       color: rgba(var(--rgb), 1);
-      margin-bottom: 8px;
     }
     .pn-title {
       font-family: 'Bodoni Moda', Georgia, serif;
       font-weight: 500;
-      font-size: clamp(17px, 1.6vw, 22px);
+      font-size: clamp(16px, 1.4vw, 20px);
       line-height: 1.25;
       color: #fff;
     }
     .pn-org {
-      margin-top: 6px;
+      margin-top: 4px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: rgba(255,255,255,0.62);
     }
     .pn-line {
-      margin-top: 10px;
+      margin-top: 6px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(12.5px, 1vw, 14.5px);
-      line-height: 1.6;
+      font-size: clamp(12.5px, 0.95vw, 13.5px);
+      line-height: 1.5;
       color: rgba(255,255,255,0.72);
     }
+    .pn-involve {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 10px;
+    }
     .pn-sub {
-      display: block;
-      margin: 12px 0 8px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 10px;
       text-transform: uppercase;
@@ -630,7 +641,7 @@
     }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid rgba(var(--rgb), 0.35);
       background: rgba(var(--rgb), 0.08);
@@ -650,7 +661,7 @@
 
     /* compact mode for short windows so the open card clears the buttons */
     @media (max-height: 800px) {
-      #education .syn-body { gap: 10px; }
+      #education .syn-body { gap: 18px; }
       .edu-intro { gap: 4px; }
       .tl-labels { height: 112px; }
       .tl-label.b { bottom: 64px; --lead: 64px; }
@@ -658,9 +669,9 @@
       .tl-years span { top: 10px; }
       .tl-years span::before { top: -14px; }
       .tl-hint { margin-top: 0; }
-      .tl-panel { padding: 12px 22px; }
-      .pn-sub { margin: 8px 0 6px; }
-      .pn-line { margin-top: 6px; }
+      .tl-panel { padding: 10px 20px; }
+      .pn-involve { margin-top: 8px; }
+      .pn-line { margin-top: 4px; }
     }
 
     /* ===================== Synopsis content ===================== */
@@ -955,38 +966,35 @@
 
         <div class="tl-detail" aria-live="polite">
           <div class="tl-panel" data-k="elem" style="--rgb:232,184,106">
-            <span class="pn-tag">Sept 2010 to June 2016</span>
-            <h3 class="pn-title">Turnbull Elementary School</h3>
+            <div class="pn-head"><h3 class="pn-title">Turnbull Elementary School</h3><span class="pn-tag">Sept 2010 to June 2016</span></div>
           </div>
 
           <div class="tl-panel" data-k="mid" style="--rgb:95,208,192">
-            <span class="pn-tag">Sept 2016 to June 2018</span>
-            <h3 class="pn-title">Ashbury Middle School</h3>
+            <div class="pn-head"><h3 class="pn-title">Ashbury Middle School</h3><span class="pn-tag">Sept 2016 to June 2018</span></div>
           </div>
 
           <div class="tl-panel" data-k="hs" style="--rgb:167,139,250">
-            <span class="pn-tag">Sept 2018 to June 2022</span>
-            <h3 class="pn-title">Ontario Secondary School Diploma &amp; IB Certificate</h3>
+            <div class="pn-head"><h3 class="pn-title">Ontario Secondary School Diploma &amp; IB Certificate</h3><span class="pn-tag">Sept 2018 to June 2022</span></div>
             <div class="pn-org">Ashbury College · 2022</div>
           </div>
 
           <div class="tl-panel" data-k="uni" style="--rgb:110,168,255">
-            <span class="pn-tag">Sept 2022 to May 2026</span>
-            <h3 class="pn-title">Honours Bachelor of Commerce</h3>
+            <div class="pn-head"><h3 class="pn-title">Honours Bachelor of Commerce</h3><span class="pn-tag">Sept 2022 to May 2026</span></div>
             <div class="pn-org">University of Ottawa · Telfer School of Management</div>
             <p class="pn-line">Double Degree in Business Technology Management &amp; Finance · 2026</p>
-            <span class="pn-sub">Involvement</span>
-            <div class="chips">
-              <span class="chip">VP of Finance, Telfer BIPOC Business Society</span>
-              <span class="chip">Director of Internal Relations</span>
-              <span class="chip">Member, Finance Society</span>
-              <span class="chip">Member, Business Technology Association</span>
+            <div class="pn-involve">
+              <span class="pn-sub">Involvement</span>
+              <div class="chips">
+                <span class="chip">VP of Finance, Telfer BIPOC Business Society</span>
+                <span class="chip">Director of Internal Relations</span>
+                <span class="chip">Member, Finance Society</span>
+                <span class="chip">Member, Business Technology Association</span>
+              </div>
             </div>
           </div>
 
           <div class="tl-panel" data-k="next" style="--rgb:240,140,180">
-            <span class="pn-tag">Pending</span>
-            <h3 class="pn-title">Upcoming Master&#8217;s Program</h3>
+            <div class="pn-head"><h3 class="pn-title">Upcoming Master&#8217;s Program</h3><span class="pn-tag">Pending</span></div>
           </div>
         </div>
       </div>
@@ -1196,6 +1204,26 @@
       });
     })();
 
+    /* Centre the timeline's schools (bars + names) under the quote. The axis
+       runs 2008 to 2030, but the schools sit right of its middle, so shift the
+       whole track until the cluster is centred. Skipped on narrow screens,
+       where the timeline scrolls sideways instead. */
+    const tlTrack = document.querySelector('.tl-track');
+    function centerTimeline() {
+      if (!tlTrack) return;
+      tlTrack.style.transform = '';
+      if (window.innerWidth <= 760) return;
+      let left = Infinity, right = -Infinity;
+      tlTrack.querySelectorAll('.tl-label, .tl-seg').forEach((n) => {
+        const b = n.getBoundingClientRect();
+        left = Math.min(left, b.left);
+        right = Math.max(right, b.right);
+      });
+      const q = document.querySelector('.edu-quote').getBoundingClientRect();
+      const shift = (q.left + q.width / 2) - (left + right) / 2;
+      tlTrack.style.transform = 'translateX(' + shift.toFixed(1) + 'px)';
+    }
+
     /* Put every page title at the same height as the Synopsis title. */
     const synSection = document.getElementById('synopsis');
     const synTitle = synSection.querySelector('.section-title');
@@ -1205,13 +1233,14 @@
       const offset = synTitle.getBoundingClientRect().top - synSection.getBoundingClientRect().top;
       otherPages.forEach((s) => { s.style.paddingTop = offset + 'px'; });
     }
-    fontsReady.then(alignTitles);
+    fontsReady.then(() => { alignTitles(); centerTimeline(); });
     alignTitles();
+    centerTimeline();
 
     let resizeRAF;
     window.addEventListener('resize', () => {
       cancelAnimationFrame(resizeRAF);
-      resizeRAF = requestAnimationFrame(() => { fitHeadlines(); alignTitles(); });
+      resizeRAF = requestAnimationFrame(() => { fitHeadlines(); alignTitles(); centerTimeline(); });
     });
   </script>
 </body>

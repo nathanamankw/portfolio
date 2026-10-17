@@ -47,8 +47,8 @@
 
     .screen {
       position: relative;
-      height: 100vh;
-      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
       scroll-snap-align: start;
       scroll-snap-stop: always;
       display: flex;
@@ -229,11 +229,131 @@
     /* ---------- Top-aligned section headings ---------- */
     .top-aligned {
       justify-content: flex-start;
-      padding-top: clamp(96px, 18vh, 200px);
+      padding-top: clamp(78px, 9vh, 116px);
     }
     .section-title {
       font-size: clamp(30px, 7vw, 104px);
       text-align: center;
+    }
+
+    /* ---------- Section content ---------- */
+    .body-sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .content {
+      width: 100%;
+      max-width: 1040px;
+      margin: clamp(34px, 6vh, 72px) auto 0;
+      flex: 0 0 auto;
+    }
+
+    /* Synopsis prose */
+    .prose {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .prose .lede {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(20px, 2.6vw, 34px);
+      line-height: 1.35;
+      color: rgba(255,255,255,0.92);
+      letter-spacing: 0.005em;
+    }
+    .prose p {
+      margin-top: clamp(18px, 2.4vh, 28px);
+      font-size: clamp(14px, 1.15vw, 17px);
+      line-height: 1.75;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* Education + experience entries */
+    .entries { display: flex; flex-direction: column; gap: 0; }
+    .entry {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 24px;
+      align-items: baseline;
+      padding: clamp(16px, 2.4vh, 24px) 0;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .entry:last-child { border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .entry .role {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-size: clamp(18px, 2vw, 26px);
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+    .entry .org {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(12px, 1vw, 14px);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(160,190,255,0.85);
+    }
+    .entry .meta {
+      grid-column: 2;
+      grid-row: 1;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(11px, 1vw, 13px);
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.5);
+      white-space: nowrap;
+      text-align: right;
+    }
+    .entry .detail {
+      grid-column: 1 / -1;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(13px, 1.05vw, 15px);
+      line-height: 1.6;
+      color: rgba(255,255,255,0.58);
+      max-width: 72ch;
+    }
+
+    /* Consistency pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+    }
+    .pillar {
+      padding: clamp(20px, 2.6vw, 30px);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.1);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+    .pillar h3 {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(18px, 1.8vw, 24px);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .pillar .span {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(160,190,255,0.85);
+      margin-bottom: 12px;
+    }
+    .pillar p {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(13px, 1.05vw, 15px);
+      line-height: 1.65;
+      color: rgba(255,255,255,0.6);
+    }
+
+    @media (max-width: 760px) {
+      .pillars { grid-template-columns: 1fr; }
+      .entry { grid-template-columns: 1fr; }
+      .entry .meta { grid-column: 1; grid-row: auto; text-align: left; }
     }
 
     @media (max-width: 600px) {
@@ -256,6 +376,7 @@
     <a href="#education" data-target="education">Education</a>
     <a href="#experience" data-target="experience">Professional Experience</a>
     <a href="#consistency" data-target="consistency">Consistency in Holistic Endeavours</a>
+    <a href="#connect" data-target="connect">Connect With Me</a>
   </nav>
 
   <div class="scroller" id="scroller">
@@ -290,6 +411,11 @@
     <!-- ===== Consistency in Holistic Endeavours ===== -->
     <section class="screen top-aligned" id="consistency">
       <h2 class="glass-name section-title fit" data-frac="0.9" data-cap="110" data-text="CONSISTENCY&nbsp;IN&nbsp;HOLISTIC&nbsp;ENDEAVOURS">CONSISTENCY&nbsp;IN&nbsp;HOLISTIC&nbsp;ENDEAVOURS</h2>
+    </section>
+
+    <!-- ===== Connect With Me ===== -->
+    <section class="screen top-aligned" id="connect">
+      <h2 class="glass-name section-title fit" data-frac="0.78" data-cap="120" data-text="CONNECT&nbsp;WITH&nbsp;ME">CONNECT&nbsp;WITH&nbsp;ME</h2>
     </section>
 
   </div>

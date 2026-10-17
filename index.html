@@ -252,17 +252,14 @@
     }
 
     /* ---------- Top-aligned section headings ---------- */
+    /* Every page's content sits centered between the nav and the controls,
+       biased a little lower toward the controls (same layout as Synopsis) */
     .top-aligned {
-      justify-content: flex-start;
-      padding-top: clamp(78px, 9vh, 116px);
-      padding-bottom: clamp(96px, 13vh, 128px);
-    }
-    /* Synopsis content sits centered, biased a little lower toward the controls */
-    #synopsis {
       justify-content: center;
       padding-top: clamp(88px, 11vh, 150px);
+      padding-bottom: clamp(96px, 13vh, 128px);
     }
-    /* thin divider under the Synopsis heading */
+    /* thin divider under each page heading */
     .title-rule {
       width: clamp(130px, 16vw, 240px);
       height: 1px;
@@ -281,11 +278,9 @@
     .body-sans {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
     }
-    .content {
+    .page-list {
       width: 100%;
-      max-width: 1040px;
-      margin: clamp(34px, 6vh, 72px) auto 0;
-      flex: 0 0 auto;
+      max-width: 900px;
     }
 
     /* Synopsis prose */
@@ -314,22 +309,22 @@
     .entry {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 6px 24px;
+      gap: 5px 24px;
       align-items: baseline;
-      padding: clamp(16px, 2.4vh, 24px) 0;
+      padding: clamp(12px, 1.8vh, 18px) 0;
       border-top: 1px solid rgba(255,255,255,0.12);
     }
     .entry:last-child { border-bottom: 1px solid rgba(255,255,255,0.12); }
     .entry .role {
       font-family: 'Bodoni Moda', Georgia, serif;
-      font-size: clamp(18px, 2vw, 26px);
+      font-size: clamp(15px, 1.4vw, 20px);
       font-weight: 500;
       color: #fff;
       letter-spacing: 0.01em;
     }
     .entry .org {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(12px, 1vw, 14px);
+      font-size: clamp(10px, 0.8vw, 11.5px);
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: rgba(160,190,255,0.85);
@@ -338,7 +333,7 @@
       grid-column: 2;
       grid-row: 1;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(11px, 1vw, 13px);
+      font-size: clamp(10px, 0.8vw, 12px);
       letter-spacing: 0.08em;
       color: rgba(255,255,255,0.5);
       white-space: nowrap;
@@ -347,9 +342,9 @@
     .entry .detail {
       grid-column: 1 / -1;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(13px, 1.05vw, 15px);
-      line-height: 1.6;
-      color: rgba(255,255,255,0.58);
+      font-size: clamp(12.5px, 1vw, 14.5px);
+      line-height: 1.7;
+      color: rgba(255,255,255,0.6);
       max-width: 72ch;
     }
 
@@ -360,7 +355,7 @@
       gap: clamp(16px, 2vw, 28px);
     }
     .pillar {
-      padding: clamp(20px, 2.6vw, 30px);
+      padding: clamp(16px, 1.8vw, 22px);
       border-radius: 18px;
       background: rgba(255,255,255,0.035);
       border: 1px solid rgba(255,255,255,0.1);
@@ -371,23 +366,23 @@
     .pillar h3 {
       font-family: 'Bodoni Moda', Georgia, serif;
       font-weight: 500;
-      font-size: clamp(18px, 1.8vw, 24px);
+      font-size: clamp(15px, 1.4vw, 19px);
       color: #fff;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .pillar .span {
       display: block;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: rgba(160,190,255,0.85);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .pillar p {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(13px, 1.05vw, 15px);
-      line-height: 1.65;
+      font-size: clamp(12.5px, 1vw, 14px);
+      line-height: 1.7;
       color: rgba(255,255,255,0.6);
     }
 
@@ -636,21 +631,118 @@
     <!-- ===== Education ===== -->
     <section class="screen top-aligned" id="education">
       <h2 class="glass-name section-title">EDUCATION</h2>
+      <div class="title-rule" aria-hidden="true"></div>
+
+      <div class="syn-body">
+        <p class="syn-text">Placeholder introduction for the education page. A short line or two that sets the context for the schooling and credentials listed below.</p>
+
+        <div class="page-list body-sans">
+          <div class="entries">
+            <div class="entry">
+              <div class="role">Degree or Program Title</div>
+              <div class="meta">20XX – 20XX</div>
+              <div class="org">Institution Name</div>
+              <div class="detail">Placeholder description of the program, focus areas, honours, or involvement.</div>
+            </div>
+            <div class="entry">
+              <div class="role">Diploma or Certificate Title</div>
+              <div class="meta">20XX</div>
+              <div class="org">Institution Name</div>
+              <div class="detail">Placeholder description of the credential and what it covered.</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Professional Experience ===== -->
     <section class="screen top-aligned" id="experience">
       <h2 class="glass-name section-title">PROFESSIONAL EXPERIENCE</h2>
+      <div class="title-rule" aria-hidden="true"></div>
+
+      <div class="syn-body">
+        <p class="syn-text">Placeholder introduction for the experience page. A short line or two that frames the roles and the kind of work listed below.</p>
+
+        <div class="page-list body-sans">
+          <div class="entries">
+            <div class="entry">
+              <div class="role">Job Title</div>
+              <div class="meta">Month 20XX – Present</div>
+              <div class="org">Company Name · Location</div>
+              <div class="detail">Placeholder summary of responsibilities and a key result or outcome.</div>
+            </div>
+            <div class="entry">
+              <div class="role">Job Title</div>
+              <div class="meta">Month 20XX – Month 20XX</div>
+              <div class="org">Company Name · Location</div>
+              <div class="detail">Placeholder summary of responsibilities and a key result or outcome.</div>
+            </div>
+            <div class="entry">
+              <div class="role">Job Title</div>
+              <div class="meta">Month 20XX – Month 20XX</div>
+              <div class="org">Company Name · Location</div>
+              <div class="detail">Placeholder summary of responsibilities and a key result or outcome.</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Consistency in Holistic Endeavours ===== -->
     <section class="screen top-aligned" id="consistency">
       <h2 class="glass-name section-title">CONSISTENCY IN HOLISTIC ENDEAVOURS</h2>
+      <div class="title-rule" aria-hidden="true"></div>
+
+      <div class="syn-body">
+        <p class="syn-text">Placeholder introduction for the holistic endeavours page. A short line or two on the commitments and habits that show up across life and work.</p>
+
+        <div class="page-list body-sans">
+          <div class="pillars">
+            <div class="pillar">
+              <span class="span">Category · Years</span>
+              <h3>Endeavour One</h3>
+              <p>Placeholder description of the commitment and what it involves.</p>
+            </div>
+            <div class="pillar">
+              <span class="span">Category · Years</span>
+              <h3>Endeavour Two</h3>
+              <p>Placeholder description of the commitment and what it involves.</p>
+            </div>
+            <div class="pillar">
+              <span class="span">Category · Years</span>
+              <h3>Endeavour Three</h3>
+              <p>Placeholder description of the commitment and what it involves.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Connect With Me ===== -->
     <section class="screen top-aligned" id="connect">
       <h2 class="glass-name section-title">CONNECT WITH ME</h2>
+      <div class="title-rule" aria-hidden="true"></div>
+
+      <div class="syn-body">
+        <p class="syn-text">Placeholder invitation to get in touch. A short line or two on what to reach out about and how quickly to expect a reply.</p>
+
+        <div class="page-list body-sans">
+          <div class="entries">
+            <div class="entry">
+              <div class="role">Email</div>
+              <div class="org">name@example.com</div>
+            </div>
+            <div class="entry">
+              <div class="role">LinkedIn</div>
+              <div class="org">linkedin.com/in/your-name</div>
+            </div>
+            <div class="entry">
+              <div class="role">Location</div>
+              <div class="org">City, Province</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
   </div>

@@ -252,13 +252,15 @@
     }
 
     /* ---------- Top-aligned section headings ---------- */
-    /* Every page's content sits centered between the nav and the controls,
-       biased a little lower toward the controls (same layout as Synopsis) */
+    /* Synopsis centers its content between the nav and the controls. Every
+       other page is anchored at the top and given the same title offset as
+       Synopsis (set by script below), so all titles sit at the same height. */
     .top-aligned {
-      justify-content: center;
+      justify-content: flex-start;
       padding-top: clamp(88px, 11vh, 150px);
       padding-bottom: clamp(96px, 13vh, 128px);
     }
+    #synopsis { justify-content: center; }
     /* thin divider under each page heading */
     .title-rule {
       width: clamp(130px, 16vw, 240px);
@@ -824,10 +826,22 @@
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
     fontsReady.then(fitHeadlines);
     fitHeadlines();
+    /* Put every page title at the same height as the Synopsis title. */
+    const synSection = document.getElementById('synopsis');
+    const synTitle = synSection.querySelector('.section-title');
+    const otherPages = Array.from(document.querySelectorAll('.top-aligned')).filter((s) => s !== synSection);
+    function alignTitles() {
+      otherPages.forEach((s) => { s.style.paddingTop = ''; });
+      const offset = synTitle.getBoundingClientRect().top - synSection.getBoundingClientRect().top;
+      otherPages.forEach((s) => { s.style.paddingTop = offset + 'px'; });
+    }
+    fontsReady.then(alignTitles);
+    alignTitles();
+
     let resizeRAF;
     window.addEventListener('resize', () => {
       cancelAnimationFrame(resizeRAF);
-      resizeRAF = requestAnimationFrame(fitHeadlines);
+      resizeRAF = requestAnimationFrame(() => { fitHeadlines(); alignTitles(); });
     });
   </script>
 </body>

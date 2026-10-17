@@ -258,15 +258,11 @@
       padding-bottom: clamp(96px, 13vh, 128px);
     }
     .section-title {
-      font-size: clamp(24px, 4vw, 52px);
-      font-weight: 400;
-      letter-spacing: 0.1em;
+      font-size: clamp(26px, 4.6vw, 58px);
+      letter-spacing: 0.04em;
       text-align: center;
-      /* flat, refined Didone: no stroke, softer glow */
-      -webkit-text-stroke: 0;
-      filter:
-        drop-shadow(0 0 18px rgba(150,185,255,0.26))
-        drop-shadow(0 3px 14px rgba(0,0,0,0.4));
+      /* lighter stroke so the smaller heading stays refined */
+      -webkit-text-stroke: 0.5px rgba(255,255,255,0.8);
     }
 
     /* ---------- Section content ---------- */
@@ -387,67 +383,40 @@
     .syn-body {
       width: 100%;
       max-width: 1120px;
-      margin: clamp(30px, 5vh, 60px) auto 0;
+      margin: clamp(20px, 3vh, 38px) auto 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(34px, 5.5vh, 64px);
-    }
-    .syn-lede {
-      font-family: 'Bodoni Moda', Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(22px, 2.6vw, 34px);
-      line-height: 1.25;
-      letter-spacing: 0.01em;
-      color: rgba(255,255,255,0.95);
-      text-align: center;
+      gap: clamp(20px, 3.2vh, 36px);
     }
     .syn-text {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      font-weight: 300;
-      max-width: 52ch;
+      max-width: 68ch;
       text-align: center;
-      font-size: clamp(14px, 1.05vw, 16px);
-      line-height: 1.95;
-      letter-spacing: 0.012em;
-      color: rgba(255,255,255,0.66);
+      font-size: clamp(13px, 1.08vw, 16px);
+      line-height: 1.75;
+      color: rgba(255,255,255,0.72);
     }
     .syn-quote {
       font-family: 'Bodoni Moda', Georgia, serif;
       font-style: italic;
-      font-weight: 400;
-      font-size: clamp(19px, 2vw, 28px);
-      line-height: 1.45;
-      letter-spacing: 0.01em;
-      color: rgba(255,255,255,0.9);
+      font-size: clamp(18px, 2vw, 27px);
+      line-height: 1.4;
+      color: rgba(255,255,255,0.92);
       text-align: center;
-      max-width: 24ch;
+      max-width: 22ch;
     }
     .syn-quote cite {
       display: block;
-      margin-top: 16px;
+      margin-top: 12px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-style: normal;
       font-size: 11px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(160,190,255,0.8);
-    }
-    .viz-note {
-      font-family: 'Bodoni Moda', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(12px, 1vw, 14px);
-      letter-spacing: 0.02em;
-      color: rgba(255,255,255,0.5);
-      text-align: center;
+      color: rgba(160,190,255,0.85);
     }
 
-    .viz-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(16px, 2.4vh, 24px);
-    }
     .viz-row {
       display: flex;
       gap: clamp(18px, 2.6vw, 40px);
@@ -585,10 +554,8 @@
       <h2 class="glass-name section-title">SYNOPSIS &amp; IDEOLOGY</h2>
 
       <div class="syn-body">
-        <p class="syn-lede">Nothing happens in isolation.</p>
-
         <p class="syn-text">
-          Every action is a stone dropped in still water. A student who skips the preparation meets the failure. A teammate who cannot carry their role stalls the whole project. These are not coincidences; they are consequences. I live and work by this idea: outcomes follow actions, and with data, inference, and the echo of similar events before them, the reason why becomes clear.
+          I'm a person that believes in holistic living — that everything in life and in work is interconnected. If a student does not prepare for an upcoming exam, the most likely result is failure. In the same fashion, if someone at work does not understand or have the capabilities to perform their role on a project team, the whole team is bottlenecked and the project stalls. These anecdotes exemplify interconnected actions and results. I live by this thesis, in my personal life and in my work: ultimately, actions have consequences — and you can often understand the outcomes, and the why, through data, inference, and similar historical events.
         </p>
 
         <blockquote class="syn-quote">
@@ -596,7 +563,6 @@
           <cite>Ralph Waldo Emerson</cite>
         </blockquote>
 
-        <div class="viz-section">
         <div class="viz-row">
           <!-- Water drop + ripple -->
           <div class="viz-wrap">
@@ -606,7 +572,7 @@
               <span class="ring r2"></span>
               <span class="ring r3"></span>
             </div>
-            <p class="viz-cap">A single action</p>
+            <p class="viz-cap">One action sends ripples outward</p>
           </div>
 
           <!-- Network of influence -->
@@ -646,11 +612,8 @@
                 </g>
               </svg>
             </div>
-            <p class="viz-cap">Felt across the whole system</p>
+            <p class="viz-cap">…and through the whole system — the “rippling effect” (Irvin&nbsp;D.&nbsp;Yalom)</p>
           </div>
-        </div>
-
-        <p class="viz-note">the rippling effect, after Irvin&nbsp;D.&nbsp;Yalom</p>
         </div>
       </div>
     </section>

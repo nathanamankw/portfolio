@@ -215,7 +215,11 @@
       background: linear-gradient(to bottom, rgba(6,9,16,0.55), rgba(6,9,16,0));
     }
     /* liquid-glass pill buttons */
-    .nav a {
+    .nav button {
+      margin: 0;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
       font-weight: 500;
       text-transform: uppercase;
@@ -236,12 +240,12 @@
         0 6px 18px rgba(0,0,0,0.3);
       transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
     }
-    .nav a:hover {
+    .nav button:hover {
       color: #fff;
       background: rgba(255,255,255,0.13);
       transform: translateY(-1px);
     }
-    .nav a.active {
+    .nav button.active {
       color: #fff;
       background: rgba(150,185,255,0.16);
       border-color: rgba(160,190,255,0.5);
@@ -819,7 +823,7 @@
     @media (max-width: 600px) {
       .eyebrow { letter-spacing: 0.3em; }
       .nav { gap: 10px 16px; letter-spacing: 0.18em; }
-      .nav a { letter-spacing: 0.16em; }
+      .nav button { letter-spacing: 0.16em; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -831,12 +835,12 @@
 <body>
   <!-- Fixed top navigation -->
   <nav class="nav" id="nav" aria-label="Sections">
-    <a href="#top" data-target="top">Home</a>
-    <a href="#synopsis" data-target="synopsis">Synopsis</a>
-    <a href="#education" data-target="education">Education</a>
-    <a href="#experience" data-target="experience">Professional Experience</a>
-    <a href="#consistency" data-target="consistency">Holistic Endeavours</a>
-    <a href="#connect" data-target="connect">Connect</a>
+    <button type="button" data-target="top">Home</button>
+    <button type="button" data-target="synopsis">Synopsis</button>
+    <button type="button" data-target="education">Education</button>
+    <button type="button" data-target="experience">Professional Experience</button>
+    <button type="button" data-target="consistency">Holistic Endeavours</button>
+    <button type="button" data-target="connect">Connect</button>
   </nav>
 
   <div class="scroller" id="scroller">
@@ -1096,12 +1100,12 @@
     const scroller = document.getElementById('scroller');
 
     // Smooth-scroll from the top nav
-    document.querySelectorAll('.nav a').forEach((link) => {
+    document.querySelectorAll('.nav button').forEach((link) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         const el = document.getElementById(link.dataset.target);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
-        document.querySelectorAll('.nav a').forEach((l) => l.classList.toggle('active', l === link));
+        document.querySelectorAll('.nav button').forEach((l) => l.classList.toggle('active', l === link));
       });
     });
 
@@ -1138,7 +1142,7 @@
 
     // Highlight the nav link for the section in view, and pause the hero
     // sheen animation whenever the hero is scrolled out of view.
-    const navLinks = Array.from(document.querySelectorAll('.nav a'));
+    const navLinks = Array.from(document.querySelectorAll('.nav button'));
     const heroName = document.querySelector('.hero-name');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

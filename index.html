@@ -95,17 +95,16 @@
       );
       -webkit-background-clip: text;
       background-clip: text;
-      /* glass thickness: soft bluish glow + crisp specular edge */
+      /* glass thickness: soft bluish glow + crisp specular edge (kept light) */
       filter:
-        drop-shadow(0 1px 0 rgba(255,255,255,0.45))
-        drop-shadow(0 0 26px rgba(160,190,255,0.42))
-        drop-shadow(0 0 64px rgba(120,160,255,0.28))
-        drop-shadow(0 0 120px rgba(100,145,255,0.16))
-        drop-shadow(0 8px 34px rgba(0,0,0,0.55));
+        drop-shadow(0 1px 0 rgba(255,255,255,0.4))
+        drop-shadow(0 0 30px rgba(150,185,255,0.4))
+        drop-shadow(0 6px 24px rgba(0,0,0,0.5));
     }
 
-    /* moving specular sheen clipped to the letters */
-    .glass-name::after {
+    /* Moving specular sheen — only on the hero name, so just ONE animated
+       layer exists on the page (section titles stay static for performance). */
+    .hero-name::after {
       content: attr(data-text);
       position: absolute;
       inset: 0;
@@ -121,8 +120,11 @@
       background-clip: text;
       mix-blend-mode: screen;
       pointer-events: none;
+      will-change: background-position, opacity;
       animation: sheen 6.5s ease-in-out infinite;
     }
+    /* stop animating while the hero is scrolled out of view */
+    .hero-name.paused::after { animation-play-state: paused; }
     @keyframes sheen {
       0%   { background-position: 180% 0; opacity: 0; }
       12%  { opacity: 1; }
@@ -171,8 +173,8 @@
       color: var(--ink);
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.18);
-      -webkit-backdrop-filter: blur(14px) saturate(1.3);
-      backdrop-filter: blur(14px) saturate(1.3);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.35),
         inset 0 -8px 18px rgba(255,255,255,0.05),
@@ -219,8 +221,8 @@
       border-radius: 999px;
       background: rgba(255,255,255,0.07);
       border: 1px solid rgba(255,255,255,0.16);
-      -webkit-backdrop-filter: blur(16px) saturate(1.4);
-      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.32),
         inset 0 -7px 14px rgba(255,255,255,0.04),
@@ -454,10 +456,15 @@
       document.getElementById('synopsis').scrollIntoView({ behavior: 'smooth' });
     });
 
-    // Highlight the nav link for the section currently in view
+    // Highlight the nav link for the section in view, and pause the hero
+    // sheen animation whenever the hero is scrolled out of view.
     const navLinks = Array.from(document.querySelectorAll('.nav a'));
+    const heroName = document.querySelector('.hero-name');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
+        if (entry.target.id === 'top' && heroName) {
+          heroName.classList.toggle('paused', !entry.isIntersecting);
+        }
         if (entry.isIntersecting) {
           navLinks.forEach((l) => l.classList.toggle('active', l.dataset.target === entry.target.id));
         }
@@ -466,21 +473,25 @@
     document.querySelectorAll('.screen').forEach((s) => io.observe(s));
 
     /* Fit each headline to the viewport width so it's always fully visible
-       and perfectly centered, with equal margins on both sides. */
+       and centered. Runs once, after fonts load, and (throttled) on resize. */
+    const fitEls = Array.from(document.querySelectorAll('.fit'));
     function fitHeadlines() {
-      document.querySelectorAll('.fit').forEach((el) => {
+      fitEls.forEach((el) => {
         const frac = parseFloat(el.dataset.frac || '0.9');
         const cap = parseFloat(el.dataset.cap || '170');
         el.style.fontSize = '100px';
-        const avail = window.innerWidth * frac;
         const w = el.scrollWidth || 1;
-        el.style.fontSize = Math.min(cap, (100 * avail) / w) + 'px';
+        el.style.fontSize = Math.min(cap, (100 * window.innerWidth * frac) / w) + 'px';
       });
     }
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
     fontsReady.then(fitHeadlines);
     fitHeadlines();
-    window.addEventListener('resize', fitHeadlines);
+    let resizeRAF;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(resizeRAF);
+      resizeRAF = requestAnimationFrame(fitHeadlines);
+    });
   </script>
 </body>
 </html>

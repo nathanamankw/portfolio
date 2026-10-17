@@ -389,10 +389,10 @@
     }
 
     /* ===================== Education timeline (number line) =====================
-       Positions are in years since 2004 (--s start, --e end); --n is the span
-       of the axis (2004 to 2027). Each school has its own colour (--rgb). */
+       Positions are in years since 2008 (--s start, --e end); --n is the span
+       of the axis (2008 to 2030). Each school has its own colour (--rgb). */
     .page-list.wide { max-width: 1080px; }
-    .tl { --n: 23; padding: 0 18px; }
+    .tl { --n: 22; padding: 0 18px; }
     .tl-track { position: relative; }
 
     /* school names + dates, in two staggered rows with leader lines */
@@ -472,6 +472,20 @@
     .tl-seg.hot { box-shadow: 0 0 16px rgba(var(--rgb), 0.55); }
     .tl-seg.sel { top: -2px; height: 5px; box-shadow: 0 0 22px rgba(var(--rgb), 0.75); }
 
+    /* projected (not yet started) program: dashed bar that flashes */
+    .tl-seg.proj {
+      background: repeating-linear-gradient(90deg, rgba(var(--rgb), 0.95) 0 9px, transparent 9px 16px);
+      box-shadow: none;
+      filter: drop-shadow(0 0 5px rgba(var(--rgb), 0.6));
+      animation: projFlash 2.2s ease-in-out infinite;
+    }
+    .tl-seg.proj.hot, .tl-seg.proj.sel { box-shadow: none; }
+    .tl-seg.proj.sel { animation: none; opacity: 1; }
+    @keyframes projFlash {
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 1; }
+    }
+
     /* click target over each bar (the bar itself is only 3px tall) */
     .tl-hit {
       position: absolute;
@@ -542,7 +556,10 @@
     }
 
     /* tighter vertical rhythm on this page so the details clear the buttons */
-    #education .syn-body { gap: clamp(10px, 1.8vh, 26px); }
+    #education .syn-body { gap: clamp(16px, 3.4vh, 46px); }
+    @media (min-height: 801px) and (max-height: 940px) {
+      #education .syn-body { gap: 20px; }
+    }
     .tl-years { height: 30px; }
     .tl-hint {
       margin-top: 2px;
@@ -633,6 +650,7 @@
 
     /* compact mode for short windows so the open card clears the buttons */
     @media (max-height: 800px) {
+      #education .syn-body { gap: 10px; }
       .edu-intro { gap: 4px; }
       .tl-labels { height: 112px; }
       .tl-label.b { bottom: 64px; --lead: 64px; }
@@ -778,7 +796,8 @@
     .screen:not(.inview) .ring,
     .screen:not(.inview) .net-drift,
     .screen:not(.inview) .edge,
-    .screen:not(.inview) .node { animation-play-state: paused; }
+    .screen:not(.inview) .node,
+    .screen:not(.inview) .tl-seg.proj { animation-play-state: paused; }
 
     @media (max-width: 760px) {
       .pillars { grid-template-columns: 1fr; }
@@ -794,7 +813,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html, .scroller { scroll-behavior: auto; }
-      .glass-name::after, .drop, .ring, .net-drift, .edge, .node { animation: none; }
+      .glass-name::after, .drop, .ring, .net-drift, .edge, .node, .tl-seg.proj { animation: none; }
     }
   </style>
 </head>
@@ -898,33 +917,36 @@
         </div>
 
         <div class="page-list wide body-sans timeline-scroll">
-          <div class="tl" role="group" aria-label="Education timeline, 2004 to 2027">
+          <div class="tl" role="group" aria-label="Education timeline, 2008 to 2030">
             <div class="tl-track">
               <div class="tl-labels">
-                <button type="button" class="tl-label a" data-k="elem" aria-pressed="false" style="--s:6.67;--e:12.5;--rgb:232,184,106"><span class="tl-name">Turnbull Elementary School</span><span class="tl-date">Sept 2010 to June 2016</span></button>
-                <button type="button" class="tl-label b" data-k="mid" aria-pressed="false" style="--s:12.67;--e:14.5;--rgb:95,208,192"><span class="tl-name">Ashbury Middle School</span><span class="tl-date">Sept 2016 to June 2018</span></button>
-                <button type="button" class="tl-label a" data-k="hs" aria-pressed="false" style="--s:14.67;--e:18.5;--rgb:167,139,250"><span class="tl-name">Ashbury High School</span><span class="tl-date">Sept 2018 to June 2022</span></button>
-                <button type="button" class="tl-label b" data-k="uni" aria-pressed="false" style="--s:18.67;--e:22.4;--rgb:110,168,255"><span class="tl-name">University of Ottawa</span><span class="tl-date">Sept 2022 to May 2026</span></button>
+                <button type="button" class="tl-label a" data-k="elem" aria-pressed="false" style="--s:2.67;--e:8.5;--rgb:232,184,106"><span class="tl-name">Turnbull Elementary School</span><span class="tl-date">Sept 2010 to June 2016</span></button>
+                <button type="button" class="tl-label b" data-k="mid" aria-pressed="false" style="--s:8.67;--e:10.5;--rgb:95,208,192"><span class="tl-name">Ashbury Middle School</span><span class="tl-date">Sept 2016 to June 2018</span></button>
+                <button type="button" class="tl-label a" data-k="hs" aria-pressed="false" style="--s:10.67;--e:14.5;--rgb:167,139,250"><span class="tl-name">Ashbury High School</span><span class="tl-date">Sept 2018 to June 2022</span></button>
+                <button type="button" class="tl-label b" data-k="uni" aria-pressed="false" style="--s:14.67;--e:18.4;--rgb:110,168,255"><span class="tl-name">University of Ottawa</span><span class="tl-date">Sept 2022 to May 2026</span></button>
+                <button type="button" class="tl-label a" data-k="next" aria-pressed="false" style="--s:18.67;--e:20.67;--rgb:240,140,180"><span class="tl-name">Upcoming Master&#8217;s Program</span><span class="tl-date">Pending</span></button>
               </div>
 
               <div class="tl-axis">
-                <span class="tl-seg" data-k="elem" style="--s:6.67;--e:12.5;--rgb:232,184,106"></span>
-                <span class="tl-seg" data-k="mid" style="--s:12.67;--e:14.5;--rgb:95,208,192"></span>
-                <span class="tl-seg" data-k="hs" style="--s:14.67;--e:18.5;--rgb:167,139,250"></span>
-                <span class="tl-seg" data-k="uni" style="--s:18.67;--e:22.4;--rgb:110,168,255"></span>
-                <button type="button" class="tl-hit" data-k="elem" aria-pressed="false" aria-label="Turnbull Elementary School, Sept 2010 to June 2016" style="--s:6.67;--e:12.5;--rgb:232,184,106"></button>
-                <button type="button" class="tl-hit" data-k="mid" aria-pressed="false" aria-label="Ashbury Middle School, Sept 2016 to June 2018" style="--s:12.67;--e:14.5;--rgb:95,208,192"></button>
-                <button type="button" class="tl-hit" data-k="hs" aria-pressed="false" aria-label="Ashbury High School, Sept 2018 to June 2022" style="--s:14.67;--e:18.5;--rgb:167,139,250"></button>
-                <button type="button" class="tl-hit" data-k="uni" aria-pressed="false" aria-label="University of Ottawa, Sept 2022 to May 2026" style="--s:18.67;--e:22.4;--rgb:110,168,255"></button>
+                <span class="tl-seg" data-k="elem" style="--s:2.67;--e:8.5;--rgb:232,184,106"></span>
+                <span class="tl-seg" data-k="mid" style="--s:8.67;--e:10.5;--rgb:95,208,192"></span>
+                <span class="tl-seg" data-k="hs" style="--s:10.67;--e:14.5;--rgb:167,139,250"></span>
+                <span class="tl-seg" data-k="uni" style="--s:14.67;--e:18.4;--rgb:110,168,255"></span>
+                <span class="tl-seg proj" data-k="next" style="--s:18.67;--e:20.67;--rgb:240,140,180"></span>
+                <button type="button" class="tl-hit" data-k="elem" aria-pressed="false" aria-label="Turnbull Elementary School, Sept 2010 to June 2016" style="--s:2.67;--e:8.5;--rgb:232,184,106"></button>
+                <button type="button" class="tl-hit" data-k="mid" aria-pressed="false" aria-label="Ashbury Middle School, Sept 2016 to June 2018" style="--s:8.67;--e:10.5;--rgb:95,208,192"></button>
+                <button type="button" class="tl-hit" data-k="hs" aria-pressed="false" aria-label="Ashbury High School, Sept 2018 to June 2022" style="--s:10.67;--e:14.5;--rgb:167,139,250"></button>
+                <button type="button" class="tl-hit" data-k="uni" aria-pressed="false" aria-label="University of Ottawa, Sept 2022 to May 2026" style="--s:14.67;--e:18.4;--rgb:110,168,255"></button>
+                <button type="button" class="tl-hit" data-k="next" aria-pressed="false" aria-label="Upcoming Master&#8217;s Program, Pending" style="--s:18.67;--e:20.67;--rgb:240,140,180"></button>
               </div>
 
               <div class="tl-years">
-                <span style="--i:0">2004</span><span style="--i:1">2005</span><span style="--i:2">2006</span><span style="--i:3">2007</span>
-                <span style="--i:4">2008</span><span style="--i:5">2009</span><span style="--i:6">2010</span><span style="--i:7">2011</span>
-                <span style="--i:8">2012</span><span style="--i:9">2013</span><span style="--i:10">2014</span><span style="--i:11">2015</span>
-                <span style="--i:12">2016</span><span style="--i:13">2017</span><span style="--i:14">2018</span><span style="--i:15">2019</span>
-                <span style="--i:16">2020</span><span style="--i:17">2021</span><span style="--i:18">2022</span><span style="--i:19">2023</span>
-                <span style="--i:20">2024</span><span style="--i:21">2025</span><span style="--i:22">2026</span><span style="--i:23">2027</span>
+                <span style="--i:0">2008</span><span style="--i:1">2009</span><span style="--i:2">2010</span><span style="--i:3">2011</span>
+                <span style="--i:4">2012</span><span style="--i:5">2013</span><span style="--i:6">2014</span><span style="--i:7">2015</span>
+                <span style="--i:8">2016</span><span style="--i:9">2017</span><span style="--i:10">2018</span><span style="--i:11">2019</span>
+                <span style="--i:12">2020</span><span style="--i:13">2021</span><span style="--i:14">2022</span><span style="--i:15">2023</span>
+                <span style="--i:16">2024</span><span style="--i:17">2025</span><span style="--i:18">2026</span><span style="--i:19">2027</span>
+                <span style="--i:20">2028</span><span style="--i:21">2029</span><span style="--i:22">2030</span>
               </div>
             </div>
             <p class="tl-hint">Click on the Timeline to Learn More</p>
@@ -960,6 +982,11 @@
               <span class="chip">Member, Finance Society</span>
               <span class="chip">Member, Business Technology Association</span>
             </div>
+          </div>
+
+          <div class="tl-panel" data-k="next" style="--rgb:240,140,180">
+            <span class="pn-tag">Pending</span>
+            <h3 class="pn-title">Upcoming Master&#8217;s Program</h3>
           </div>
         </div>
       </div>

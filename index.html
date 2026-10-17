@@ -390,7 +390,7 @@
 
     /* ===================== Education timeline (number line) =====================
        Positions are in years since 2004 (--s start, --e end); --n is the span
-       of the axis (2004 to 2027), so everything scales as a percentage. */
+       of the axis (2004 to 2027). Each school has its own colour (--rgb). */
     .page-list.wide { max-width: 1080px; }
     .tl { --n: 23; padding: 0 18px; }
     .tl-track { position: relative; }
@@ -407,6 +407,15 @@
       gap: 4px;
       white-space: nowrap;
       text-align: center;
+      background: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 4px 6px;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
     }
     .tl-label.a { bottom: 16px; --lead: 16px; }
     .tl-label.b { bottom: 74px; --lead: 74px; }
@@ -417,21 +426,23 @@
       top: 100%;
       width: 1px;
       height: var(--lead);
-      background: rgba(160,190,255,0.4);
+      background: rgba(var(--rgb), 0.45);
     }
     .tl-name {
       font-family: 'Bodoni Moda', Georgia, serif;
       font-size: clamp(13px, 1.2vw, 17px);
-      color: #fff;
+      color: rgba(255,255,255,0.88);
       letter-spacing: 0.01em;
+      transition: color 0.25s ease;
     }
     .tl-date {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: clamp(9px, 0.72vw, 10.5px);
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: rgba(160,190,255,0.85);
+      color: rgba(var(--rgb), 0.95);
     }
+    .tl-label.hot .tl-name, .tl-label.sel .tl-name { color: #fff; }
 
     /* the number line itself, with a |------| bracket per school */
     .tl-axis { position: relative; height: 1px; background: rgba(255,255,255,0.22); }
@@ -442,8 +453,9 @@
       width: calc((var(--e) - var(--s)) / var(--n) * 100%);
       height: 3px;
       border-radius: 2px;
-      background: linear-gradient(90deg, rgba(175,200,255,0.95), rgba(125,165,255,0.6));
-      box-shadow: 0 0 12px rgba(150,185,255,0.35);
+      background: linear-gradient(90deg, rgba(var(--rgb), 0.95), rgba(var(--rgb), 0.6));
+      box-shadow: 0 0 12px rgba(var(--rgb), 0.35);
+      transition: opacity 0.25s ease, box-shadow 0.25s ease, height 0.25s ease, top 0.25s ease;
     }
     .tl-seg::before, .tl-seg::after {
       content: "";
@@ -452,11 +464,32 @@
       width: 2px;
       height: 20px;
       border-radius: 1px;
-      background: rgba(190,210,255,0.95);
+      background: rgba(var(--rgb), 1);
       transform: translate(-50%, -50%);
     }
     .tl-seg::before { left: 0; }
     .tl-seg::after { left: 100%; }
+    .tl-seg.hot { box-shadow: 0 0 16px rgba(var(--rgb), 0.55); }
+    .tl-seg.sel { top: -2px; height: 5px; box-shadow: 0 0 22px rgba(var(--rgb), 0.75); }
+
+    /* click target over each bar (the bar itself is only 3px tall) */
+    .tl-hit {
+      position: absolute;
+      top: -18px;
+      left: calc(var(--s) / var(--n) * 100%);
+      width: calc((var(--e) - var(--s)) / var(--n) * 100%);
+      height: 36px;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .tl-label:focus-visible, .tl-hit:focus-visible { outline: 1px solid rgba(var(--rgb), 0.9); outline-offset: 3px; }
+
+    /* once a school is selected, the others step back a little */
+    .tl.has-sel .tl-label:not(.sel):not(.hot) { opacity: 0.72; }
+    .tl.has-sel .tl-seg:not(.sel):not(.hot) { opacity: 0.7; }
 
     /* year ticks and labels under the line */
     .tl-years { position: relative; height: 34px; }
@@ -479,10 +512,94 @@
       height: 9px;
       background: rgba(255,255,255,0.3);
     }
+    /* tighter vertical rhythm on this page so the details clear the buttons */
+    #education .syn-body { gap: clamp(10px, 1.8vh, 26px); }
+    .tl-years { height: 30px; }
+    .tl-hint {
+      margin-top: 2px;
+      text-align: center;
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(11px, 0.9vw, 13px);
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* details for the selected school */
+    .tl-detail { width: 100%; max-width: 940px; }
+    .tl-panel {
+      display: none;
+      padding: clamp(16px, 1.8vw, 24px) clamp(18px, 2.2vw, 28px);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(var(--rgb), 0.3);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 0 28px rgba(var(--rgb), 0.1);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      text-align: left;
+    }
+    .tl-panel.show { display: block; animation: panelIn 0.35s ease both; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .pn-tag {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(var(--rgb), 1);
+      margin-bottom: 8px;
+    }
+    .pn-title {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(17px, 1.6vw, 22px);
+      line-height: 1.25;
+      color: #fff;
+    }
+    .pn-org {
+      margin-top: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.62);
+    }
+    .pn-line {
+      margin-top: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(12.5px, 1vw, 14.5px);
+      line-height: 1.6;
+      color: rgba(255,255,255,0.72);
+    }
+    .pn-sub {
+      display: block;
+      margin: 12px 0 8px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(var(--rgb), 1);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--rgb), 0.35);
+      background: rgba(var(--rgb), 0.08);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(10.5px, 0.85vw, 11.2px);
+      white-space: nowrap;
+      color: rgba(255,255,255,0.86);
+    }
 
     @media (max-width: 760px) {
       .timeline-scroll { overflow-x: auto; }
       .timeline-scroll .tl { min-width: 720px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tl-panel.show { animation: none; }
     }
 
     /* ===================== Synopsis content ===================== */
@@ -733,23 +850,25 @@
       <div class="title-rule" aria-hidden="true"></div>
 
       <div class="syn-body">
-        <p class="syn-text">Placeholder introduction for the education page. A short line that sets the context for the timeline below.</p>
-
         <div class="page-list wide body-sans timeline-scroll">
-          <div class="tl" role="img" aria-label="Education timeline from 2004 to 2027: Turnbull Elementary School, Sept 2010 to June 2016; Ashbury Middle School, 2016 to 2018; Ashbury High School, Sept 2018 to June 2022; University of Ottawa, Sept 2022 to May 2026.">
+          <div class="tl" role="group" aria-label="Education timeline, 2004 to 2027">
             <div class="tl-track">
               <div class="tl-labels">
-                <div class="tl-label a" style="--s:6.67;--e:12.5"><span class="tl-name">Turnbull Elementary School</span><span class="tl-date">Sept 2010 to June 2016</span></div>
-                <div class="tl-label b" style="--s:12.67;--e:14.5"><span class="tl-name">Ashbury Middle School</span><span class="tl-date">2016 to 2018</span></div>
-                <div class="tl-label a" style="--s:14.67;--e:18.5"><span class="tl-name">Ashbury High School</span><span class="tl-date">Sept 2018 to June 2022</span></div>
-                <div class="tl-label b" style="--s:18.67;--e:22.4"><span class="tl-name">University of Ottawa</span><span class="tl-date">Sept 2022 to May 2026</span></div>
+                <button type="button" class="tl-label a" data-k="elem" aria-pressed="false" style="--s:6.67;--e:12.5;--rgb:232,184,106"><span class="tl-name">Turnbull Elementary School</span><span class="tl-date">Sept 2010 to June 2016</span></button>
+                <button type="button" class="tl-label b" data-k="mid" aria-pressed="false" style="--s:12.67;--e:14.5;--rgb:95,208,192"><span class="tl-name">Ashbury Middle School</span><span class="tl-date">Sept 2016 to June 2018</span></button>
+                <button type="button" class="tl-label a" data-k="hs" aria-pressed="false" style="--s:14.67;--e:18.5;--rgb:167,139,250"><span class="tl-name">Ashbury High School</span><span class="tl-date">Sept 2018 to June 2022</span></button>
+                <button type="button" class="tl-label b" data-k="uni" aria-pressed="false" style="--s:18.67;--e:22.4;--rgb:110,168,255"><span class="tl-name">University of Ottawa</span><span class="tl-date">Sept 2022 to May 2026</span></button>
               </div>
 
               <div class="tl-axis">
-                <span class="tl-seg" style="--s:6.67;--e:12.5"></span>
-                <span class="tl-seg" style="--s:12.67;--e:14.5"></span>
-                <span class="tl-seg" style="--s:14.67;--e:18.5"></span>
-                <span class="tl-seg" style="--s:18.67;--e:22.4"></span>
+                <span class="tl-seg" data-k="elem" style="--s:6.67;--e:12.5;--rgb:232,184,106"></span>
+                <span class="tl-seg" data-k="mid" style="--s:12.67;--e:14.5;--rgb:95,208,192"></span>
+                <span class="tl-seg" data-k="hs" style="--s:14.67;--e:18.5;--rgb:167,139,250"></span>
+                <span class="tl-seg" data-k="uni" style="--s:18.67;--e:22.4;--rgb:110,168,255"></span>
+                <button type="button" class="tl-hit" data-k="elem" aria-pressed="false" aria-label="Turnbull Elementary School, Sept 2010 to June 2016" style="--s:6.67;--e:12.5;--rgb:232,184,106"></button>
+                <button type="button" class="tl-hit" data-k="mid" aria-pressed="false" aria-label="Ashbury Middle School, Sept 2016 to June 2018" style="--s:12.67;--e:14.5;--rgb:95,208,192"></button>
+                <button type="button" class="tl-hit" data-k="hs" aria-pressed="false" aria-label="Ashbury High School, Sept 2018 to June 2022" style="--s:14.67;--e:18.5;--rgb:167,139,250"></button>
+                <button type="button" class="tl-hit" data-k="uni" aria-pressed="false" aria-label="University of Ottawa, Sept 2022 to May 2026" style="--s:18.67;--e:22.4;--rgb:110,168,255"></button>
               </div>
 
               <div class="tl-years">
@@ -760,6 +879,39 @@
                 <span style="--i:16">2020</span><span style="--i:17">2021</span><span style="--i:18">2022</span><span style="--i:19">2023</span>
                 <span style="--i:20">2024</span><span style="--i:21">2025</span><span style="--i:22">2026</span><span style="--i:23">2027</span>
               </div>
+            </div>
+            <p class="tl-hint">Select a school on the line to see more</p>
+          </div>
+        </div>
+
+        <div class="tl-detail" aria-live="polite">
+          <div class="tl-panel" data-k="elem" style="--rgb:232,184,106">
+            <span class="pn-tag">Sept 2010 to June 2016</span>
+            <h3 class="pn-title">Turnbull Elementary School</h3>
+          </div>
+
+          <div class="tl-panel" data-k="mid" style="--rgb:95,208,192">
+            <span class="pn-tag">Sept 2016 to June 2018</span>
+            <h3 class="pn-title">Ashbury Middle School</h3>
+          </div>
+
+          <div class="tl-panel" data-k="hs" style="--rgb:167,139,250">
+            <span class="pn-tag">Sept 2018 to June 2022</span>
+            <h3 class="pn-title">Ontario Secondary School Diploma &amp; IB Certificate</h3>
+            <div class="pn-org">Ashbury College · 2022</div>
+          </div>
+
+          <div class="tl-panel" data-k="uni" style="--rgb:110,168,255">
+            <span class="pn-tag">Sept 2022 to May 2026</span>
+            <h3 class="pn-title">Honours Bachelor of Commerce</h3>
+            <div class="pn-org">University of Ottawa · Telfer School of Management</div>
+            <p class="pn-line">Double Degree in Business Technology Management &amp; Finance · 2026</p>
+            <span class="pn-sub">Involvement</span>
+            <div class="chips">
+              <span class="chip">VP of Finance, Telfer BIPOC Business Society</span>
+              <span class="chip">Director of Internal Relations</span>
+              <span class="chip">Member, Finance Society</span>
+              <span class="chip">Member, Business Technology Association</span>
             </div>
           </div>
         </div>
@@ -935,6 +1087,33 @@
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
     fontsReady.then(fitHeadlines);
     fitHeadlines();
+    /* Education timeline: select a school (bar or label) to show its details. */
+    (function () {
+      const tl = document.querySelector('.tl');
+      if (!tl) return;
+      const parts = tl.querySelectorAll('[data-k]');
+      const panels = document.querySelectorAll('.tl-panel');
+      function select(k) {
+        tl.classList.add('has-sel');
+        parts.forEach((p) => {
+          const on = p.dataset.k === k;
+          p.classList.toggle('sel', on);
+          if (p.hasAttribute('aria-pressed')) p.setAttribute('aria-pressed', String(on));
+        });
+        panels.forEach((p) => p.classList.toggle('show', p.dataset.k === k));
+      }
+      function hot(k, on) {
+        parts.forEach((p) => { if (p.dataset.k === k) p.classList.toggle('hot', on); });
+      }
+      parts.forEach((p) => {
+        const k = p.dataset.k;
+        if (p.tagName === 'BUTTON') p.addEventListener('click', () => select(k));
+        p.addEventListener('mouseenter', () => hot(k, true));
+        p.addEventListener('mouseleave', () => hot(k, false));
+      });
+      select('uni');
+    })();
+
     /* Put every page title at the same height as the Synopsis title. */
     const synSection = document.getElementById('synopsis');
     const synTitle = synSection.querySelector('.section-title');

@@ -657,10 +657,18 @@
     }
 
     /* ===================== Experience: bubbles joined by a gold chain ===================== */
-    #experience .syn-body { margin-top: clamp(56px, 13vh, 150px); gap: clamp(22px, 4vh, 48px); }
+    #experience .syn-body { margin-top: clamp(34px, 6.5vh, 84px); gap: clamp(16px, 3vh, 34px); }
     .chain-wrap { width: 100%; max-width: 1000px; }
     .chain-wrap { text-align: center; }
-    .chain-wrap .tl-hint { margin-top: 20px; }
+    .chain-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 26px;
+      margin-top: 18px;
+    }
+    .chain-foot .tl-hint { margin: 0; }
     .chain-wrap { --gold: 232,184,106; }
     .chain {
       --d: clamp(78px, 9.5vw, 132px);     /* bubble size */
@@ -737,10 +745,31 @@
     }
     .job:hover .job-roles span, .job.sel .job-roles span { color: rgba(255,255,255,0.88); }
 
+    /* the roles listed inside a bubble's card */
+    .jr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px 28px;
+      margin-top: 12px;
+    }
+    .jr-title {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-size: clamp(14px, 1.2vw, 17px);
+      line-height: 1.25;
+      color: #fff;
+    }
+    .jr-meta {
+      margin-top: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(10.5px, 0.85vw, 12px);
+      letter-spacing: 0.04em;
+      color: rgba(var(--rgb), 1);
+    }
+
     /* link to the resume, under the whole chain */
     .more-link {
       display: inline-block;
-      margin-top: 14px;
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 11px;
       font-weight: 500;
@@ -808,12 +837,14 @@
       .job-roles { width: calc(var(--d) + 34px); gap: 4px; }
       .job-roles span { font-size: 9.5px; line-height: 1.3; letter-spacing: 0.01em; }
     }
+    @media (min-height: 801px) and (max-height: 940px) {
+      #experience .syn-body { margin-top: clamp(18px, 3.5vh, 40px); gap: 14px; }
+    }
     @media (max-height: 800px) {
-      #experience .syn-body { margin-top: clamp(26px, 6vh, 70px); gap: 12px; }
+      #experience .syn-body { margin-top: clamp(18px, 3.5vh, 40px); gap: 10px; }
       .job { gap: 10px; }
       .job-roles { gap: 3px; }
-      .chain-wrap .tl-hint { margin-top: 12px; }
-      .more-link { margin-top: 4px; }
+      .chain-foot { margin-top: 10px; }
     }
 
     /* ===================== Synopsis content ===================== */
@@ -1171,21 +1202,34 @@
             <div class="link-row" aria-hidden="true"><span class="link ring" style="--w:1.19s"></span><span class="link bar" style="--w:1.36s"></span><span class="link ring" style="--w:1.53s"></span><span class="link bar hide-xs" style="--w:1.70s"></span><span class="link ring hide-xs" style="--w:1.87s"></span><span class="link bar hide-sm hide-xs" style="--w:2.04s"></span><span class="link ring hide-sm hide-xs" style="--w:2.21s"></span></div>
             <button type="button" class="job" data-k="polarity" aria-pressed="false"><span class="bubble"><img src="assets/logo-polarity.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">Polarity Lab</span><span class="job-roles"><span>Director of Solutions &amp; Strategy</span></span></button>
           </div>
-          <p class="tl-hint">Click a circle to Learn More</p>
-          <a class="more-link" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Learn more about the work</a>
+          <div class="chain-foot">
+            <p class="tl-hint">Click a circle to Learn More</p>
+            <a class="more-link" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Learn more about the work</a>
+          </div>
         </div>
 
         <div class="job-detail" aria-live="polite">
           <div class="job-panel" data-k="uottawa" style="--rgb:232,184,106">
-            <div class="pn-head"><h3 class="pn-title">University of Ottawa</h3><span class="pn-tag">Details coming soon</span></div>
+            <div class="pn-head"><h3 class="pn-title">University of Ottawa</h3></div>
+            <div class="jr-grid">
+            <div class="jr"><div class="jr-title">Undergraduate Researcher (AI Trend Forecasting)</div><div class="jr-meta">Ottawa, ON · Jan 2025 to Apr 2025</div></div>
+            </div>
           </div>
 
           <div class="job-panel" data-k="hoist" style="--rgb:232,184,106">
-            <div class="pn-head"><h3 class="pn-title">HOIST</h3><span class="pn-tag">Details coming soon</span></div>
+            <div class="pn-head"><h3 class="pn-title">HOIST</h3></div>
+            <div class="jr-grid">
+            <div class="jr"><div class="jr-title">Junior Business Solutions Analyst (Finance)</div><div class="jr-meta">Ottawa, ON · May 2025 to Sep 2025</div></div>
+            <div class="jr"><div class="jr-title">Junior Technical Solutions Analyst</div><div class="jr-meta">Ottawa, ON · Jan 2025 to Apr 2025</div></div>
+            <div class="jr"><div class="jr-title">Associate Business Solutions Analyst (Finance)</div><div class="jr-meta">Ottawa, ON · May 2024 to Dec 2024</div></div>
+            </div>
           </div>
 
           <div class="job-panel" data-k="polarity" style="--rgb:232,184,106">
-            <div class="pn-head"><h3 class="pn-title">Polarity Lab</h3><span class="pn-tag">Details coming soon</span></div>
+            <div class="pn-head"><h3 class="pn-title">Polarity Lab</h3></div>
+            <div class="jr-grid">
+            <div class="jr"><div class="jr-title">Director of Solutions &amp; Strategy</div><div class="jr-meta">Providence, RI (Remote) · December 2025 to Present</div></div>
+            </div>
           </div>
         </div>
       </div>

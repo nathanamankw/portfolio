@@ -659,7 +659,9 @@
     /* ===================== Experience: bubbles joined by a gold chain ===================== */
     #experience .syn-body { margin-top: clamp(56px, 13vh, 150px); gap: clamp(22px, 4vh, 48px); }
     .chain-wrap { width: 100%; max-width: 1000px; }
-    .chain-wrap .tl-hint { margin-top: 22px; }
+    .chain-wrap { text-align: center; }
+    .chain-wrap .tl-hint { margin-top: 20px; }
+    .chain-wrap { --gold: 232,184,106; }
     .chain {
       --d: clamp(78px, 9.5vw, 132px);     /* bubble size */
       --gold: 232,184,106;                /* same gold as the Education timeline */
@@ -715,6 +717,48 @@
       transition: color 0.25s ease;
     }
     .job:hover .job-name, .job.sel .job-name { color: #fff; }
+    /* the roles held at each company, listed under its name */
+    .job-roles {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: clamp(170px, 20vw, 300px);       /* wider than the bubble; centred on it */
+      margin-top: -4px;
+      text-align: center;
+    }
+    .job-roles span {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: clamp(10px, 0.82vw, 11.5px);
+      line-height: 1.35;
+      letter-spacing: 0.03em;
+      color: rgba(255,255,255,0.62);
+      transition: color 0.25s ease;
+    }
+    .job:hover .job-roles span, .job.sel .job-roles span { color: rgba(255,255,255,0.88); }
+
+    /* link to the resume, under the whole chain */
+    .more-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(var(--gold), 1);
+      padding: 7px 2px;
+      border-bottom: 1px solid rgba(var(--gold), 0.45);
+      transition: color 0.25s ease, border-color 0.25s ease, text-shadow 0.25s ease;
+    }
+    .more-link::after { content: " \2197"; letter-spacing: 0; }
+    .more-link:hover, .more-link:focus-visible {
+      color: #fff;
+      border-bottom-color: rgba(var(--gold), 0.95);
+      text-shadow: 0 0 14px rgba(var(--gold), 0.7);
+      outline: none;
+    }
 
     /* the chain: rings and bars interlock, and a wave of light runs along it */
     .link-row {
@@ -761,9 +805,15 @@
       .chain { --d: clamp(54px, 16vw, 78px); }
       .link-row .hide-xs { display: none; }
       .job-name { white-space: normal; text-align: center; max-width: calc(var(--d) + 30px); line-height: 1.25; font-size: 12px; }
+      .job-roles { width: calc(var(--d) + 34px); gap: 4px; }
+      .job-roles span { font-size: 9.5px; line-height: 1.3; letter-spacing: 0.01em; }
     }
     @media (max-height: 800px) {
-      #experience .syn-body { margin-top: clamp(40px, 10vh, 100px); }
+      #experience .syn-body { margin-top: clamp(26px, 6vh, 70px); gap: 12px; }
+      .job { gap: 10px; }
+      .job-roles { gap: 3px; }
+      .chain-wrap .tl-hint { margin-top: 12px; }
+      .more-link { margin-top: 4px; }
     }
 
     /* ===================== Synopsis content ===================== */
@@ -1115,13 +1165,14 @@
       <div class="syn-body">
         <div class="chain-wrap">
           <div class="chain" role="group" aria-label="Professional experience">
-            <button type="button" class="job" data-k="uottawa" aria-pressed="false"><span class="bubble"><img src="assets/logo-uottawa.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">University of Ottawa</span></button>
+            <button type="button" class="job" data-k="uottawa" aria-pressed="false"><span class="bubble"><img src="assets/logo-uottawa.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">University of Ottawa</span><span class="job-roles"><span>Undergraduate Researcher (AI Trend Forecasting)</span></span></button>
             <div class="link-row" aria-hidden="true"><span class="link ring" style="--w:0.00s"></span><span class="link bar" style="--w:0.17s"></span><span class="link ring" style="--w:0.34s"></span><span class="link bar hide-xs" style="--w:0.51s"></span><span class="link ring hide-xs" style="--w:0.68s"></span><span class="link bar hide-sm hide-xs" style="--w:0.85s"></span><span class="link ring hide-sm hide-xs" style="--w:1.02s"></span></div>
-            <button type="button" class="job" data-k="hoist" aria-pressed="false"><span class="bubble"><img src="assets/logo-hoist.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">HOIST</span></button>
+            <button type="button" class="job" data-k="hoist" aria-pressed="false"><span class="bubble"><img src="assets/logo-hoist.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">HOIST</span><span class="job-roles"><span>Junior Business Solutions Analyst (Finance)</span><span>Junior Technical Solutions Analyst</span><span>Associate Business Solutions Analyst (Finance)</span></span></button>
             <div class="link-row" aria-hidden="true"><span class="link ring" style="--w:1.19s"></span><span class="link bar" style="--w:1.36s"></span><span class="link ring" style="--w:1.53s"></span><span class="link bar hide-xs" style="--w:1.70s"></span><span class="link ring hide-xs" style="--w:1.87s"></span><span class="link bar hide-sm hide-xs" style="--w:2.04s"></span><span class="link ring hide-sm hide-xs" style="--w:2.21s"></span></div>
-            <button type="button" class="job" data-k="polarity" aria-pressed="false"><span class="bubble"><img src="assets/logo-polarity.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">Polarity</span></button>
+            <button type="button" class="job" data-k="polarity" aria-pressed="false"><span class="bubble"><img src="assets/logo-polarity.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">Polarity Lab</span><span class="job-roles"><span>Director of Solutions &amp; Strategy</span></span></button>
           </div>
           <p class="tl-hint">Click a circle to Learn More</p>
+          <a class="more-link" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Learn more about the work</a>
         </div>
 
         <div class="job-detail" aria-live="polite">
@@ -1134,7 +1185,7 @@
           </div>
 
           <div class="job-panel" data-k="polarity" style="--rgb:232,184,106">
-            <div class="pn-head"><h3 class="pn-title">Polarity</h3><span class="pn-tag">Details coming soon</span></div>
+            <div class="pn-head"><h3 class="pn-title">Polarity Lab</h3><span class="pn-tag">Details coming soon</span></div>
           </div>
         </div>
       </div>

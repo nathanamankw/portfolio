@@ -553,8 +553,8 @@
     }
 
     /* details for the selected school (compact card) */
-    .tl-detail { width: 100%; max-width: 1040px; }
-    .tl-panel {
+    .tl-detail, .job-detail { width: 100%; max-width: 1040px; }
+    .tl-panel, .job-panel {
       display: none;
       padding: clamp(12px, 1.1vw, 16px) clamp(16px, 1.8vw, 24px);
       border-radius: 16px;
@@ -565,7 +565,7 @@
       backdrop-filter: blur(10px);
       text-align: left;
     }
-    .tl-panel.show { display: block; animation: panelIn 0.35s ease both; }
+    .tl-panel.show, .job-panel.show { display: block; animation: panelIn 0.35s ease both; }
     @keyframes panelIn {
       from { opacity: 0; transform: translateY(6px); }
       to   { opacity: 1; transform: none; }
@@ -638,7 +638,7 @@
       .timeline-scroll .tl { min-width: 720px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .tl-panel.show { animation: none; }
+      .tl-panel.show, .job-panel.show { animation: none; }
     }
 
     /* compact mode for short windows so the open card clears the buttons */
@@ -651,9 +651,119 @@
       .tl-years span { top: 10px; }
       .tl-years span::before { top: -14px; }
       .tl-hint { margin-top: 0; }
-      .tl-panel { padding: 10px 20px; }
+      .tl-panel, .job-panel { padding: 10px 20px; }
       .pn-involve { margin-top: 8px; }
       .pn-line { margin-top: 4px; }
+    }
+
+    /* ===================== Experience: bubbles joined by a gold chain ===================== */
+    #experience .syn-body { margin-top: clamp(56px, 13vh, 150px); gap: clamp(22px, 4vh, 48px); }
+    .chain-wrap { width: 100%; max-width: 1000px; }
+    .chain-wrap .tl-hint { margin-top: 22px; }
+    .chain {
+      --d: clamp(78px, 9.5vw, 132px);     /* bubble size */
+      --gold: 232,184,106;                /* same gold as the Education timeline */
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .job {
+      flex: none;
+      width: var(--d);                    /* same width for every job so the chain stays symmetric */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    .bubble {
+      position: relative;
+      display: block;
+      width: var(--d);
+      height: var(--d);
+      border-radius: 50%;
+      overflow: hidden;
+      background: #f5f5f3;
+      border: 3px solid rgba(255,255,255,0.7);
+      box-shadow: 0 0 0 1px rgba(var(--gold), 0.55), 0 0 26px rgba(var(--gold), 0.28), 0 12px 30px rgba(0,0,0,0.45);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .bubble img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    /* soft glass highlight over the logo */
+    .bubble::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.5), rgba(255,255,255,0) 46%);
+      pointer-events: none;
+    }
+    .job:hover .bubble, .job.sel .bubble { transform: scale(1.06); box-shadow: 0 0 0 2px rgba(var(--gold), 0.95), 0 0 40px rgba(var(--gold), 0.55), 0 12px 30px rgba(0,0,0,0.45); }
+    .job:focus-visible .bubble { outline: 2px solid rgba(var(--gold), 0.9); outline-offset: 5px; }
+    .job-name {
+      white-space: nowrap;
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-size: clamp(13px, 1.15vw, 16px);
+      color: rgba(255,255,255,0.86);
+      letter-spacing: 0.01em;
+      transition: color 0.25s ease;
+    }
+    .job:hover .job-name, .job.sel .job-name { color: #fff; }
+
+    /* the chain: rings and bars interlock, and a wave of light runs along it */
+    .link-row {
+      flex: none;
+      display: flex;
+      align-items: center;
+      font-size: clamp(7px, 0.95vw, 13px);
+      margin: calc(var(--d) / 2 - 1em) clamp(2px, 0.6vw, 10px) 0;
+    }
+    .link {
+      flex: none;
+      display: block;
+      position: relative;
+      opacity: 0.45;
+      animation: linkWave 2.4s ease-in-out infinite;
+      animation-delay: var(--w, 0s);
+    }
+    .link + .link { margin-left: -0.7em; }
+    .link.ring {
+      z-index: 2;
+      width: 3.2em;
+      height: 2em;
+      border: 0.24em solid rgba(var(--gold), 0.95);
+      border-radius: 1em;
+      box-shadow: 0 0 0.9em rgba(var(--gold), 0.6), inset 0 0 0.6em rgba(var(--gold), 0.28);
+    }
+    .link.bar {
+      z-index: 1;
+      width: 2.5em;
+      height: 0.62em;
+      border-radius: 0.4em;
+      background: linear-gradient(180deg, #f8dd94, #d7a13e);
+      box-shadow: 0 0 0.9em rgba(var(--gold), 0.6);
+    }
+    @keyframes linkWave {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 1; }
+    }
+    @media (max-width: 760px) {
+      .chain { --d: clamp(60px, 18vw, 90px); }
+      .link-row .hide-sm { display: none; }
+    }
+    @media (max-width: 520px) {
+      .chain { --d: clamp(54px, 16vw, 78px); }
+      .link-row .hide-xs { display: none; }
+      .job-name { white-space: normal; text-align: center; max-width: calc(var(--d) + 30px); line-height: 1.25; font-size: 12px; }
+    }
+    @media (max-height: 800px) {
+      #experience .syn-body { margin-top: clamp(40px, 10vh, 100px); }
     }
 
     /* ===================== Synopsis content ===================== */
@@ -791,7 +901,8 @@
     .screen:not(.inview) .net-drift,
     .screen:not(.inview) .edges,
     .screen:not(.inview) .node,
-    .screen:not(.inview) .tl-seg.proj { animation-play-state: paused; }
+    .screen:not(.inview) .tl-seg.proj,
+    .screen:not(.inview) .link { animation-play-state: paused; }
 
     @media (max-width: 760px) {
       .pillars { grid-template-columns: 1fr; }
@@ -819,7 +930,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html, .scroller { scroll-behavior: auto; }
-      .hero-name::after, .drop, .ring, .net-drift, .edges, .node, .tl-seg.proj { animation: none; }
+      .hero-name::after, .drop, .ring, .net-drift, .edges, .node, .tl-seg.proj, .link { animation: none; }
     }
   </style>
 </head>
@@ -1002,28 +1113,28 @@
       <div class="title-rule" aria-hidden="true"></div>
 
       <div class="syn-body">
-        <p class="syn-text">Placeholder introduction for the experience page. A short line or two that frames the roles and the kind of work listed below.</p>
+        <div class="chain-wrap">
+          <div class="chain" role="group" aria-label="Professional experience">
+            <button type="button" class="job" data-k="uottawa" aria-pressed="false"><span class="bubble"><img src="assets/logo-uottawa.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">University of Ottawa</span></button>
+            <div class="link-row" aria-hidden="true"><span class="link ring" style="--w:0.00s"></span><span class="link bar" style="--w:0.17s"></span><span class="link ring" style="--w:0.34s"></span><span class="link bar hide-xs" style="--w:0.51s"></span><span class="link ring hide-xs" style="--w:0.68s"></span><span class="link bar hide-sm hide-xs" style="--w:0.85s"></span><span class="link ring hide-sm hide-xs" style="--w:1.02s"></span></div>
+            <button type="button" class="job" data-k="hoist" aria-pressed="false"><span class="bubble"><img src="assets/logo-hoist.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">HOIST</span></button>
+            <div class="link-row" aria-hidden="true"><span class="link ring" style="--w:1.19s"></span><span class="link bar" style="--w:1.36s"></span><span class="link ring" style="--w:1.53s"></span><span class="link bar hide-xs" style="--w:1.70s"></span><span class="link ring hide-xs" style="--w:1.87s"></span><span class="link bar hide-sm hide-xs" style="--w:2.04s"></span><span class="link ring hide-sm hide-xs" style="--w:2.21s"></span></div>
+            <button type="button" class="job" data-k="polarity" aria-pressed="false"><span class="bubble"><img src="assets/logo-polarity.png" alt="" width="360" height="360" decoding="async"></span><span class="job-name">Polarity</span></button>
+          </div>
+          <p class="tl-hint">Click a circle to Learn More</p>
+        </div>
 
-        <div class="page-list body-sans">
-          <div class="entries">
-            <div class="entry">
-              <div class="role">Job Title</div>
-              <div class="meta">Month 20XX – Present</div>
-              <div class="org">Company Name · Location</div>
-              <div class="detail">Placeholder summary of responsibilities and a key result or outcome.</div>
-            </div>
-            <div class="entry">
-              <div class="role">Job Title</div>
-              <div class="meta">Month 20XX – Month 20XX</div>
-              <div class="org">Company Name · Location</div>
-              <div class="detail">Placeholder summary of responsibilities and a key result or outcome.</div>
-            </div>
-            <div class="entry">
-              <div class="role">Job Title</div>
-              <div class="meta">Month 20XX – Month 20XX</div>
-              <div class="org">Company Name · Location</div>
-              <div class="detail">Placeholder summary of responsibilities and a key result or outcome.</div>
-            </div>
+        <div class="job-detail" aria-live="polite">
+          <div class="job-panel" data-k="uottawa" style="--rgb:232,184,106">
+            <div class="pn-head"><h3 class="pn-title">University of Ottawa</h3><span class="pn-tag">Details coming soon</span></div>
+          </div>
+
+          <div class="job-panel" data-k="hoist" style="--rgb:232,184,106">
+            <div class="pn-head"><h3 class="pn-title">HOIST</h3><span class="pn-tag">Details coming soon</span></div>
+          </div>
+
+          <div class="job-panel" data-k="polarity" style="--rgb:232,184,106">
+            <div class="pn-head"><h3 class="pn-title">Polarity</h3><span class="pn-tag">Details coming soon</span></div>
           </div>
         </div>
       </div>
@@ -1307,6 +1418,32 @@
       });
       document.addEventListener('click', (e) => {
         if (current && !e.target.closest('.tl [data-k], .tl-detail')) select(null);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && current) select(null);
+      });
+    })();
+
+    /* Experience: click a bubble to open its card; click it again, click
+       anywhere else, or press Esc to close. */
+    (function () {
+      const chain = document.querySelector('.chain');
+      if (!chain) return;
+      const jobs = chain.querySelectorAll('.job');
+      const panels = document.querySelectorAll('.job-panel');
+      let current = null;
+      function select(k) {
+        current = k;
+        jobs.forEach((j) => {
+          const on = j.dataset.k === k;
+          j.classList.toggle('sel', on);
+          j.setAttribute('aria-pressed', String(on));
+        });
+        panels.forEach((p) => p.classList.toggle('show', p.dataset.k === k));
+      }
+      jobs.forEach((j) => j.addEventListener('click', () => select(current === j.dataset.k ? null : j.dataset.k)));
+      document.addEventListener('click', (e) => {
+        if (current && !e.target.closest('.job, .job-detail')) select(null);
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && current) select(null);

@@ -288,48 +288,49 @@
       max-width: 900px;
     }
 
-    /* Education + experience entries */
-    .entries { display: flex; flex-direction: column; gap: 0; }
-    .entry {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 5px 24px;
-      align-items: baseline;
-      padding: clamp(12px, 1.8vh, 18px) 0;
-      border-top: 1px solid rgba(255,255,255,0.12);
+    /* ===================== Connect: hollow white circle icons ===================== */
+    #connect .syn-body { margin-top: clamp(60px, 14vh, 160px); }
+    .social {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(26px, 5vw, 72px);
     }
-    .entry:last-child { border-bottom: 1px solid rgba(255,255,255,0.12); }
-    .entry .role {
-      font-family: 'Bodoni Moda', Georgia, serif;
-      font-size: clamp(15px, 1.4vw, 20px);
-      font-weight: 500;
-      color: #fff;
-      letter-spacing: 0.01em;
+    .soc {
+      --s: clamp(76px, 8vw, 108px);       /* every icon is the same size */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.92);
     }
-    .entry .org {
+    .soc svg {
+      display: block;
+      width: var(--s);
+      height: var(--s);
+      fill: none;                         /* hollow, see-through */
+      stroke: currentColor;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .soc svg .solid { fill: currentColor; stroke: none; }
+    .soc-label {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(10px, 0.8vw, 11.5px);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: rgba(160,190,255,0.85);
-    }
-    .entry .meta {
-      grid-column: 2;
-      grid-row: 1;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(10px, 0.8vw, 12px);
-      letter-spacing: 0.08em;
-      color: rgba(255,255,255,0.5);
-      white-space: nowrap;
-      text-align: right;
-    }
-    .entry .detail {
-      grid-column: 1 / -1;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(12.5px, 1vw, 14.5px);
-      line-height: 1.7;
       color: rgba(255,255,255,0.6);
-      max-width: 72ch;
+      transition: color 0.25s ease;
+    }
+    .soc:hover svg, .soc:focus-visible svg { transform: scale(1.07); filter: drop-shadow(0 0 10px rgba(150,185,255,0.85)); }
+    .soc:hover .soc-label, .soc:focus-visible .soc-label { color: #fff; }
+    .soc:focus-visible { outline: none; }
+    @media (max-height: 800px) {
+      #connect .syn-body { margin-top: clamp(40px, 14vh, 120px); }
     }
 
     /* Consistency pillars */
@@ -933,8 +934,6 @@
 
     @media (max-width: 760px) {
       .pillars { grid-template-columns: 1fr; }
-      .entry { grid-template-columns: 1fr; }
-      .entry .meta { grid-column: 1; grid-row: auto; text-align: left; }
     }
 
     @media (max-width: 600px) {
@@ -1244,23 +1243,29 @@
       <div class="title-rule" aria-hidden="true"></div>
 
       <div class="syn-body">
-        <p class="syn-text">Placeholder invitation to get in touch. A short line or two on what to reach out about and how quickly to expect a reply.</p>
-
-        <div class="page-list body-sans">
-          <div class="entries">
-            <div class="entry">
-              <div class="role">Email</div>
-              <div class="org">name@example.com</div>
-            </div>
-            <div class="entry">
-              <div class="role">LinkedIn</div>
-              <div class="org">linkedin.com/in/your-name</div>
-            </div>
-            <div class="entry">
-              <div class="role">Location</div>
-              <div class="org">City, Province</div>
-            </div>
-          </div>
+        <div class="social">
+          <a class="soc" href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/>
+              <circle class="solid" cx="34" cy="33" r="5.4"/>
+              <rect class="solid" x="28.5" y="43.5" width="11" height="28"/>
+              <path class="solid" d="M46.5 43.5h10.6v4.4c1.9-3.2 5.5-5.2 10-5.2 9.2 0 13.4 5.6 13.4 14.4v14.4H69.8V57.5c0-4.4-1.8-6.7-5.5-6.7-3.9 0-6.5 2.5-6.5 7v13.7H46.5z"/>
+            </svg>
+            <span class="soc-label">LinkedIn</span>
+          </a>
+          <a class="soc" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/>
+              <path d="M35 25h20l13 13v36a3 3 0 0 1-3 3H35a3 3 0 0 1-3-3V28a3 3 0 0 1 3-3zM55 25v10a3 3 0 0 0 3 3h10"/>
+              <path d="M40 48h20M40 57h20M40 66h13"/>
+            </svg>
+            <span class="soc-label">Resume</span>
+          </a>
+          <a class="soc" href="mailto:nathan.amankw@gmail.com" aria-label="Email nathan.amankw@gmail.com">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/>
+              <rect x="26" y="33" width="48" height="34" rx="4"/>
+              <path d="M28 37l22 18 22-18"/>
+            </svg>
+            <span class="soc-label">Email</span>
+          </a>
         </div>
       </div>
     </section>

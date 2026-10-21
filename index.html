@@ -334,18 +334,18 @@
     }
 
     /* ===================== Consistency in Holistic Endeavours ===================== */
-    #consistency .syn-body { gap: clamp(14px, 2.6vh, 30px); }
+    #consistency .syn-body { margin-top: clamp(50px, 11vh, 130px); gap: clamp(20px, 3.6vh, 44px); }
     .endeavours {
       --rgb: 110,168,255;
       width: 100%;
-      max-width: 1240px;
+      max-width: min(1500px, 96vw);
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));   /* six in one row */
       gap: clamp(10px, 1.2vw, 18px);
     }
     .endeavour { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
     .en-icon {
-      width: clamp(40px, 3.6vw, 50px);
+      width: clamp(58px, 9vh, 88px);
       aspect-ratio: 1;
       border-radius: 50%;
       border: 1.5px solid rgba(255,255,255,0.85);
@@ -363,7 +363,8 @@
       font-size: clamp(15px, 1.3vw, 18px);
       color: #fff;
       text-align: center;
-      min-height: 24px;
+      font-size: clamp(18px, 1.7vw, 26px);
+      min-height: 28px;
       display: flex;
       align-items: center;
     }
@@ -382,16 +383,15 @@
       align-items: center;
       text-align: center;
       gap: 8px;
-      padding: 12px 13px;
-      border-radius: 18px;
+      padding: clamp(14px, 2vh, 22px) clamp(12px, 1.2vw, 18px);
+      border-radius: 20px;
       background: rgba(255,255,255,0.035);
       border: 1px solid rgba(255,255,255,0.1);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
-      min-height: 150px;
+      min-height: clamp(200px, 32vh, 380px);
     }
-    .en-box.empty { min-height: 150px; }
 
     /* Activity: a timer counting up from the key (latest) activity, the two
        before it, and the key activity highlighted at the bottom */
@@ -399,7 +399,7 @@
     .en-time {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-weight: 600;
-      font-size: clamp(19px, 1.7vw, 24px);
+      font-size: clamp(22px, 2.2vw, 34px);
       line-height: 1.1;
       letter-spacing: 0.01em;
       font-variant-numeric: tabular-nums;
@@ -408,7 +408,7 @@
     }
     .en-time-label {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 9px;
+      font-size: clamp(9px, 0.75vw, 11px);
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: rgba(var(--rgb), 0.95);
@@ -424,8 +424,8 @@
       border-top: 1px solid rgba(255,255,255,0.08);
     }
     .en-prev li { display: flex; flex-direction: column; align-items: center; gap: 1px; }
-    .en-prev .n { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12.5px; color: rgba(255,255,255,0.78); }
-    .en-prev .d { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 10px; letter-spacing: 0.04em; color: rgba(255,255,255,0.45); }
+    .en-prev .n { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: clamp(13px, 1.1vw, 17px); color: rgba(255,255,255,0.78); }
+    .en-prev .d { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: clamp(10px, 0.8vw, 12px); letter-spacing: 0.04em; color: rgba(255,255,255,0.45); }
     .en-main {
       margin-top: auto;
       align-self: stretch;
@@ -439,14 +439,14 @@
       border: 1px solid rgba(var(--rgb), 0.35);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
     }
-    .en-main .n { font-family: 'Bodoni Moda', Georgia, serif; font-size: 14px; color: #fff; }
-    .en-main .d { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 10px; letter-spacing: 0.04em; color: rgba(var(--rgb), 1); }
+    .en-main .n { font-family: 'Bodoni Moda', Georgia, serif; font-size: clamp(15px, 1.3vw, 20px); color: #fff; }
+    .en-main .d { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: clamp(10px, 0.8vw, 12px); letter-spacing: 0.04em; color: rgba(var(--rgb), 1); }
     @media (max-width: 1000px) { .endeavours { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; } }
     @media (max-width: 600px) { .endeavours { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-height: 940px) {
-      #consistency .syn-body { gap: 12px; margin-top: 12px; }
+      #consistency .syn-body { margin-top: clamp(30px, 7vh, 70px); gap: 12px; }
       .endeavour { gap: 6px; }
-      .en-box { padding: 10px 11px; gap: 6px; min-height: 130px; }
+      .en-box { gap: 8px; }
     }
 
     /* ===================== Education timeline (number line) =====================

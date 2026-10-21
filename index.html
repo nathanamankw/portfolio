@@ -356,6 +356,8 @@
       box-shadow: 0 0 18px rgba(var(--rgb), 0.3);
     }
     .en-icon svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linejoin: miter; stroke-linecap: butt; }
+    .en-icon img { width: 62%; height: 62%; object-fit: contain; }
+    .en-icon.wide img { width: 86%; height: auto; }
     .en-icon svg .hd { fill: currentColor; stroke: none; }
     .en-icon.hide-empty { border-style: dashed; border-color: rgba(255,255,255,0.22); box-shadow: none; background: none; }
     .en-title {
@@ -1594,10 +1596,10 @@
       const ICONS = {
         run: '<circle class="hd" cx="15" cy="4.2" r="2.1"/><path d="M7.6 12.6V8.8L12.3 7L10.8 13.6L14.4 17.2V21.4M12.6 7.3C15 7.6 16.2 9 17.4 10.8M10.8 13.6L10 16.6L4.8 15.6"/>',
         book: '<path d="M3 5.5C6 4.5 9 4.8 12 6.5C15 4.8 18 4.5 21 5.5V18.5C18 17.5 15 17.8 12 19.5C9 17.8 6 17.5 3 18.5Z M12 6.5V19.5"/>',
-        fc: '<path d="M3 4.5H21L12 21Z"/><text class="hd" x="12" y="12.6" text-anchor="middle" font-size="6.6" font-weight="800" font-style="italic" font-family="Arial, sans-serif">FC</text>',
-        lock: '<rect x="5.5" y="10.5" width="13" height="10" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path class="hd" d="M12 18.4l-2.3-2.2a1.4 1.4 0 0 1 2.3-1.6a1.4 1.4 0 0 1 2.3 1.6z"/>',
-        care: '<path class="hd" d="M12 10.5L8.8 7.4A2.1 2.1 0 0 1 12 4.7A2.1 2.1 0 0 1 15.2 7.4Z"/><path d="M2.5 15L7 13.8L12 14.6H14.3C15.6 14.6 15.6 16.6 14.3 16.6H11M14.2 14.6L19.8 12M2.5 19L7.5 17.8L12.5 19.2L20 14"/>',
-        church: '<path d="M12 1.5V5M10.3 3H13.7"/><path d="M9 13.8V9.5L12 6L15 9.5V13.8"/><path d="M3 13.8L12 10.5L21 13.8V21H3Z M10 21V17.5a2 2 0 0 1 4 0V21"/>'
+        fc: '<img src="assets/en-fc.png" alt="">',
+        lock: '<img src="assets/en-lockbox.png" alt="">',
+        care: '<img src="assets/en-care.png" alt="">',
+        church: '<img src="assets/en-church.png" alt="">'
       };
       const ENDEAVOURS = [
         { icon: 'run', title: 'Activity', since: 'at', label: 'hours since last activity',
@@ -1651,7 +1653,7 @@
         const art = el('article', 'endeavour');
         art.setAttribute('aria-label', e.title);
         const icon = el('div', 'en-icon');
-        icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[e.icon] + '</svg>';
+        icon.innerHTML = ICONS[e.icon].startsWith('<img') ? ICONS[e.icon] : '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[e.icon] + '</svg>';
         const box = el('div', 'en-box');
         const items = e.items.slice();
         const main = items[items.length - 1];
@@ -1667,6 +1669,7 @@
         const mn = el('div', 'en-main');
         mn.append(el('span', 'n', main.name), el('span', 'd', sub(main)));
         box.append(tm, prev, mn);
+        if (e.icon === 'lock') icon.classList.add('wide');
         art.append(icon, el('span', 'en-title', e.title), box);
         root.appendChild(art);
         if (e.since) timers.push({ big, start: new Date(main[e.since]).getTime() });

@@ -333,14 +333,22 @@
       #connect .syn-body { margin-top: clamp(40px, 14vh, 120px); }
     }
 
-    /* Consistency pillars */
-    .pillars {
+    /* ===================== Consistency in Holistic Endeavours ===================== */
+    #consistency .syn-body { gap: clamp(14px, 2.6vh, 30px); }
+    .endeavours {
+      --rgb: 110,168,255;
+      width: 100%;
+      max-width: 1040px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(16px, 2vw, 28px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;                /* all six boxes share one height */
+      gap: clamp(12px, 1.5vw, 20px);
     }
-    .pillar {
-      padding: clamp(16px, 1.8vw, 22px);
+    .endeavour {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: clamp(12px, 1.1vw, 15px) clamp(13px, 1.2vw, 17px);
       border-radius: 18px;
       background: rgba(255,255,255,0.035);
       border: 1px solid rgba(255,255,255,0.1);
@@ -348,27 +356,80 @@
       backdrop-filter: blur(10px);
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
     }
-    .pillar h3 {
-      font-family: 'Bodoni Moda', Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(15px, 1.4vw, 19px);
-      color: #fff;
-      margin-bottom: 8px;
-    }
-    .pillar .span {
-      display: block;
+    .en-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .en-num {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 10px;
-      text-transform: uppercase;
       letter-spacing: 0.16em;
-      color: rgba(160,190,255,0.85);
-      margin-bottom: 10px;
+      color: rgba(var(--rgb), 1);
     }
-    .pillar p {
+    .en-title {
+      font-family: 'Bodoni Moda', Georgia, serif;
+      font-size: clamp(15px, 1.3vw, 18px);
+      color: #fff;
+    }
+    .en-soon {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(12.5px, 1vw, 14px);
-      line-height: 1.7;
-      color: rgba(255,255,255,0.6);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+    }
+
+    /* Activity: a timer counting up from the key (latest) activity, the two
+       before it, and the key activity highlighted at the bottom */
+    .en-timer { display: flex; flex-direction: column; gap: 2px; }
+    .en-time {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 600;
+      font-size: clamp(22px, 1.9vw, 28px);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      text-shadow: 0 0 16px rgba(var(--rgb), 0.45);
+    }
+    .en-time-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(var(--rgb), 0.95);
+    }
+    .en-prev {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;     /* the two exercises before the key one, side by side */
+      gap: 6px 14px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .en-prev li { display: flex; flex-direction: column; gap: 1px; }
+    .en-prev .n { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12.5px; color: rgba(255,255,255,0.78); }
+    .en-prev .d { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 10px; letter-spacing: 0.04em; color: rgba(255,255,255,0.45); }
+    .en-main {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      background: rgba(var(--rgb), 0.14);
+      border: 1px solid rgba(var(--rgb), 0.35);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .en-main .n { font-family: 'Bodoni Moda', Georgia, serif; font-size: clamp(14px, 1.2vw, 17px); color: #fff; }
+    .en-main .d { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 10.5px; letter-spacing: 0.04em; color: rgba(var(--rgb), 1); }
+    @media (max-width: 900px) { .endeavours { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .endeavours { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-height: 940px) {
+      #consistency .syn-body { gap: 12px; margin-top: 12px; }
+      .endeavours { gap: 12px; }
+      .endeavour { padding: 10px 13px; gap: 6px; }
+      .en-timer { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+      .en-time { font-size: 22px; }
+      .en-prev { gap: 4px 12px; padding-top: 6px; }
+      .en-main { padding: 6px 10px; }
     }
 
     /* ===================== Education timeline (number line) =====================
@@ -933,7 +994,6 @@
     .screen:not(.inview) .link { animation-play-state: paused; }
 
     @media (max-width: 760px) {
-      .pillars { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
@@ -1213,26 +1273,36 @@
       <div class="title-rule" aria-hidden="true"></div>
 
       <div class="syn-body">
-        <p class="syn-text">Placeholder introduction for the holistic endeavours page. A short line or two on the commitments and habits that show up across life and work.</p>
+        <p class="syn-text">All of these things power who I am. Accountability and documentation is key to gauge time.</p>
 
-        <div class="page-list body-sans">
-          <div class="pillars">
-            <div class="pillar">
-              <span class="span">Category · Years</span>
-              <h3>Endeavour One</h3>
-              <p>Placeholder description of the commitment and what it involves.</p>
-            </div>
-            <div class="pillar">
-              <span class="span">Category · Years</span>
-              <h3>Endeavour Two</h3>
-              <p>Placeholder description of the commitment and what it involves.</p>
-            </div>
-            <div class="pillar">
-              <span class="span">Category · Years</span>
-              <h3>Endeavour Three</h3>
-              <p>Placeholder description of the commitment and what it involves.</p>
-            </div>
+        <div class="endeavours">
+        <article class="endeavour" aria-label="Activity">
+          <div class="en-head"><span class="en-num">01</span><span class="en-title">Activity</span></div>
+          <div class="en-timer">
+            <span class="en-time" id="actTime">00:00:00</span>
+            <span class="en-time-label">hours since last activity</span>
           </div>
+          <ul class="en-prev" id="actPrev"></ul>
+          <div class="en-main">
+            <span class="n" id="actMainName"></span>
+            <span class="d" id="actMainDate"></span>
+          </div>
+        </article>
+        <article class="endeavour empty" aria-label="Endeavour 2 (coming soon)">
+          <div class="en-head"><span class="en-num">02</span><span class="en-soon">Coming soon</span></div>
+        </article>
+        <article class="endeavour empty" aria-label="Endeavour 3 (coming soon)">
+          <div class="en-head"><span class="en-num">03</span><span class="en-soon">Coming soon</span></div>
+        </article>
+        <article class="endeavour empty" aria-label="Endeavour 4 (coming soon)">
+          <div class="en-head"><span class="en-num">04</span><span class="en-soon">Coming soon</span></div>
+        </article>
+        <article class="endeavour empty" aria-label="Endeavour 5 (coming soon)">
+          <div class="en-head"><span class="en-num">05</span><span class="en-soon">Coming soon</span></div>
+        </article>
+        <article class="endeavour empty" aria-label="Endeavour 6 (coming soon)">
+          <div class="en-head"><span class="en-num">06</span><span class="en-soon">Coming soon</span></div>
+        </article>
         </div>
       </div>
     </section>
@@ -1521,6 +1591,41 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && current) select(null);
       });
+    })();
+
+    /* Consistency, box 01 (Activity). List the entries oldest to newest in
+       ACTIVITY: the newest is the key activity the timer counts up from, and
+       the two before it are shown above it. Replace the sample entries with
+       real data. */
+    (function () {
+      const ACTIVITY = [
+        { name: 'Exercise 1', at: '2026-10-18T07:30:00' },
+        { name: 'Exercise 2', at: '2026-10-19T18:45:00' },
+        { name: 'Exercise 3', at: '2026-10-20T07:15:00' }
+      ];
+      const timeEl = document.getElementById('actTime');
+      if (!timeEl || !ACTIVITY.length) return;
+      const fmt = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      const items = ACTIVITY.slice().sort((a, b) => new Date(a.at) - new Date(b.at));
+      const main = items[items.length - 1];
+      const prevList = document.getElementById('actPrev');
+      items.slice(-3, -1).forEach((it) => {
+        const li = document.createElement('li');
+        const n = document.createElement('span'); n.className = 'n'; n.textContent = it.name;
+        const d = document.createElement('span'); d.className = 'd'; d.textContent = fmt.format(new Date(it.at));
+        li.append(n, d);
+        prevList.appendChild(li);
+      });
+      document.getElementById('actMainName').textContent = main.name;
+      document.getElementById('actMainDate').textContent = fmt.format(new Date(main.at));
+      const start = new Date(main.at).getTime();
+      const two = (n) => (n < 10 ? '0' + n : String(n));
+      function tick() {
+        const s = Math.max(0, Math.floor((Date.now() - start) / 1000));
+        timeEl.textContent = two(Math.floor(s / 3600)) + ':' + two(Math.floor((s % 3600) / 60)) + ':' + two(s % 60);
+      }
+      tick();
+      setInterval(tick, 1000);
     })();
 
     /* Put every page title at the same height as the Synopsis title. */

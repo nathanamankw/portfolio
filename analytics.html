@@ -217,7 +217,6 @@
           insights.push('FIFA: ' + up + (up === 1 ? ' promotion' : ' promotions') + ' and ' + down + (down === 1 ? ' relegation' : ' relegations') + ', best division reached is ' + Math.min(...nums) + '.');
         }
       }
-      if (spans.length >= 2) ch += chart('Pace: days per ' + c.noun.toLowerCase(), line(spans.map((x) => ({ x: x.start, y: Math.round(x.days * 10) / 10 })), BLUE));
       const tot = spans.reduce((a, b) => a + b.days, 0) || 1;
       ch += chart('Share of total time', bars(spans.map((x) => Math.round((x.days / tot) * 100)), spans.map((x) => x.name.length > 9 ? x.name.slice(0, 8) + '…' : x.name), GOLD, '%'));
       ch += chart('Days per ' + c.noun.toLowerCase(), bars(spans.map((s) => s.days), spans.map((s) => s.name.length > 9 ? s.name.slice(0, 8) + '…' : s.name), BLUE, 'd'));

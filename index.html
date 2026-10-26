@@ -13,7 +13,7 @@
   <!-- Bodoni Moda: a high-contrast Didone, the closest free match to the Vogue masthead -->
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
 
-  <script src="store.js?v=2"></script>
+  <script src="store.js?v=3"></script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -1613,7 +1613,7 @@
         { key: 'activity',     icon: 'run',    since: 'at',   label: 'since last activity' },
         { key: 'reading',      icon: 'book',   since: 'from', label: 'since started new book' },
         { key: 'fifa',         icon: 'fc',     since: 'from', label: 'in current division' },
-        { key: 'lockbox',      icon: 'lock',   number: true,  label: 'update number' },
+        { key: 'lockbox',      icon: 'lock',   number: true,  label: 'latest update' },
         { key: 'volunteering', icon: 'care',   since: 'at',   label: 'since last volunteering' },
         { key: 'church',       icon: 'church', since: 'at',   label: 'since last attendance' }
       ];
@@ -1629,7 +1629,7 @@
           const end = it.to ? new Date(it.to) : new Date();
           return fmtDay.format(new Date(it.from)) + (it.to ? ' to ' + fmtDay.format(end) : ' to now') + ' · ' + span(end - new Date(it.from));
         }
-        return fmt.format(new Date(it.at));
+        return it.auto ? fmtDay.format(new Date(it.at)) : fmt.format(new Date(it.at));
       }
       const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
       let timers = [];

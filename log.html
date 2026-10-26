@@ -53,6 +53,7 @@
       <section class="card">
         <span class="eyebrow" id="formEyebrow">Add new</span>
         <h3 id="formTitle" style="margin:4px 0 16px"></h3>
+        <p class="muted" id="autoNote" hidden>Lockbox updates are read automatically from the App Store listing, so there is nothing to enter. A new version shows up here, on the site and in analytics as soon as it is released.</p>
         <form class="entry" id="form" autocomplete="off">
           <div class="field"><label for="fName" id="lName">Name</label><input id="fName" type="text" maxlength="80"></div>
           <div class="field" id="rowNum" hidden><label for="fNum">Update number</label><input id="fNum" type="number" min="0" step="1"></div>
@@ -75,7 +76,7 @@
     </div>
   </main>
 
-  <script src="store.js?v=2"></script>
+  <script src="store.js?v=3"></script>
   <script>
   (function () {
     const $ = (id) => document.getElementById(id);
@@ -113,7 +114,9 @@
       $('fName').placeholder = c.noun + ' ' + n + ' (leave blank to auto-name)';
       $('lName').textContent = c.key === 'reading' ? 'Book title' : c.key === 'fifa' ? 'Division' : c.key === 'lockbox' ? 'Update title' : 'Name';
       $('lFrom').textContent = c.type === 'span' ? 'Started' : 'When';
-      $('rowNum').hidden = c.key !== 'lockbox';
+      const auto = c.key === 'lockbox';
+      $('form').hidden = auto; $('autoNote').hidden = !auto; $('formEyebrow').textContent = auto ? 'Synced from the App Store' : $('formEyebrow').textContent;
+      $('rowNum').hidden = true;
       $('fNum').placeholder = String(n);
       $('rowOpen').hidden = c.type !== 'span';
       $('rowTo').hidden = c.type !== 'span' || $('fOpen').checked;
@@ -129,14 +132,15 @@
       items.forEach((it) => {
         const li = document.createElement('li');
         const left = document.createElement('div');
-        const n = document.createElement('div'); n.className = 'n'; n.textContent = it.name + (it.num != null ? '  (#' + it.num + ')' : '');
+        const n = document.createElement('div'); n.className = 'n'; n.textContent = it.name;
         const d = document.createElement('div'); d.className = 'd';
-        d.textContent = it.from ? fmt.format(new Date(it.from)) + ' to ' + (it.to ? fmt.format(new Date(it.to)) : 'now') : fmt.format(new Date(it.at));
+        d.textContent = it.auto ? new Date(it.at).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' }) + (it.notes ? '  ·  ' + it.notes : '') : it.from ? fmt.format(new Date(it.from)) + ' to ' + (it.to ? fmt.format(new Date(it.to)) : 'now') : fmt.format(new Date(it.at));
         left.append(n, d);
         const del = document.createElement('button'); del.className = 'del'; del.type = 'button'; del.textContent = 'Delete';
         del.addEventListener('click', async () => { if (confirm('Delete "' + it.name + '"?')) { await NA.remove(cur, it.id); } });
         const edit = document.createElement('button'); edit.className = 'del edit'; edit.type = 'button'; edit.textContent = 'Edit';
         edit.addEventListener('click', () => startEdit(it));
+        if (it.auto) { li.append(left); ul.appendChild(li); return; }
         const acts = document.createElement('div'); acts.style.cssText = 'display:flex;gap:8px'; acts.append(edit, del);
         li.append(left, acts); ul.appendChild(li);
       });

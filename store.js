@@ -15,6 +15,8 @@
   const listeners = [];
   let data = empty();
   let mode = 'local';            // 'cloud' once the API answers
+  let releases = [];
+  try { releases = JSON.parse(localStorage.getItem('na_releases')) || []; } catch (e) {}             // Lockbox versions, read live from the App Store listing
   let bc = null;
   try { bc = new BroadcastChannel('na-data'); } catch (e) {}
 
@@ -22,10 +24,12 @@
   function normalize(d) {
     const out = empty();
     CATS.forEach((c) => { if (d && Array.isArray(d[c.key])) out[c.key] = d[c.key].filter((x) => x && (x.at || x.from)); });
+    out.lockbox = releases.map((x) => ({ id: 'v' + x.version, name: 'Version ' + x.version, num: x.version, at: x.at, notes: x.notes, auto: true }));
     return out;
   }
   function readLocal() { try { return normalize(JSON.parse(localStorage.getItem(LS))); } catch (e) { return empty(); } }
-  function writeLocal() { try { localStorage.setItem(LS, JSON.stringify(data)); } catch (e) {} }
+  function stored() { const d = JSON.parse(JSON.stringify(data)); d.lockbox = []; return d; }
+  function writeLocal() { try { localStorage.setItem(LS, JSON.stringify(stored())); } catch (e) {} }
   function emit() { listeners.forEach((f) => { try { f(data); } catch (e) {} }); }
   const when = (x) => new Date(x.at || x.from).getTime();
 
@@ -34,6 +38,19 @@
   async function sha(text) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
     return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function pullReleases() {
+    try {
+      const r = await fetch('/api/lockbox');
+      const j = await r.json();
+      if (j && j.ok && Array.isArray(j.releases)) {
+        const same = JSON.stringify(j.releases) === JSON.stringify(releases);
+        releases = j.releases;
+        try { localStorage.setItem('na_releases', JSON.stringify(releases)); } catch (e) {}
+        if (!same) { data.lockbox = normalize({}).lockbox; emit(); }
+      }
+    } catch (e) {}
   }
 
   async function pull() {
@@ -71,7 +88,7 @@
           const r = await fetch('/api/data', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-admin-password': sessionStorage.getItem('na_pw') || '' },
-            body: JSON.stringify(data)
+            body: JSON.stringify(stored())
           });
           if (!r.ok) { ok = false; msg = r.status === 401 ? 'Wrong password for the server.' : 'Could not save to the cloud.'; }
         } catch (e) { ok = false; msg = 'Could not reach the server; saved on this device only.'; }
@@ -95,9 +112,10 @@
     async remove(key, id) { return NA.mutate((n) => { n[key] = n[key].filter((x) => x.id !== id); }); },
     async replaceAll(obj) { return NA.save(normalize(obj)); }
   };
-  NA.ready = pull();
+  NA.ready = Promise.all([pull(), pullReleases()]);
   window.addEventListener('storage', (e) => { if (e.key === LS) { data = readLocal(); emit(); } });
   if (bc) bc.onmessage = () => { data = readLocal(); emit(); };
   setInterval(() => { if (mode === 'cloud') pull(); }, 20000);
+  setInterval(pullReleases, 600000);
   window.NA = NA;
 })();

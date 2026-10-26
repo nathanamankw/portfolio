@@ -13,6 +13,7 @@
   <!-- Bodoni Moda: a high-contrast Didone, the closest free match to the Vogue masthead -->
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
 
+  <script src="store.js?v=1"></script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -379,6 +380,7 @@
       text-transform: uppercase;
       color: rgba(255,255,255,0.32);
     }
+    .en-actions { --gold: 232,184,106; display: flex; gap: clamp(22px, 4vw, 56px); justify-content: center; flex-wrap: wrap; }
     .en-box {
       flex: 1;
       align-self: stretch;
@@ -1295,6 +1297,10 @@
 
       <div class="syn-body">
         <div class="endeavours" id="endeavours"></div>
+        <div class="en-actions">
+          <a class="more-link" href="log.html">Enter data</a>
+          <a class="more-link" href="analytics.html">See analytics</a>
+        </div>
       </div>
     </section>
 
@@ -1601,37 +1607,13 @@
         care: '<img src="assets/en-care.png" alt="">',
         church: '<img src="assets/en-church.png" alt="">'
       };
-      const ENDEAVOURS = [
-        { icon: 'run', title: 'Activity', since: 'at', label: 'hours since last activity',
-          items: [
-            { name: 'Exercise 1', at: '2026-10-18T07:30:00' },
-            { name: 'Exercise 2', at: '2026-10-19T18:45:00' },
-            { name: 'Exercise 3', at: '2026-10-20T07:15:00' } ] },
-        { icon: 'book', title: 'Reading', since: 'from', label: 'since started new book',
-          items: [
-            { name: 'Book 1', from: '2026-08-02T20:00:00', to: '2026-08-30T21:00:00' },
-            { name: 'Book 2', from: '2026-08-31T20:00:00', to: '2026-10-05T21:00:00' },
-            { name: 'Book 3', from: '2026-10-06T20:00:00' } ] },
-        { icon: 'fc', title: 'FIFA', since: 'from', label: 'in current division',
-          items: [
-            { name: 'Division 6', from: '2026-08-01T12:00:00', to: '2026-09-04T12:00:00' },
-            { name: 'Division 5', from: '2026-09-04T12:00:00', to: '2026-10-02T12:00:00' },
-            { name: 'Division 4', from: '2026-10-02T12:00:00' } ] },
-        { icon: 'lock', title: 'Lockbox', number: 12, label: 'update number',
-          items: [
-            { name: 'Update 10', at: '2026-09-28T12:00:00' },
-            { name: 'Update 11', at: '2026-10-10T12:00:00' },
-            { name: 'Update 12', at: '2026-10-19T12:00:00' } ] },
-        { icon: 'care', title: 'Volunteering', since: 'at', label: 'since last volunteering',
-          items: [
-            { name: 'Session 1', at: '2026-09-20T10:00:00' },
-            { name: 'Session 2', at: '2026-10-04T10:00:00' },
-            { name: 'Session 3', at: '2026-10-18T10:00:00' } ] },
-        { icon: 'church', title: 'Church Attendance', since: 'at', label: 'since last attendance',
-          items: [
-            { name: 'Service 1', at: '2026-10-04T10:00:00' },
-            { name: 'Service 2', at: '2026-10-11T10:00:00' },
-            { name: 'Service 3', at: '2026-10-18T10:00:00' } ] }
+      const DEFS = [
+        { key: 'activity',     icon: 'run',    since: 'at',   label: 'hours since last activity' },
+        { key: 'reading',      icon: 'book',   since: 'from', label: 'since started new book' },
+        { key: 'fifa',         icon: 'fc',     since: 'from', label: 'in current division' },
+        { key: 'lockbox',      icon: 'lock',   number: true,  label: 'update number' },
+        { key: 'volunteering', icon: 'care',   since: 'at',   label: 'since last volunteering' },
+        { key: 'church',       icon: 'church', since: 'at',   label: 'since last attendance' }
       ];
       const fmt = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
       const fmtDay = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric' });
@@ -1640,7 +1622,7 @@
         const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
         return d ? d + 'd' : h + 'h ' + (m % 60) + 'm';
       }
-      function sub(it, current) {
+      function sub(it) {
         if (it.from) {
           const end = it.to ? new Date(it.to) : new Date();
           return fmtDay.format(new Date(it.from)) + (it.to ? ' to ' + fmtDay.format(end) : ' to now') + ' · ' + span(end - new Date(it.from));
@@ -1648,39 +1630,46 @@
         return fmt.format(new Date(it.at));
       }
       const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
-      const timers = [];
-      ENDEAVOURS.forEach((e) => {
-        const art = el('article', 'endeavour');
-        art.setAttribute('aria-label', e.title);
-        const icon = el('div', 'en-icon');
-        icon.innerHTML = ICONS[e.icon].startsWith('<img') ? ICONS[e.icon] : '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[e.icon] + '</svg>';
-        const box = el('div', 'en-box');
-        const items = e.items.slice();
-        const main = items[items.length - 1];
-        const tm = el('div', 'en-timer');
-        const big = el('span', 'en-time', e.number != null ? String(e.number) : '00:00:00');
-        tm.append(big, el('span', 'en-time-label', e.label));
-        const prev = el('ul', 'en-prev');
-        items.slice(-3, -1).forEach((it) => {
-          const li = el('li');
-          li.append(el('span', 'n', it.name), el('span', 'd', sub(it)));
-          prev.appendChild(li);
+      let timers = [];
+      function build() {
+        root.textContent = '';
+        timers = [];
+        DEFS.forEach((e) => {
+          const cat = NA.CATS.find((c) => c.key === e.key);
+          const items = NA.sorted(e.key);
+          const main = items[items.length - 1];
+          const art = el('article', 'endeavour');
+          art.setAttribute('aria-label', cat.title);
+          const icon = el('div', 'en-icon');
+          icon.innerHTML = ICONS[e.icon].startsWith('<img') ? ICONS[e.icon] : '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[e.icon] + '</svg>';
+          if (e.icon === 'lock') icon.classList.add('wide');
+          const box = el('div', 'en-box');
+          const tm = el('div', 'en-timer');
+          const big = el('span', 'en-time', e.number ? String(main ? (main.num != null ? main.num : items.length) : 0) : '00:00:00');
+          tm.append(big, el('span', 'en-time-label', e.label));
+          const prev = el('ul', 'en-prev');
+          items.slice(-3, -1).forEach((it) => {
+            const li = el('li');
+            li.append(el('span', 'n', it.name), el('span', 'd', sub(it)));
+            prev.appendChild(li);
+          });
+          const mn = el('div', 'en-main');
+          mn.append(el('span', 'n', main ? main.name : 'No entries yet'), el('span', 'd', main ? sub(main) : '—'));
+          box.append(tm, prev, mn);
+          art.append(icon, el('span', 'en-title', cat.title), box);
+          root.appendChild(art);
+          if (e.since && main) timers.push({ big, start: new Date(main[e.since]).getTime() });
         });
-        const mn = el('div', 'en-main');
-        mn.append(el('span', 'n', main.name), el('span', 'd', sub(main)));
-        box.append(tm, prev, mn);
-        if (e.icon === 'lock') icon.classList.add('wide');
-        art.append(icon, el('span', 'en-title', e.title), box);
-        root.appendChild(art);
-        if (e.since) timers.push({ big, start: new Date(main[e.since]).getTime() });
-      });
+        tick();
+      }
       function tick() {
         timers.forEach((t) => {
           const s = Math.max(0, Math.floor((Date.now() - t.start) / 1000));
           t.big.textContent = two(Math.floor(s / 3600)) + ':' + two(Math.floor((s % 3600) / 60)) + ':' + two(s % 60);
         });
       }
-      tick();
+      build();
+      NA.subscribe(build);
       setInterval(tick, 1000);
     })();
 
@@ -1699,6 +1688,14 @@
     let modeRAF;
     const ro = new ResizeObserver(() => { cancelAnimationFrame(modeRAF); modeRAF = requestAnimationFrame(updateMode); });
     sections.forEach((s) => ro.observe(s));
+
+    /* Arriving from the Enter Data / Analytics pages: open on the page named in the URL hash. */
+    (function () {
+      const t = location.hash && document.getElementById(location.hash.slice(1));
+      if (!t || sections.indexOf(t) < 0) return;
+      const go = () => { if (fullpage) slideTo(sections.indexOf(t), true); else t.scrollIntoView(); };
+      go(); fontsReady.then(go);
+    })();
 
     let resizeRAF;
     window.addEventListener('resize', () => {

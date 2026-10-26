@@ -80,17 +80,19 @@
       if (bc) bc.postMessage('changed');
       return { ok, msg };
     },
+    /* Re-reads the cloud copy first, so entries made on another device are never overwritten. */
+    async mutate(fn) {
+      if (mode === 'cloud') await pull();
+      const next = JSON.parse(JSON.stringify(data));
+      const out = fn(next);
+      if (out === false) return { ok: false, msg: '' };
+      return NA.save(next);
+    },
     async add(key, entry) {
-      const next = JSON.parse(JSON.stringify(data));
       entry.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      next[key].push(entry);
-      return NA.save(next);
+      return NA.mutate((n) => { n[key].push(entry); });
     },
-    async remove(key, id) {
-      const next = JSON.parse(JSON.stringify(data));
-      next[key] = next[key].filter((x) => x.id !== id);
-      return NA.save(next);
-    },
+    async remove(key, id) { return NA.mutate((n) => { n[key] = n[key].filter((x) => x.id !== id); }); },
     async replaceAll(obj) { return NA.save(normalize(obj)); }
   };
   NA.ready = pull();

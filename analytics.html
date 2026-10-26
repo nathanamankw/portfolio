@@ -92,6 +92,66 @@
       s += '<text class="val" x="' + (L - 4) + '" y="' + (T + 3) + '" text-anchor="end">' + ymax + '</text>';
       return s + '</svg>';
     }
+
+    function gantt(spans) {
+      const rows = spans.slice(-8), W = 420, L = 8, R = 8, RH = 24, H = rows.length * RH + 22, now = Date.now();
+      if (!rows.length) return '';
+      const t0 = Math.min(...rows.map((r) => r.start)), t1 = Math.max(now, ...rows.map((r) => r.end));
+      const X = (t) => L + (W - L - R) * ((t - t0) / Math.max(1, t1 - t0));
+      let g = '<svg class="ch" viewBox="0 0 ' + W + ' ' + H + '" role="img">';
+      rows.forEach((r, i) => {
+        const x = X(r.start), w = Math.max(4, X(r.end) - x), y = i * RH + 4;
+        g += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="16" rx="5" fill="rgba(' + (r.open ? GOLD : BLUE) + ',0.78)"/>';
+        const inside = w > 70;
+        g += '<text class="val" x="' + (inside ? x + 7 : Math.min(W - R, x + w + 5)) + '" y="' + (y + 12) + '" text-anchor="' + (inside || x + w + 5 + 60 < W ? 'start' : 'end') + '" style="fill:' + (inside ? '#0a0d15' : 'rgba(255,255,255,0.85)') + '">' + esc(r.name) + '</text>';
+      });
+      g += '<line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - 18) + '" y2="' + (H - 18) + '"/>';
+      g += '<text x="' + L + '" y="' + (H - 6) + '">' + new Date(t0).toLocaleDateString('en', { month: 'short', day: 'numeric' }) + '</text><text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">now</text>';
+      return g + '</svg>';
+    }
+    function levels(pts, invert) {
+      if (pts.length < 2) return '';
+      const W = 420, H = 150, L = 26, R = 12, B = 20, T = 14, now = Date.now();
+      const ys = pts.map((p) => p.y), lo = Math.min(...ys), hi = Math.max(...ys), span = Math.max(1, hi - lo);
+      const x0 = pts[0].x, x1 = Math.max(now, pts[pts.length - 1].x + 1);
+      const X = (x) => L + (W - L - R) * ((x - x0) / (x1 - x0));
+      const Y = (y) => { const f = (y - lo) / span; return T + (H - B - T) * (invert ? f : 1 - f); };
+      let d = 'M' + X(pts[0].x) + ' ' + Y(pts[0].y);
+      pts.slice(1).forEach((p, i) => { d += ' L' + X(p.x) + ' ' + Y(pts[i].y) + ' L' + X(p.x) + ' ' + Y(p.y); });
+      d += ' L' + X(x1) + ' ' + Y(pts[pts.length - 1].y);
+      let g = '<svg class="ch" viewBox="0 0 ' + W + ' ' + H + '" role="img"><line class="axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>';
+      g += '<path d="' + d + '" fill="none" stroke="rgba(' + GOLD + ',0.95)" stroke-width="2.2" stroke-linejoin="round"/>';
+      pts.forEach((p) => { g += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="3.5" fill="rgb(' + GOLD + ')"/>'; });
+      g += '<text class="val" x="' + (L - 6) + '" y="' + (Y(hi) + 3) + '" text-anchor="end">' + hi + '</text><text class="val" x="' + (L - 6) + '" y="' + (Y(lo) + 3) + '" text-anchor="end">' + lo + '</text>';
+      g += '<text x="' + L + '" y="' + (H - 6) + '">' + new Date(x0).toLocaleDateString('en', { month: 'short', day: 'numeric' }) + '</text><text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">now</text>';
+      return g + '</svg>';
+    }
+    const dayStart = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+    const weekStart = (t) => { const d = new Date(dayStart(t)); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay()).getTime(); };
+    function heat(ts, weeks) {
+      const cell = 15, gap = 3, L = 24, W = L + weeks * (cell + gap), H = 7 * (cell + gap) + 16, w0 = weekStart(Date.now());
+      const grid = {}; let max = 1;
+      ts.forEach((t) => {
+        const wb = Math.round((w0 - weekStart(t)) / (7 * DAY)); if (wb < 0 || wb >= weeks) return;
+        const k = (weeks - 1 - wb) + '_' + new Date(t).getDay(); grid[k] = (grid[k] || 0) + 1; max = Math.max(max, grid[k]);
+      });
+      let g = '<svg class="ch" viewBox="0 0 ' + W + ' ' + H + '" role="img">';
+      [1, 3, 5].forEach((r) => { g += '<text x="0" y="' + (r * (cell + gap) + cell - 3) + '">' + WD[r] + '</text>'; });
+      for (let c = 0; c < weeks; c++) for (let r = 0; r < 7; r++) {
+        const v = grid[c + '_' + r] || 0;
+        g += '<rect x="' + (L + c * (cell + gap)) + '" y="' + (r * (cell + gap)) + '" width="' + cell + '" height="' + cell + '" rx="3.5" fill="' + (v ? 'rgba(' + BLUE + ',' + (0.3 + 0.7 * v / max).toFixed(2) + ')' : 'rgba(255,255,255,0.06)') + '"/>';
+      }
+      return g + '</svg>';
+    }
+    function weekStreaks(ts) {
+      const set = new Set(ts.map((t) => Math.round(weekStart(t) / (7 * DAY))));
+      const thisW = Math.round(weekStart(Date.now()) / (7 * DAY)), keys = Array.from(set).sort((a, b) => a - b);
+      let best = 0, run = 0, prev = null;
+      keys.forEach((k) => { run = prev !== null && k === prev + 1 ? run + 1 : 1; best = Math.max(best, run); prev = k; });
+      let cur = 0, w = set.has(thisW) ? thisW : thisW - 1; while (set.has(w)) { cur++; w--; }
+      return { cur, best };
+    }
+    const num = (name) => { const m = /(\d+)/.exec(name); return m ? Number(m[1]) : null; };
     const chart = (cap, svg) => svg ? '<div class="chart"><span class="cap">' + cap + '</span>' + svg + '</div>' : '';
     const tile = (k, v, s) => '<div class="tile"><span class="k">' + k + '</span><span class="v">' + v + '</span>' + (s ? '<span class="s">' + s + '</span>' : '') + '</div>';
 
@@ -111,7 +171,10 @@
       const wd = [0, 0, 0, 0, 0, 0, 0]; ts.forEach((x) => wd[new Date(x).getDay()]++);
       const hr = new Array(24).fill(0); ts.forEach((x) => hr[new Date(x).getHours()]++);
       const cum = ts.map((x, i) => ({ x, y: i + 1 }));
-      let ch = chart('Per month (last 12)', bars(mv, months.map((m) => MON[m.getMonth()]), BLUE));
+      const st = weekStreaks(ts);
+      t += tile('Week streak', st.cur + (st.cur === 1 ? ' wk' : ' wks'), 'best ' + st.best + (st.best === 1 ? ' wk' : ' wks'));
+      const gapPts = ts.slice(1).map((x, i) => ({ x, y: Math.round(gaps[i] * 10) / 10 }));
+      let ch = chart('Activity map (last 20 weeks)', heat(ts, 20)) + chart('Days between entries (lower = more consistent)', line(gapPts, BLUE)) + chart('Per month (last 12)', bars(mv, months.map((m) => MON[m.getMonth()]), BLUE));
       ch += chart('By weekday', bars(wd, WD, GOLD));
       if (c.key !== 'lockbox') ch += chart('By hour of day', bars(hr, hr.map((_, h) => h), BLUE));
       ch += chart('Running total', line(cum, GOLD));
@@ -124,13 +187,15 @@
       if (ts.length >= 3) {
         const top = wd.indexOf(Math.max(...wd));
         insights.push(c.title + ': most entries land on ' + ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'][top] + (gaps.length ? ', about every ' + d1(gaps.reduce((a, b) => a + b, 0) / gaps.length) + ' days.' : '.'));
+        if (st.best >= 2) insights.push(c.title + ': best run is ' + st.best + ' weeks in a row' + (st.cur ? ', currently on ' + st.cur + '.' : '.'));
+        if (gaps.length >= 4) { const h = Math.floor(gaps.length / 2), a = gaps.slice(0, h).reduce((x, y) => x + y, 0) / h, b = gaps.slice(h).reduce((x, y) => x + y, 0) / (gaps.length - h); if (Math.abs(b - a) > 0.3) insights.push(c.title + ': entries are getting ' + (b < a ? 'closer together' : 'further apart') + ' (' + d1(a) + ' d gap earlier, ' + d1(b) + ' d recently).'); }
         if (trend != null && trend !== 0) insights.push(c.title + ' is ' + (trend > 0 ? 'up ' : 'down ') + Math.abs(trend) + '% over the last 30 days compared to the 30 before.');
       }
       return { tiles: t, charts: ch };
     }
     function analyseSpan(c, items, insights) {
       const now = Date.now();
-      const spans = items.map((x) => ({ name: x.name, days: ((x.to ? new Date(x.to).getTime() : now) - new Date(x.from).getTime()) / DAY, open: !x.to }));
+      const spans = items.map((x) => ({ name: x.name, start: new Date(x.from).getTime(), end: x.to ? new Date(x.to).getTime() : now, days: ((x.to ? new Date(x.to).getTime() : now) - new Date(x.from).getTime()) / DAY, open: !x.to }));
       const done = spans.filter((s) => !s.open), cur = spans.find((s) => s.open);
       let t = tile('Total', spans.length);
       if (cur) t += tile('Current', sinceSpan(new Date(items.find((x) => !x.to).from).getTime()), esc(cur.name));
@@ -140,7 +205,22 @@
         if (done.length >= 2) { const mn = done.reduce((a, b) => (b.days < a.days ? b : a)); insights.push(c.title + ': shortest was ' + mn.name + ' (' + d1(mn.days) + ' days), longest was ' + mx.name + ' (' + d1(mx.days) + ' days).'); }
       }
       t += tile('Total time', d1(spans.reduce((a, b) => a + b.days, 0)) + ' d');
-      const ch = chart('Days per ' + c.noun.toLowerCase(), bars(spans.map((s) => s.days), spans.map((s) => s.name.length > 9 ? s.name.slice(0, 8) + '…' : s.name), BLUE, 'd'));
+      const nums = items.map((x) => num(x.name));
+      let ch = chart('Timeline', gantt(spans));
+      if (nums.every((n) => n != null) && items.length >= 2) {
+        const pts = items.map((x, i) => ({ x: new Date(x.from).getTime(), y: nums[i] }));
+        const fifa = c.key === 'fifa';
+        ch += chart(fifa ? 'Division over time (up = higher division)' : 'Level over time', levels(pts, fifa));
+        if (fifa) {
+          let up = 0, down = 0; for (let i = 1; i < nums.length; i++) { if (nums[i] < nums[i - 1]) up++; else if (nums[i] > nums[i - 1]) down++; }
+          t += tile('Promotions', up, down + (down === 1 ? ' relegation' : ' relegations')) + tile('Best division', Math.min(...nums));
+          insights.push('FIFA: ' + up + (up === 1 ? ' promotion' : ' promotions') + ' and ' + down + (down === 1 ? ' relegation' : ' relegations') + ', best division reached is ' + Math.min(...nums) + '.');
+        }
+      }
+      if (spans.length >= 2) ch += chart('Pace: days per ' + c.noun.toLowerCase(), line(spans.map((x) => ({ x: x.start, y: Math.round(x.days * 10) / 10 })), BLUE));
+      const tot = spans.reduce((a, b) => a + b.days, 0) || 1;
+      ch += chart('Share of total time', bars(spans.map((x) => Math.round((x.days / tot) * 100)), spans.map((x) => x.name.length > 9 ? x.name.slice(0, 8) + '…' : x.name), GOLD, '%'));
+      ch += chart('Days per ' + c.noun.toLowerCase(), bars(spans.map((s) => s.days), spans.map((s) => s.name.length > 9 ? s.name.slice(0, 8) + '…' : s.name), BLUE, 'd'));
       return { tiles: t, charts: ch };
     }
 

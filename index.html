@@ -151,13 +151,17 @@
       font-style: italic;
       color: rgba(var(--blue), 1);
     }
-    .hero .lede { margin-top: 22px; max-width: 36rem; color: var(--sub); font-size: clamp(15.5px, 1.25vw, 18px); }
+    .hero h1.name { font-size: clamp(56px, 7.4vw, 116px); line-height: 0.98; letter-spacing: -0.02em; }
+    .hero h1.name .dot { color: rgba(var(--blue), 1); }
+    .eyebrow.label { color: var(--sub); }
+    .hero .lede { margin-top: 26px; max-width: 34rem; color: var(--sub); font-size: clamp(15.5px, 1.25vw, 18px); }
     .hero .ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .now { margin-top: 34px; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--sub); }
-    .pulse { position: relative; width: 8px; height: 8px; margin-top: 7px; flex: none; border-radius: 50%; background: #6fe3a0; }
-    .pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #6fe3a0; animation: ping 2.4s ease-out infinite; }
-    @keyframes ping { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
-    .now b { color: var(--ink); font-weight: 500; }
+    .now { margin-top: 36px; display: flex; gap: 14px; align-items: flex-start; }
+    .now .label { line-height: 1.8; }
+    .now .label b { color: var(--ink); font-weight: 500; }
+    .now .label span { display: block; text-transform: none; letter-spacing: 0.02em; color: var(--sub); font-size: 12.5px; }
+    .dot-live { width: 7px; height: 7px; margin-top: 6px; flex: none; border-radius: 50%; background: #6fe3a0; animation: live 2.6s ease-in-out infinite; }
+    @keyframes live { 50% { opacity: 0.35; } }
 
     /* phone showing Lockbox */
     .device { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 0; }
@@ -222,7 +226,7 @@
       padding-top: 68px;
       border-top: 1px solid var(--line);
     }
-    .page-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: clamp(24px, 4vh, 48px); padding-bottom: clamp(24px, 4vh, 48px); }
+    .page-body { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(32px, 6vh, 64px); padding-bottom: clamp(24px, 4vh, 48px); }
     .page-foot {
       display: flex; justify-content: space-between; gap: 16px;
       padding: 16px 0 20px;
@@ -246,7 +250,8 @@
     .pager a:hover span { opacity: 1; transform: none; }
     .pager a.on span { color: var(--ink); }
     .pager a.on i { width: 26px; background: rgba(var(--blue), 1); }
-    .head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vh, 44px); }
+    .head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(22px, 3.4vh, 36px); }
+    .head.sub { margin-top: clamp(28px, 4.5vh, 48px); }
     .head h2 {
       font-family: var(--serif); font-weight: 400;
       font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08;
@@ -305,14 +310,13 @@
     .chip { font-family: var(--mono); font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); background: rgba(255,255,255,0.02); }
 
     /* About */
-    .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 110px); align-items: center; }
-    .about-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; margin: 10px 0 26px; }
+    .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
     .about-p { max-width: 34rem; color: var(--sub); font-size: clamp(15.5px, 1.2vw, 17.5px); line-height: 1.7; }
     .about-p + .about-p { margin-top: 16px; }
     .file { padding: clamp(22px, 2.4vw, 32px); }
     .file-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
     .status { display: inline-flex; align-items: center; gap: 10px; color: #8fe6b4; }
-    .status .pulse { margin-top: 0; width: 6px; height: 6px; }
+    .status .dot-live { margin-top: 0; width: 6px; height: 6px; }
     .file dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
     .file dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
     .file dt { font-size: 10.5px; }
@@ -325,8 +329,6 @@
     .trio .mini { gap: 12px; }
     .mini-top { display: flex; align-items: center; gap: 12px; }
     .mini-top img { width: 34px; height: 34px; border-radius: 9px; background: #fff; padding: 4px; object-fit: contain; flex: none; }
-    .mini .mine { font-size: 14px; padding-left: 12px; border-left: 2px solid rgba(var(--blue), 0.5); }
-    .mini .mine b { color: var(--ink); font-weight: 500; }
     .go { margin-top: auto; padding-top: 6px; font-size: 13.5px; color: var(--ink); text-decoration: none; }
     .go:hover { color: rgba(var(--blue), 1); }
     .trio .chips { margin-top: auto; padding-top: 6px; }
@@ -353,21 +355,22 @@
     .xp ul.points li::before { content: "▸"; position: absolute; left: 0; color: rgba(var(--blue), 0.9); font-size: 12px; top: 3px; }
     .xp .where { padding: 0 4px 10px calc(44px + 22px); font-size: 13px; color: var(--faint); }
 
-    /* Education */
-    .edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 22px; }
-    .school { padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 8px; }
-    .school .yr { font-family: var(--mono); font-size: 12px; color: rgba(var(--blue), 0.95); letter-spacing: 0.08em; }
-    .school h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; }
-    .school .p { color: var(--sub); font-size: 15px; }
-    .school ul { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .school li { font-size: 14px; color: var(--sub); padding-left: 16px; position: relative; }
-    .school li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 1px; background: var(--faint); }
+    /* Skills: label left, items right, hairline rows */
+    .rows { list-style: none; border-top: 1px solid var(--line); }
+    .rows li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .rows .items { font-family: var(--mono); font-size: 12.5px; color: var(--sub); word-spacing: 2px; }
 
-    /* Skills */
-    .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-    .skill { padding: clamp(18px, 2vw, 24px); }
-    .skill .chips { margin-top: 14px; }
-
+    /* Education: one row per school, a big marker on the right */
+    .edu-rows { list-style: none; border-top: 1px solid var(--line); }
+    .edu-rows li { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .cap { width: 50px; height: 50px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: rgba(var(--blue), 1); background: var(--panel); }
+    .cap svg { width: 24px; height: 24px; }
+    .edu-rows .yr { color: rgba(var(--blue), 1); }
+    .edu-rows h3 { font-size: 18px; font-weight: 500; margin-top: 4px; }
+    .edu-rows .deg { color: var(--sub); font-size: 14px; }
+    .big { text-align: right; }
+    .big b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; }
+    .big .label { font-size: 10.5px; }
 
     /* Contact */
     .contact { text-align: center; align-items: center; }
@@ -390,11 +393,14 @@
       .case { grid-template-columns: 1fr; }
       .fan { min-height: 340px; }
       .about, .trio { grid-template-columns: 1fr; }
-      .skills { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 720px) {
       .brand .label, .clock { display: none; }
-      .minor, .edu, .skills { grid-template-columns: 1fr; }
+      .minor { grid-template-columns: 1fr; }
+      .rows li { grid-template-columns: 1fr; gap: 4px; }
+      .edu-rows li { grid-template-columns: 44px minmax(0, 1fr); }
+      .cap { width: 44px; height: 44px; }
+      .big { grid-column: 2; text-align: left; }
       .file dl > div { grid-template-columns: 1fr; gap: 2px; }
       .xp button { grid-template-columns: 38px minmax(0, 1fr) 20px; gap: 14px; }
       .xp .logo { width: 38px; height: 38px; }
@@ -418,10 +424,10 @@
         <span class="label"><b>Nathan Amankwah</b>Solutions / Strategy</span>
       </a>
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
       </ul>
       <div class="nav-right">
         <span class="label clock">OTT <b id="clock">--:--</b></span>
@@ -437,14 +443,17 @@
     <section class="hero" id="intro" data-page="Intro" data-nav="">
       <div class="wrap hero-grid">
         <div>
-          <p class="label accent eyebrow">Nathan Amankwah · Ottawa</p>
-          <h1>I build technology that gives people their <em>attention</em> back.</h1>
-          <p class="lede">I lead solutions and technical strategy at Polarity Lab, with a background in business technology and finance from the University of Ottawa.</p>
+          <p class="label eyebrow">Business Technology · Finance · Strategy</p>
+          <h1 class="name">Nathan<br>Amankwah<span class="dot">.</span></h1>
+          <p class="lede">I work where business, finance and technology meet: consulting on ERP finance systems, building data models, and now leading product strategy at Polarity Lab.</p>
           <div class="ctas">
-            <a class="btn primary" href="#about">About me <span class="arrow">↓</span></a>
-            <a class="btn" href="#work">See the work <span class="arrow">→</span></a>
+            <a class="btn primary" href="#experience">View experience <span class="arrow">↓</span></a>
+            <a class="btn" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
           </div>
-          <p class="now"><span class="pulse" aria-hidden="true"></span><span>Currently <b>shipping Lockbox</b> at <b>Polarity Lab</b>.</span></p>
+          <div class="now">
+            <span class="dot-live" aria-hidden="true"></span>
+            <p class="label">Currently at <b>Polarity Lab</b><span>Director of Solutions &amp; Strategy</span></p>
+          </div>
         </div>
 
         <div class="device">
@@ -471,54 +480,107 @@
           <span class="links">
             <a href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a href="mailto:nathan.amankw@gmail.com">Email ↗</a>
-            <a href="#about">Scroll to explore ↓</a>
+            <a href="#experience">Scroll to explore ↓</a>
           </span>
         </div>
       </div>
     </section>
 
-    <!-- ================= About ================= -->
-    <section class="page" id="about" data-page="About" data-nav="about">
+    <!-- ================= Experience ================= -->
+    <section class="page" id="experience" data-page="Experience" data-nav="experience">
       <div class="wrap page-body">
-        <div class="about">
-          <div class="rv">
-            <p class="label">01 · About</p>
-            <h2 class="about-h">A bit about me</h2>
-            <p class="about-p">I'm Nathan, based in Ottawa. I studied commerce at the University of Ottawa, with a double degree in Business Technology Management and Finance, and I like working where business, data and product meet.</p>
-            <p class="about-p">Today I lead solutions and technical strategy at Polarity Lab, a studio building technology that keeps attention yours. Before that I spent three terms at HOIST building finance systems on IFS Cloud.</p>
-            <p class="about-p">Outside work, I've taught preschool at my church since 2018 and volunteer at the Care Centre Ottawa food bank.</p>
+        <div class="head rv">
+          <div>
+            <p class="label">01 · Experience</p>
+            <h2>Experience</h2>
           </div>
-
-          <aside class="file glass rv" aria-label="Quick facts">
-            <div class="file-top">
-              <span class="label">Personal file</span>
-              <span class="label status"><span class="pulse" aria-hidden="true"></span>Open to work</span>
-            </div>
-            <dl>
-              <div><dt class="label">Name</dt><dd>Nathan Amankwah</dd></div>
-              <div><dt class="label">Based in</dt><dd>Ottawa, Canada</dd></div>
-              <div><dt class="label">Now</dt><dd>Director of Solutions &amp; Strategy, Polarity Lab</dd></div>
-              <div><dt class="label">Studied</dt><dd>BCom, Business Technology &amp; Finance, uOttawa</dd></div>
-              <div><dt class="label">Outside work</dt><dd>Preschool teacher · Food bank volunteer</dd></div>
-              <div><dt class="label">Reach me</dt><dd><a href="mailto:nathan.amankw@gmail.com">nathan.amankw@gmail.com</a></dd></div>
-            </dl>
-          </aside>
         </div>
+
+        <ul class="xp rv" id="xp">
+          <li class="open">
+            <button type="button" aria-expanded="true">
+              <img class="logo" src="assets/logo-polarity.png" alt="">
+              <span><span class="t">Director of Solutions &amp; Strategy</span><br><span class="c">Polarity Lab · Remote</span></span>
+              <span class="d">Dec 2025 – Present</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="more"><div>
+              <ul class="points">
+                <li>Lead solutions and technical strategy for apps that protect cognitive focus.</li>
+                <li>Diagnose iOS build failures and document the fixes for the team.</li>
+              </ul>
+            </div></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false">
+              <img class="logo" src="assets/logo-hoist.png" alt="">
+              <span><span class="t">Junior Business Solutions Analyst, Finance</span><br><span class="c">HOIST · Ottawa</span></span>
+              <span class="d">May – Sep 2025</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="more"><div>
+              <ul class="points">
+                <li>Wrote 50+ IFS Cloud work instructions for vouchers, settlements and tax.</li>
+                <li>Built a competency matrix for 70+ employees into a Power BI dashboard.</li>
+              </ul>
+            </div></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false">
+              <img class="logo" src="assets/logo-hoist.png" alt="">
+              <span><span class="t">Junior Technical Solutions Analyst</span><br><span class="c">HOIST · Ottawa</span></span>
+              <span class="d">Jan – Apr 2025</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="more"><div>
+              <ul class="points">
+                <li>Standardized security for 200+ users; shipped 20+ configuration packages.</li>
+                <li>Built Python API customizations and a fixed-assets reporter.</li>
+              </ul>
+            </div></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false">
+              <img class="logo" src="assets/logo-uottawa.png" alt="">
+              <span><span class="t">Undergraduate Researcher, AI Trend Forecasting</span><br><span class="c">University of Ottawa</span></span>
+              <span class="d">Jan – Apr 2025</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="more"><div>
+              <ul class="points">
+                <li>Python and R forecasting models under Prof. Rafid Mahmood (NVIDIA).</li>
+              </ul>
+            </div></div>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false">
+              <img class="logo" src="assets/logo-hoist.png" alt="">
+              <span><span class="t">Associate Business Solutions Analyst, Finance</span><br><span class="c">HOIST · Ottawa</span></span>
+              <span class="d">May – Dec 2024</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="more"><div>
+              <ul class="points">
+                <li>Reconciled multi-company data through an ERP cloud migration.</li>
+                <li>Built an Excel reconciliation template adopted company-wide.</li>
+              </ul>
+            </div></div>
+          </li>
+        </ul>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>01 · About</span><span>02 / 07</span></div>
+        <div class="page-foot label"><span>01 · Experience</span><span>02 / 07</span></div>
       </div>
     </section>
 
-    <!-- ================= Selected work ================= -->
+    <!-- ================= Work ================= -->
     <section class="page" id="work" data-page="Lockbox" data-nav="work">
       <div class="wrap page-body">
         <div class="head rv">
           <div>
-            <p class="label">02 · Selected work</p>
-            <h2>Things I've helped ship</h2>
+            <p class="label">02 · Work</p>
+            <h2>Work</h2>
           </div>
-          <p>A live consumer app, the studio behind it, and the research and systems work before it.</p>
         </div>
 
           <article class="case glass rv">
@@ -527,12 +589,12 @@
                 <img src="assets/lockbox/icon.jpg" alt="Lockbox app icon">
                 <div>
                   <h3>Lockbox</h3>
-                  <p class="tag">iOS app · Photo &amp; Video · Polarity Lab</p>
+                  <p class="tag">iOS app · Polarity Lab</p>
                 </div>
               </div>
               <p class="pitch">“Social media you can't fake.”</p>
-              <p class="body">Pick nine photos that feel like you right now. Your friends do the same, and you follow how each other's nine changes. Clearing your camera roll becomes one decision at a time: keep what matters, let go of the rest.</p>
-              <p class="role"><b>My part:</b> solutions and technical strategy for the product, plus diagnosing iOS build-environment failures through testing and root-cause analysis, then documenting the fixes so the team ships faster.</p>
+              <p class="body">Pick nine photos that feel like you right now, and follow how your friends' nine change.</p>
+              <p class="role"><b>My part:</b> product and technical strategy, and keeping iOS builds shipping.</p>
               <div class="stats">
                 <div class="stat"><b>10</b><span>releases in under three weeks</span></div>
                 <div class="stat"><b>5.0★</b><span>App Store rating</span></div>
@@ -551,7 +613,7 @@
           </article>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>02 · Selected work</span><span>03 / 07</span></div>
+        <div class="page-foot label"><span>02 · Work</span><span>03 / 07</span></div>
       </div>
     </section>
 
@@ -559,202 +621,134 @@
       <div class="wrap page-body">
         <div class="head rv">
           <div>
-            <p class="label">02 · Selected work</p>
-            <h2>The studio, the research, the systems</h2>
+            <p class="label">02 · Work</p>
+            <h2>Studio, research &amp; systems</h2>
           </div>
         </div>
           <div class="trio">
             <article class="mini glass rv">
               <div class="mini-top">
                 <img src="assets/logo-polarity.png" alt="">
-                <p class="label accent">Studio · Polarity Lab</p>
+                <p class="label accent">Studio</p>
               </div>
-              <h4>“We're curing brain rot.”</h4>
-              <p>Polarity builds apps, shows and formats aimed at keeping attention yours: technology that counteracts the harm technology causes. Lockbox is the first product out the door.</p>
-              <p class="mine"><b>My part:</b> recruited by PI Theodore Addo, MD, to lead solutions and technical strategy, since December 2025.</p>
+              <h4>Polarity Lab</h4>
+              <p>A research-led studio building technology that keeps attention yours. Recruited by PI Theodore Addo, MD.</p>
               <a class="go" href="https://polarity-lab.com/" target="_blank" rel="noopener">polarity-lab.com ↗</a>
             </article>
             <article class="mini glass rv">
               <div class="mini-top">
                 <img src="assets/logo-uottawa.png" alt="">
-                <p class="label accent">Research · University of Ottawa</p>
+                <p class="label accent">Research</p>
               </div>
               <h4>AI trend forecasting</h4>
-              <p>Built predictive models in Python and R under Prof. Rafid Mahmood (NVIDIA Senior Research Scientist) to analyze where the AI industry is heading, weighing economic, regulatory and compute constraints.</p>
-              <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">ARIMA</span><span class="chip">Tidyverse</span><span class="chip">ML</span></div>
+              <p>Python and R models of where the AI industry is heading, under Prof. Rafid Mahmood (NVIDIA).</p>
+              <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">ARIMA</span><span class="chip">ML</span></div>
             </article>
             <article class="mini glass rv">
               <div class="mini-top">
                 <img src="assets/logo-hoist.png" alt="">
-                <p class="label accent">Systems · HOIST</p>
+                <p class="label accent">Systems</p>
               </div>
-              <h4>ERP cloud migration &amp; finance systems</h4>
-              <p>Three terms on IFS Cloud: reconciliations through a cloud migration, a security matrix for 200+ users, 20+ configuration packages to production, Python API customizations, and a Power BI skills dashboard for 70+ employees.</p>
-              <div class="chips"><span class="chip">IFS Cloud</span><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Excel</span></div>
+              <h4>ERP finance systems</h4>
+              <p>Three terms on IFS Cloud: a cloud migration, security for 200+ users, and a Power BI dashboard for 70+ staff.</p>
+              <div class="chips"><span class="chip">IFS Cloud</span><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">SQL</span></div>
             </article>
           </div>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>02 · Selected work</span><span>04 / 07</span></div>
+        <div class="page-foot label"><span>02 · Work</span><span>04 / 07</span></div>
       </div>
     </section>
 
-    <!-- ================= Experience ================= -->
-    <section class="page" id="experience" data-page="Experience" data-nav="experience">
+    <!-- ================= Skills & education ================= -->
+    <section class="page" id="skills" data-page="Skills" data-nav="skills">
       <div class="wrap page-body">
         <div class="head rv">
           <div>
-            <p class="label">03 · Experience</p>
-            <h2>Where I've worked</h2>
+            <p class="label">03 · Skills</p>
+            <h2>Skills</h2>
           </div>
-          <p>Tap a role for the details.</p>
         </div>
+        <ul class="rows rv">
+          <li><span class="label">Technical</span><span class="items">SQL · Python · R · IFS Cloud ERP · APIs · Power BI · DevOps</span></li>
+          <li><span class="label">Product</span><span class="items">Full-stack apps · Databases · UI/UX · Prompt engineering · iOS builds</span></li>
+          <li><span class="label">Business &amp; finance</span><span class="items">Financial analysis · Consulting · Reconciliation · Internal controls</span></li>
+          <li><span class="label">Certifications</span><span class="items">IFS Cloud · Python · Power BI · Excel · Financial Statement Analysis</span></li>
+        </ul>
 
-        <ul class="xp rv" id="xp">
-          <li class="open">
-            <button type="button" aria-expanded="true">
-              <img class="logo" src="assets/logo-polarity.png" alt="">
-              <span><span class="t">Director of Solutions &amp; Strategy</span><br><span class="c">Polarity Lab</span></span>
-              <span class="d">Dec 2025 – Present</span>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="more"><div>
-              <p class="where">Providence, RI · Remote</p>
-              <ul class="points">
-                <li>Recruited to the startup by PI Theodore Addo, MD, to lead solutions and technical strategy for applications designed to protect cognitive focus.</li>
-                <li>Diagnose iOS build-environment failures through testing and root-cause analysis, then document fixes and update procedures for the team.</li>
-              </ul>
-            </div></div>
+        <div class="head sub rv" id="education">
+          <div>
+            <p class="label">04 · Education</p>
+            <h2>Education</h2>
+          </div>
+        </div>
+        <ul class="edu-rows">
+          <li class="rv">
+            <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+            <div>
+              <p class="label"><span class="yr">2022 – 2026</span> · Ottawa</p>
+              <h3>University of Ottawa</h3>
+              <p class="deg">Honours BCom, Telfer School of Management</p>
+            </div>
+            <div class="big"><b>BTM + Finance</b><span class="label">Double degree</span></div>
           </li>
-          <li>
-            <button type="button" aria-expanded="false">
-              <img class="logo" src="assets/logo-hoist.png" alt="">
-              <span><span class="t">Junior Business Solutions Analyst (Finance)</span><br><span class="c">HOIST</span></span>
-              <span class="d">May – Sep 2025</span>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="more"><div>
-              <p class="where">Ottawa, ON</p>
-              <ul class="points">
-                <li>Authored 50+ financial work instructions for IFS Cloud ERP, covering vouchers, settlements and tax reporting.</li>
-                <li>Configured closing financial vouchers to keep them compliant with internal controls.</li>
-                <li>Built a skills and competency matrix for 70+ employees and integrated it into a Power BI executive dashboard.</li>
-              </ul>
-            </div></div>
-          </li>
-          <li>
-            <button type="button" aria-expanded="false">
-              <img class="logo" src="assets/logo-hoist.png" alt="">
-              <span><span class="t">Junior Technical Solutions Analyst</span><br><span class="c">HOIST</span></span>
-              <span class="d">Jan – Apr 2025</span>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="more"><div>
-              <p class="where">Ottawa, ON</p>
-              <ul class="points">
-                <li>Standardized the security matrix for 200+ users and deployed 20+ configuration packages across DEV, UAT and production.</li>
-                <li>Engineered Python-based API customizations and designed a custom fixed-assets Business Reporter in IFS Cloud.</li>
-              </ul>
-            </div></div>
-          </li>
-          <li>
-            <button type="button" aria-expanded="false">
-              <img class="logo" src="assets/logo-uottawa.png" alt="">
-              <span><span class="t">Undergraduate Researcher, AI Trend Forecasting</span><br><span class="c">University of Ottawa</span></span>
-              <span class="d">Jan – Apr 2025</span>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="more"><div>
-              <p class="where">Ottawa, ON</p>
-              <ul class="points">
-                <li>Developed Python and R predictive models (ARIMA, machine learning, Tidyverse) under Prof. Rafid Mahmood, NVIDIA Senior Research Scientist.</li>
-                <li>Analyzed AI industry trajectories, assessing economic, regulatory and computational constraints.</li>
-              </ul>
-            </div></div>
-          </li>
-          <li>
-            <button type="button" aria-expanded="false">
-              <img class="logo" src="assets/logo-hoist.png" alt="">
-              <span><span class="t">Associate Business Solutions Analyst (Finance)</span><br><span class="c">HOIST</span></span>
-              <span class="d">May – Dec 2024</span>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <div class="more"><div>
-              <p class="where">Ottawa, ON</p>
-              <ul class="points">
-                <li>Ran 20+ CRUD testing scenarios and built an Excel reconciliation template that was adopted company-wide.</li>
-                <li>Executed multi-company reconciliations during an ERP cloud migration, validating financial data and keeping it audit-compliant.</li>
-              </ul>
-            </div></div>
+          <li class="rv">
+            <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+            <div>
+              <p class="label"><span class="yr">2016 – 2022</span> · Ottawa</p>
+              <h3>Ashbury College</h3>
+              <p class="deg">OSSD · Student Prefect · Varsity Soccer</p>
+            </div>
+            <div class="big"><b>IB</b><span class="label">Certificate</span></div>
           </li>
         </ul>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>03 · Experience</span><span>05 / 07</span></div>
+        <div class="page-foot label"><span>03 · Skills · 04 · Education</span><span>05 / 07</span></div>
       </div>
     </section>
 
-    <!-- ================= Education & skills ================= -->
-    <section class="page" id="education" data-page="Education" data-nav="education">
+    <!-- ================= About ================= -->
+    <section class="page" id="about" data-page="About" data-nav="about">
       <div class="wrap page-body">
         <div class="head rv">
           <div>
-            <p class="label">04 · Education &amp; skills</p>
-            <h2>Where I studied, what I use</h2>
+            <p class="label">05 · About</p>
+            <h2>A bit about me</h2>
           </div>
         </div>
-        <div class="edu">
-          <article class="school glass rv">
-            <p class="yr">2022 – 2026</p>
-            <h3>Honours Bachelor of Commerce</h3>
-            <p class="p">University of Ottawa, Telfer School of Management. Double degree in Business Technology Management and Finance.</p>
-            <ul>
-              <li>VP of Finance, Telfer BIPOC Business Society</li>
-              <li>Director of Internal Relations</li>
-              <li>Member, Finance Society and Business Technology Association</li>
-            </ul>
-          </article>
-          <article class="school glass rv">
-            <p class="yr">2016 – 2022</p>
-            <h3>OSSD &amp; IB Certificate</h3>
-            <p class="p">Ashbury College, Ottawa.</p>
-            <ul>
-              <li>Student Prefect Representative</li>
-              <li>Varsity Soccer</li>
-              <li>Advanced Functions, Calculus and Vectors, Computer Studies</li>
-            </ul>
-          </article>
-        </div>
-        <div class="skills">
-          <article class="skill glass rv">
-            <p class="label accent">Technical</p>
-            <div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">R</span><span class="chip">IFS Cloud ERP</span><span class="chip">API development</span><span class="chip">DevOps</span><span class="chip">Agile testing</span><span class="chip">Power BI</span><span class="chip">Microsoft Office</span></div>
-          </article>
-          <article class="skill glass rv">
-            <p class="label accent">Product &amp; development</p>
-            <div class="chips"><span class="chip">Full-stack apps</span><span class="chip">Databases</span><span class="chip">UI/UX design</span><span class="chip">TUI</span><span class="chip">Prompt engineering</span><span class="chip">iOS build pipelines</span></div>
-          </article>
-          <article class="skill glass rv">
-            <p class="label accent">Business &amp; finance</p>
-            <div class="chips"><span class="chip">Financial analysis</span><span class="chip">Consulting</span><span class="chip">Reconciliation</span><span class="chip">Internal controls</span><span class="chip">Process documentation</span></div>
-          </article>
-          <article class="skill glass rv">
-            <p class="label accent">Certifications</p>
-            <div class="chips"><span class="chip">IFS Cloud: Workflow, UX</span><span class="chip">LinkedIn Learning: Python</span><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Financial Statement Analysis</span></div>
-          </article>
+        <div class="about">
+          <div class="rv">
+            <p class="about-p">I'm Nathan, based in Ottawa. I studied Business Technology Management and Finance at the University of Ottawa, and I like working where business, data and product meet.</p>
+            <p class="about-p">Outside work, I've taught preschool at my church since 2018 and volunteer at the Care Centre Ottawa food bank.</p>
+          </div>
+
+          <aside class="file glass rv" aria-label="Quick facts">
+            <div class="file-top">
+              <span class="label">Personal file</span>
+              <span class="label status"><span class="dot-live" aria-hidden="true"></span>Open to work</span>
+            </div>
+            <dl>
+              <div><dt class="label">Based in</dt><dd>Ottawa, Canada</dd></div>
+              <div><dt class="label">Now</dt><dd>Polarity Lab</dd></div>
+              <div><dt class="label">Studied</dt><dd>BTM &amp; Finance, uOttawa</dd></div>
+              <div><dt class="label">Outside work</dt><dd>Preschool teacher · Food bank</dd></div>
+              <div><dt class="label">Reach me</dt><dd><a href="mailto:nathan.amankw@gmail.com">nathan.amankw@gmail.com</a></dd></div>
+            </dl>
+          </aside>
         </div>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>04 · Education &amp; skills</span><span>06 / 07</span></div>
+        <div class="page-foot label"><span>05 · About</span><span>06 / 07</span></div>
       </div>
     </section>
 
     <!-- ================= Contact ================= -->
     <section class="page" id="contact" data-page="Contact" data-nav="">
       <div class="wrap page-body contact rv">
-        <p class="label accent">05 · Contact</p>
+        <p class="label accent">06 · Contact</p>
         <h2>Let's build something that respects people's attention.</h2>
-        <p>Open to roles and conversations in solutions, product, data and business technology. The fastest way to reach me is email.</p>
+        <p>Open to roles in solutions, product, data and business technology.</p>
         <div class="ctas">
           <a class="btn primary" href="mailto:nathan.amankw@gmail.com">nathan.amankw@gmail.com <span class="arrow">↗</span></a>
           <a class="btn" href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>

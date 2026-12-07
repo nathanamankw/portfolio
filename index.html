@@ -572,6 +572,9 @@
       #xp > li:last-child { border-bottom: 1px solid var(--line); }
       /* spare height is shared: some under the heading, some between rows, some above the footer */
       #xp::before, #xp::after { content: ""; flex: 5 1 0; max-height: 96px; }
+      /* heading sits lower, closer to the list: the gap above the list moves above the heading */
+      #xp::before { max-height: 22px; }
+      #experience .head { margin-top: clamp(0px, 5vh, 52px); }
     }
     @media (max-height: 800px) and (min-width: 961px) {
       #experience .head h2 { font-size: 34px; margin-top: 4px; }

@@ -195,14 +195,9 @@
     .sb-r i { width: 3px; border-radius: 1px; background: #fff; }
     .sb-r i:nth-child(1) { height: 4px; } .sb-r i:nth-child(2) { height: 6px; } .sb-r i:nth-child(3) { height: 8px; }
     .sb-r b { width: 18px; height: 9px; margin-left: 6px; padding: 1px; border: 1px solid rgba(255,255,255,0.7); border-radius: 3px; background: linear-gradient(90deg, #fff 70%, transparent 70%) content-box; }
-    .widget {
-      margin: 20px 14px 0; padding: 14px 15px; border-radius: 18px;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
-      display: flex; flex-direction: column; gap: 2px;
-    }
-    .w-k { font-size: 10.5px; color: var(--sub); }
-    .w-t { font-family: var(--serif); font-size: 40px; line-height: 1.05; }
-    .w-s { font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(var(--blue), 1); }
+    .lock { margin-top: 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .lk-d { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.82); }
+    .lk-t { margin-top: -2px; font-size: 62px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.95); }
     .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 6px; padding: 22px 12px 0; }
     .app { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; }
     .app img, .app .ic {
@@ -510,10 +505,9 @@
 
               <div class="view home on" data-v="home">
                 <div class="sbar"><span class="ott-time">--:--</span><span class="sb-r"><i></i><i></i><i></i><b></b></span></div>
-                <div class="widget">
-                  <span class="w-k">Nathan Amankwah</span>
-                  <span class="w-t ott-time">--:--</span>
-                  <span class="w-s">Ottawa · Systems · Data · Finance</span>
+                <div class="lock">
+                  <span class="lk-d ott-date">&nbsp;</span>
+                  <span class="lk-t ott-time">--:--</span>
                 </div>
                 <div class="apps">
                   <a class="app" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener"><span class="ic ic-doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span>Résumé</span></a>
@@ -866,8 +860,14 @@
     (function () {
       const els = document.querySelectorAll('#clock, .ott-time');
       const fmt = new Intl.DateTimeFormat('en-CA', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Toronto' });
-      const tick = () => { const t = fmt.format(new Date()); els.forEach((e) => { e.textContent = t; }); };
-      tick(); setInterval(tick, 15000);
+      const dfmt = new Intl.DateTimeFormat('en-CA', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Toronto' });
+      const dates = document.querySelectorAll('.ott-date');
+      const tick = () => {
+        const now = new Date(), t = fmt.format(now), d = dfmt.format(now);
+        els.forEach((e) => { e.textContent = t; });
+        dates.forEach((e) => { e.textContent = d; });
+      };
+      tick(); setInterval(tick, 1000);
     })();
 
     /* Pages: build the right-edge index and track the page in view */

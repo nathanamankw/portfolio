@@ -447,13 +447,81 @@
     .pt { display: inline-block; padding: 2px 9px; border: 1px solid rgba(var(--blue), 0.3); border-radius: 999px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(var(--blue), 1); }
 
     /* Lockbox case study */
-    .case-meta { display: flex; align-items: center; gap: 14px; color: var(--sub); font-size: 14px; line-height: 1.5; }
-    .case-meta img { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); flex: none; }
-    .case-meta b { color: var(--ink); font-weight: 500; }
-    .contrib { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-    .contrib article { padding: clamp(20px, 2.2vw, 28px); }
-    .contrib h4 { margin-top: 16px; font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.15; }
-    .contrib p { margin-top: 8px; color: var(--sub); font-size: 14.5px; }
+    /* Lockbox: lab product page */
+    .lbx { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 4vw, 72px); align-items: center; }
+    .lbx-main { min-width: 0; display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); }
+    .lbx .head { margin-bottom: 0; }
+    .lbx-lede { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 23px); line-height: 1.3; max-width: 62ch; margin-top: -4px; }
+    .lbx-org { display: flex; gap: 14px; align-items: flex-start; }
+    .lbx-org img { width: 42px; height: 42px; flex: none; border-radius: 11px; background: #fff; padding: 5px; object-fit: contain; }
+    .lbx-org b { display: block; font-weight: 500; font-size: 15px; }
+    .lbx-org > div > span { display: block; font-size: 13.5px; color: var(--sub); }
+    .lbx-inst { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .lbx-inst .chip { font-size: 10.5px; padding: 3px 9px; }
+    .eq { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 10px; }
+    .eq-t { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); transition: border-color 0.25s ease, transform 0.25s ease; }
+    .eq-t:hover { transform: translateY(-2px); border-color: rgba(var(--blue), 0.4); }
+    .eq-t p { margin-top: 7px; font-size: 13px; line-height: 1.4; color: var(--sub); }
+    .eq-t.on { border-color: rgba(var(--blue), 0.55); background: rgba(var(--blue), 0.09); box-shadow: 0 0 30px -12px rgba(var(--blue), 0.6); }
+    .eq-t.on p { color: var(--ink); }
+    .eq-op { align-self: center; font-family: var(--mono); font-size: 16px; color: var(--faint); }
+    .lbx-me p:last-child { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--sub); max-width: 100ch; }
+    #work .ship { margin-top: 0; padding: clamp(14px, 1.8vw, 22px) clamp(18px, 2vw, 26px); }
+    #work .ticks { margin: 16px 0 6px; }
+    #work .ship-stats { margin-top: 14px; padding-top: 14px; }
+    .ticks span { cursor: default; transition: transform 0.2s ease, background 0.2s ease; }
+    .ticks span:hover { transform: scale(1.35); background: rgba(var(--blue), 1); }
+    .ticks span::after {
+      content: attr(data-v); position: absolute; bottom: 18px; left: 50%; transform: translate(-50%, 4px);
+      font-family: var(--mono); font-size: 10px; white-space: nowrap; color: var(--ink);
+      padding: 3px 7px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .ticks span:hover::after { opacity: 1; transform: translate(-50%, 0); }
+    .ticks span:first-child::after { left: 0; transform: translate(0, 4px); }
+    .ticks span:first-child:hover::after { transform: none; }
+    .ticks span:last-child::after { left: auto; right: 0; transform: translate(0, 4px); }
+    .ticks span:last-child:hover::after { transform: none; }
+    @media (max-height: 820px) and (min-width: 961px) {
+      #work .head h2 { font-size: 34px; margin-top: 4px; }
+      .lbx-main { gap: 10px; }
+      .lbx-lede { font-size: 17px; }
+      .lbx-org img { width: 36px; height: 36px; }
+      .lbx-org > div > span { font-size: 12.5px; }
+      .lbx-inst { margin-top: 5px; }
+      .eq-t { padding: 8px 12px; }
+      .eq-t p { margin-top: 4px; font-size: 12px; }
+      .lbx-me p:last-child { margin-top: 5px; font-size: 13.5px; line-height: 1.5; }
+      #work .ship { padding: 12px 18px; }
+      #work .ticks { margin: 10px 0 4px; }
+      #work .ship-stats { margin-top: 10px; padding-top: 10px; }
+      #work .ship-stats b { font-size: 20px; }
+      #steps button { font-size: 9.5px; padding: 4px 8px; }
+      #shots { width: clamp(180px, 28vh, 240px); }
+      #work .lbx-demo { gap: 12px; }
+      #steps { max-width: 440px; }
+    }
+    /* interactive screenshot walkthrough */
+    .lbx-demo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .shots { position: relative; width: clamp(200px, min(19vw, 33vh), 290px); aspect-ratio: 600 / 1300; margin: 0 clamp(40px, 4vw, 70px); }
+    .shots img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 40px 70px -30px rgba(0,0,0,0.8);
+      transition: transform 0.6s cubic-bezier(.2,.7,.2,1), opacity 0.5s ease, filter 0.5s ease;
+      opacity: 0; pointer-events: none; cursor: pointer;
+    }
+    .shots img.s0 { opacity: 1; z-index: 3; transform: none; pointer-events: auto; cursor: default; }
+    .shots img.s1 { opacity: 0.45; z-index: 2; transform: translateX(34%) scale(0.86) rotate(5deg); filter: saturate(0.6) brightness(0.7); pointer-events: auto; }
+    .shots img.s-1 { opacity: 0.45; z-index: 2; transform: translateX(-34%) scale(0.86) rotate(-5deg); filter: saturate(0.6) brightness(0.7); pointer-events: auto; }
+    .shots img.s1:hover, .shots img.s-1:hover { opacity: 0.7; }
+    .steps { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 330px; }
+    .steps button {
+      font: inherit; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--faint); cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .steps button:hover { color: var(--ink); }
+    .steps button.on { color: rgba(var(--blue), 1); border-color: rgba(var(--blue), 0.5); background: rgba(var(--blue), 0.1); }
     .ship { margin-top: 22px; padding: clamp(20px, 2.4vw, 30px); }
     .ship-top { display: flex; justify-content: space-between; gap: 16px; }
     .ticks { position: relative; display: flex; justify-content: space-between; margin: 22px 0 10px; }
@@ -465,7 +533,7 @@
     .ship-stats b { display: block; font-size: clamp(22px, 2vw, 28px); font-weight: 600; letter-spacing: -0.01em; }
     .ship-stats span { display: block; font-size: 12px; color: var(--faint); }
     .ship-stats .links { display: flex; justify-content: flex-end; gap: 22px; font-size: 14px; }
-    .ship-stats .links a { text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color 0.2s ease; }
+    .ship-stats .links a { white-space: nowrap; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color 0.2s ease; }
     .ship-stats .links a:hover { border-color: var(--ink); }
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
@@ -489,7 +557,7 @@
     /* Studio, research, systems: three cards */
     /* Experience */
     .xp { list-style: none; border-top: 1px solid var(--line); }
-    #experience .page-body { padding-top: clamp(14px, 2.6vh, 30px); padding-bottom: clamp(14px, 2.4vh, 28px); }
+    #experience .page-body, #work .page-body { padding-top: clamp(14px, 2.6vh, 30px); padding-bottom: clamp(14px, 2.4vh, 28px); }
     #experience .head { margin-bottom: clamp(12px, 2vh, 22px); }
     .xp > li:last-child { border-bottom: 0; }
     /* on full-screen pages the role list shares the spare height with a gap above the footer */
@@ -567,12 +635,16 @@
       .hero-grid { grid-template-columns: 1fr; }
       .device { margin-top: 10px; }
       .phone { transform: none; }
-      .about, .contrib { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .lbx { grid-template-columns: 1fr; }
+      .lbx-demo { margin-top: 12px; }
       .ship-stats { grid-template-columns: repeat(3, auto); }
       .ship-stats .links { grid-column: 1 / -1; justify-content: flex-start; }
     }
     @media (max-width: 720px) {
       .brand .label { display: none; }
+      .eq { grid-template-columns: 1fr; gap: 6px; }
+      .eq-op { justify-self: center; line-height: 1; }
       .minor { grid-template-columns: 1fr; }
       .rows li { grid-template-columns: 1fr; gap: 4px; }
       .uni { grid-template-columns: 44px minmax(0, 1fr); }
@@ -850,46 +922,63 @@
     <!-- ================= Work: Lockbox case study ================= -->
     <section class="page" id="work" data-page="Lockbox" data-nav="work">
       <div class="wrap page-body">
-        <div class="head rv">
-          <div>
-            <p class="label">02 · Work · Case study</p>
-            <h2>Lockbox</h2>
-          </div>
-          <p class="case-meta"><img src="assets/lockbox/icon.jpg" alt=""><span>iOS app at Polarity Lab<br><b>My role:</b> Director of Solutions &amp; Strategy</span></p>
-        </div>
+        <div class="lbx">
+          <div class="lbx-main">
+            <div class="head rv">
+              <div>
+                <p class="label">02 · Work · Lab product</p>
+                <h2>Lockbox</h2>
+              </div>
+            </div>
+            <p class="lbx-lede rv">Not a class project and not just research: a live product from a physician-led lab.</p>
 
-        <div class="contrib">
-          <article class="glass rv">
-            <span class="pt">Solutions</span>
-            <h4>Product &amp; technical strategy</h4>
-            <p>Lead solutions and technical strategy for an app designed to protect cognitive focus.</p>
-          </article>
-          <article class="glass rv">
-            <span class="pt">Systems</span>
-            <h4>Build environment</h4>
-            <p>Keep the iOS build pipeline healthy so the team can ship release after release.</p>
-          </article>
-          <article class="glass rv">
-            <span class="pt">Quality</span>
-            <h4>Root-cause analysis</h4>
-            <p>Test and isolate why builds fail, then document the fix and update team procedures.</p>
-          </article>
-        </div>
+            <div class="lbx-org rv">
+              <img src="assets/logo-polarity.png" alt="Polarity Lab">
+              <div>
+                <b>Polarity Lab</b>
+                <span>PI Theodore Addo, MD · Building to cure technology mediated disease.</span>
+                <ul class="lbx-inst"><li class="chip">Brown University</li><li class="chip">University of Ottawa</li><li class="chip">Vincent Medical School</li></ul>
+              </div>
+            </div>
 
-        <div class="ship glass rv">
-          <div class="ship-top">
-            <p class="label">Release cadence</p>
-            <p class="label">Aug 20 → Sep 8, 2026</p>
+            <div class="eq rv" aria-label="Project plus research equals product">
+              <div class="eq-t"><span class="pt">Project</span><p>Designed, built and shipped by a team</p></div>
+              <span class="eq-op" aria-hidden="true">+</span>
+              <div class="eq-t"><span class="pt">Research</span><p>Physician-led, across three institutions</p></div>
+              <span class="eq-op" aria-hidden="true">=</span>
+              <div class="eq-t on"><span class="pt">Product</span><p>Live on the App Store with real users</p></div>
+            </div>
+
+            <div class="lbx-me rv">
+              <p class="label accent">My involvement · Director of Solutions &amp; Strategy</p>
+              <p>Recruited by PI Theodore Addo, MD to lead solutions and technical strategy for Lockbox, a photo app that turns clearing your camera roll into keeping the nine photos that feel like you and trading them with friends. I own the health of the iOS build environment: diagnosing build failures through testing and root-cause analysis, then documenting fixes and updating procedures so the team keeps shipping.</p>
+            </div>
+
+            <div class="ship glass rv">
+              <div class="ship-top">
+                <p class="label">Release cadence</p>
+                <p class="label">Aug 20 → Sep 8, 2026</p>
+              </div>
+              <div class="ticks" id="ticks"></div>
+              <div class="ticks-l label"><span>v2.0.1</span><span>v2.0.10</span></div>
+              <div class="ship-stats">
+                <div><b>10</b><span>releases in under three weeks</span></div>
+                <div><b>5.0★</b><span>App Store rating</span></div>
+                <div><b>iOS 17+</b><span>free on iPhone</span></div>
+                <div class="links"><a href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">App Store ↗</a><a href="https://socialmediayoucantfake.com/" target="_blank" rel="noopener">Product site ↗</a></div>
+              </div>
+            </div>
           </div>
-          <div class="ticks" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <div class="ticks-l label"><span>v2.0.1</span><span>v2.0.10</span></div>
-          <div class="ship-stats">
-            <div><b>10</b><span>releases in under three weeks</span></div>
-            <div><b>5.0★</b><span>App Store rating</span></div>
-            <div><b>iOS 17+</b><span>free on iPhone</span></div>
-            <div class="links"><a href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">App Store ↗</a><a href="https://socialmediayoucantfake.com/" target="_blank" rel="noopener">Product site ↗</a></div>
+
+          <div class="lbx-demo rv">
+            <div class="shots" id="shots">
+              <img src="assets/lockbox/shot-5.jpg" alt="Lockbox: keep or clear, one photo at a time" data-cap="Keep or clear" loading="lazy">
+              <img src="assets/lockbox/shot-3.jpg" alt="Lockbox: keep nine liked memories" data-cap="Keep nine" loading="lazy">
+              <img src="assets/lockbox/shot-2.jpg" alt="Lockbox: your nine photos, invite only" data-cap="Your nine" loading="lazy">
+              <img src="assets/lockbox/shot-4.jpg" alt="Lockbox: see your friends' nine" data-cap="Friends' nine" loading="lazy">
+              <img src="assets/lockbox/shot-6.jpg" alt="Lockbox: share your nine with one link" data-cap="Share" loading="lazy">
+            </div>
+            <ol class="steps" id="steps"></ol>
           </div>
         </div>
       </div>
@@ -1019,6 +1108,35 @@
         if (el) addEventListener('load', () => el.scrollIntoView({ block: 'start' }));
       }
       addEventListener('hashchange', clean);
+    })();
+
+    /* Lockbox page: screenshot walkthrough and release ticks */
+    (function () {
+      const ticks = document.getElementById('ticks');
+      for (let i = 1; i <= 10; i++) { const t = document.createElement('span'); t.dataset.v = 'v2.0.' + i; ticks.appendChild(t); }
+      const shots = Array.from(document.querySelectorAll('#shots img'));
+      const steps = document.getElementById('steps');
+      const n = shots.length; let cur = 0, timer = null;
+      const btns = shots.map((img, i) => {
+        const li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button'; b.textContent = img.dataset.cap; b.addEventListener('click', () => { go(i); restart(); });
+        li.appendChild(b); steps.appendChild(li); return b;
+      });
+      function go(i) {
+        cur = (i + n) % n;
+        shots.forEach((img, k) => {
+          let d = k - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+          img.className = d === 0 ? 's0' : d === 1 ? 's1' : d === -1 ? 's-1' : '';
+        });
+        btns.forEach((b, k) => b.classList.toggle('on', k === cur));
+      }
+      shots.forEach((img, k) => img.addEventListener('click', () => { if (k !== cur) { go(k); restart(); } }));
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 3800); }
+      const demo = document.querySelector('.lbx-demo');
+      demo.addEventListener('mouseenter', () => clearInterval(timer));
+      demo.addEventListener('mouseleave', restart);
+      go(0); restart();
     })();
 
     /* Light / dark toggle */

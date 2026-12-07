@@ -187,6 +187,8 @@
 
     /* ---------------- Hero ---------------- */
     .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: 68px; }
+    /* hero text sits slightly above centre on full-screen layouts */
+    @media (min-width: 961px) { .hero-grid > div:first-child { position: relative; top: clamp(-44px, -4vh, -16px); } }
     .hero-grid {
       flex: 1;
       display: grid;

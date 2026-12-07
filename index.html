@@ -433,11 +433,22 @@
     /* Studio, research, systems: three cards */
     /* Experience */
     .xp { list-style: none; border-top: 1px solid var(--line); }
+    #experience .page-body { padding-top: clamp(14px, 2.6vh, 30px); padding-bottom: clamp(14px, 2.4vh, 28px); }
+    #experience .head { margin-bottom: clamp(12px, 2vh, 22px); }
+    .xp > li:last-child { border-bottom: 0; }
+    @media (max-height: 800px) and (min-width: 961px) {
+      #experience .head h2 { font-size: 34px; margin-top: 4px; }
+      #xp button { padding: 8px 4px; }
+      #xp .logo { width: 38px; height: 38px; }
+      #xp button { grid-template-columns: 38px minmax(0, 1fr) auto 22px; }
+      #xp ul.points { padding-left: calc(38px + 22px); gap: 4px; padding-bottom: 10px; }
+      #xp ul.points li { font-size: 13.5px; line-height: 1.5; }
+    }
     .xp > li { border-bottom: 1px solid var(--line); }
     .xp button {
       width: 100%; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left;
       display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 22px; align-items: center; gap: 18px;
-      padding: 16px 4px;
+      padding: clamp(10px, 1.6vh, 15px) 4px;
     }
     .xp .logo { width: 44px; height: 44px; border-radius: 12px; background: #fff; padding: 5px; object-fit: contain; }
     .xp .t { font-size: clamp(15.5px, 1.4vw, 18px); font-weight: 500; }
@@ -449,8 +460,8 @@
     .xp .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease; }
     .xp li.open .more { grid-template-rows: 1fr; }
     .xp .more > div { overflow: hidden; }
-    .xp ul.points { list-style: none; padding: 0 4px 22px calc(44px + 22px); display: flex; flex-direction: column; gap: 8px; }
-    .xp ul.points li { position: relative; padding-left: 18px; color: var(--sub); font-size: 15px; }
+    .xp ul.points { list-style: none; max-width: 1180px; padding: 0 4px clamp(12px, 2vh, 20px) calc(44px + 22px); display: flex; flex-direction: column; gap: 6px; }
+    .xp ul.points li { position: relative; padding-left: 18px; color: var(--sub); font-size: 14.5px; line-height: 1.55; }
     .xp ul.points li::before { content: "▸"; position: absolute; left: 0; color: rgba(var(--blue), 0.9); font-size: 12px; top: 3px; }
     .xp .where { padding: 0 4px 10px calc(44px + 22px); font-size: 13px; color: var(--faint); }
 
@@ -695,15 +706,15 @@
           <li class="open">
             <button type="button" aria-expanded="true">
               <img class="logo" src="assets/logo-polarity.png" alt="">
-              <span><span class="t">Director of Solutions &amp; Strategy</span><br><span class="c">Polarity Lab · Remote</span><span class="pt">Systems</span></span>
+              <span><span class="t">Director of Solutions &amp; Strategy</span><br><span class="c">Polarity Lab · Providence, RI (Remote)</span><span class="pt">Systems</span></span>
               <span class="d">Dec 2025 – Present</span>
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="more"><div>
               <ul class="points">
-                <li>Lead solutions and technical strategy for apps that protect cognitive focus.</li>
-                <li>Diagnose iOS build failures and document the fixes for the team.</li>
-              </ul>
+                  <li>Recruited to the startup by PI Theodore Addo, MD to lead solutions and technical strategy for applications designed to protect cognitive focus.</li>
+                  <li>Diagnose iOS build-environment failures through testing and root-cause analysis, then document fixes and update procedures for the team.</li>
+                </ul>
             </div></div>
           </li>
           <li>
@@ -715,9 +726,10 @@
             </button>
             <div class="more"><div>
               <ul class="points">
-                <li>Wrote 50+ IFS Cloud work instructions for vouchers, settlements and tax.</li>
-                <li>Built a competency matrix for 70+ employees into a Power BI dashboard.</li>
-              </ul>
+                  <li>Authored 50+ financial work instructions for IFS Cloud ERP, covering vouchers, settlements and tax reporting.</li>
+                  <li>Configured closing financial vouchers to ensure compliance with internal controls.</li>
+                  <li>Built a skills &amp; competency matrix for 70+ employees and integrated it into a Power BI executive dashboard.</li>
+                </ul>
             </div></div>
           </li>
           <li>
@@ -729,9 +741,9 @@
             </button>
             <div class="more"><div>
               <ul class="points">
-                <li>Standardized security for 200+ users; shipped 20+ configuration packages.</li>
-                <li>Built Python API customizations and a fixed-assets reporter.</li>
-              </ul>
+                  <li>Standardized the security matrix for 200+ users and deployed 20+ configuration packages across DEV, UAT and production environments.</li>
+                  <li>Engineered Python-based API customizations and designed a custom fixed assets Business Reporter in IFS Cloud.</li>
+                </ul>
             </div></div>
           </li>
           <li>
@@ -743,8 +755,9 @@
             </button>
             <div class="more"><div>
               <ul class="points">
-                <li>Python and R forecasting models under Prof. Rafid Mahmood (NVIDIA).</li>
-              </ul>
+                  <li>Developed Python &amp; R predictive models (ARIMA, ML &amp; Tidyverse) under Prof. Rafid Mahmood, NVIDIA Senior Research Scientist.</li>
+                  <li>Analyzed AI industry trajectories, assessing economic, regulatory and computational constraints.</li>
+                </ul>
             </div></div>
           </li>
           <li>
@@ -756,9 +769,9 @@
             </button>
             <div class="more"><div>
               <ul class="points">
-                <li>Reconciled multi-company data through an ERP cloud migration.</li>
-                <li>Built an Excel reconciliation template adopted company-wide.</li>
-              </ul>
+                  <li>Conducted 20+ CRUD testing scenarios and developed an Excel reconciliation template that was adopted company-wide.</li>
+                  <li>Executed multi-company reconciliations during an ERP cloud migration, validating financial data and ensuring audit compliance.</li>
+                </ul>
             </div></div>
           </li>
         </ul>

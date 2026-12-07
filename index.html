@@ -452,12 +452,10 @@
     .lbx-main { min-width: 0; display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); }
     .lbx .head { margin-bottom: 0; }
     .lbx-lede { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 23px); line-height: 1.3; max-width: 62ch; margin-top: -4px; }
-    .lbx-org { display: flex; gap: 14px; align-items: flex-start; }
+    .lbx-org { display: flex; gap: 14px; align-items: center; }
     .lbx-org img { width: 42px; height: 42px; flex: none; border-radius: 11px; background: #fff; padding: 5px; object-fit: contain; }
     .lbx-org b { display: block; font-weight: 500; font-size: 15px; }
     .lbx-org > div > span { display: block; font-size: 13.5px; color: var(--sub); }
-    .lbx-inst { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .lbx-inst .chip { font-size: 10.5px; padding: 3px 9px; }
     .eq { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 10px; }
     .eq-t { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); transition: border-color 0.25s ease, transform 0.25s ease; }
     .eq-t:hover { transform: translateY(-2px); border-color: rgba(var(--blue), 0.4); }
@@ -488,7 +486,6 @@
       .lbx-lede { font-size: 17px; }
       .lbx-org img { width: 36px; height: 36px; }
       .lbx-org > div > span { font-size: 12.5px; }
-      .lbx-inst { margin-top: 5px; }
       .eq-t { padding: 8px 12px; }
       .eq-t p { margin-top: 4px; font-size: 12px; }
       .lbx-me p:last-child { margin-top: 5px; font-size: 13.5px; line-height: 1.5; }
@@ -937,7 +934,6 @@
               <div>
                 <b>Polarity Lab</b>
                 <span>PI Theodore Addo, MD</span>
-                <ul class="lbx-inst"><li class="chip">Brown University</li><li class="chip">University of Ottawa</li><li class="chip">Vincent Medical School</li></ul>
               </div>
             </div>
 

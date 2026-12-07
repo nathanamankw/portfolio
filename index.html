@@ -449,9 +449,9 @@
 
     /* Lockbox case study */
     /* Lockbox: lab product page */
-    .lbx { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 4vw, 72px); align-items: stretch; }
+    .lbx { flex: 1; display: grid; grid-template-columns: minmax(0, 780px) auto; justify-content: center; gap: clamp(40px, 6vw, 110px); align-items: stretch; }
     .lbx-demo { align-self: center; }
-    .lbx-main { --g: clamp(10px, 2.8vh, 28px); min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--g); }
+    .lbx-main { --g: clamp(10px, 3.6vh, 36px); min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--g); }
     #work .head h2 { margin-top: 8px; }
     .lbx .head { margin-bottom: 0; }
     .lbx-lede { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 23px); line-height: 1.3; max-width: 62ch; margin-top: calc(10px - var(--g)); }
@@ -469,7 +469,9 @@
     .lbx-me p:last-child { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--sub); max-width: 62ch; }
     #work .ship { margin-top: 0; padding: clamp(14px, 1.8vw, 22px) clamp(18px, 2vw, 26px); }
     #work .ticks { margin: 16px 0 6px; }
-    #work .ship-stats { margin-top: 14px; padding-top: 14px; }
+    #work .ship-stats { margin-top: 14px; padding-top: 14px; gap: clamp(18px, 2.6vw, 40px); }
+    #work .ship-stats b, #work .ship-stats span { white-space: nowrap; }
+    #work .ship-stats .links { gap: 16px; }
     .ticks span { cursor: default; transition: transform 0.2s ease, background 0.2s ease; }
     .ticks span:hover { transform: scale(1.35); background: rgba(var(--blue), 1); }
     .ticks span::after {

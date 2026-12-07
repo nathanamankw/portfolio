@@ -27,8 +27,8 @@
       --serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --pad: clamp(18px, 5vw, 64px);
-      --max: 1180px;
+      --pad: clamp(20px, 5vw, 96px);
+      --max: 1600px;
     }
 
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -89,7 +89,12 @@
       backdrop-filter: blur(16px);
       border-bottom-color: var(--line);
     }
-    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+    .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand .label { font-size: 10px; line-height: 1.55; letter-spacing: 0.14em; }
+    .brand .label b { display: block; color: var(--ink); font-weight: 500; }
+    .nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+    .clock b { color: var(--sub); font-weight: 400; }
     .mono-mark {
       display: grid; place-items: center;
       width: 40px; height: 40px;
@@ -133,8 +138,8 @@
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
       gap: clamp(28px, 5vw, 72px);
-      padding-top: clamp(28px, 6vh, 70px);
-      padding-bottom: clamp(28px, 6vh, 60px);
+      padding-top: clamp(20px, 3vh, 40px);
+      padding-bottom: clamp(20px, 3vh, 40px);
     }
     .eyebrow { display: flex; align-items: center; gap: 12px; }
     .eyebrow::before { content: ""; width: 28px; height: 1px; flex: none; background: rgba(var(--blue), 0.8); }
@@ -160,10 +165,17 @@
     .now b { color: var(--ink); font-weight: 500; }
 
     /* phone showing Lockbox */
-    .device { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .device { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 0; }
+    .device > .corner { position: absolute; font-size: 10.5px; text-decoration: none; }
+    .device > .corner.tl { top: 0; left: 0; }
+    .device > .corner.tr { top: 0; right: 0; }
+    .device > .corner.bl { bottom: 0; left: 0; }
+    .device > .corner.br { bottom: 0; right: 0; transition: color 0.2s ease; }
+    .device > .corner.br:hover { color: var(--ink); }
+    .device > .corner.tl::before { content: "●"; margin-right: 8px; font-size: 7px; vertical-align: 2px; color: rgba(var(--blue), 1); }
     .phone {
       position: relative;
-      width: clamp(210px, 21vw, 290px);
+      width: clamp(190px, min(19vw, 30vh), 270px);
       aspect-ratio: 600 / 1300;
       border-radius: 34px;
       padding: 9px;
@@ -207,7 +219,38 @@
     .hero-foot a:hover { color: var(--ink); }
 
     /* ---------------- Sections ---------------- */
-    section.block { padding: clamp(80px, 12vh, 140px) 0 0; scroll-margin-top: 40px; }
+    /* Each section is its own full-screen page */
+    .page {
+      position: relative;
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column;
+      padding-top: 68px;
+      border-top: 1px solid var(--line);
+    }
+    .page-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: clamp(24px, 4vh, 48px); padding-bottom: clamp(24px, 4vh, 48px); }
+    .page-foot {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 16px 0 20px;
+      border-top: 1px solid var(--line);
+    }
+    .page-foot a { text-decoration: none; transition: color 0.2s ease; }
+    .page-foot a:hover { color: var(--ink); }
+    @media (min-width: 961px) and (min-height: 640px) {
+      html { scroll-snap-type: y mandatory; }
+      .hero, .page { scroll-snap-align: start; }
+    }
+
+    /* Page index on the right edge */
+    .pager {
+      position: fixed; right: clamp(14px, 1.6vw, 26px); top: 50%; transform: translateY(-50%);
+      z-index: 40; list-style: none; display: flex; flex-direction: column; gap: 12px; align-items: flex-end;
+    }
+    .pager a { display: flex; align-items: center; gap: 10px; text-decoration: none; height: 12px; }
+    .pager a span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); opacity: 0; transform: translateX(6px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .pager a i { width: 10px; height: 1px; background: rgba(255,255,255,0.3); transition: width 0.3s ease, background 0.3s ease; }
+    .pager a:hover span { opacity: 1; transform: none; }
+    .pager a.on span { color: var(--ink); }
+    .pager a.on i { width: 26px; background: rgba(var(--blue), 1); }
     .head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vh, 44px); }
     .head h2 {
       font-family: var(--serif); font-weight: 400;
@@ -241,7 +284,7 @@
     .case .ctas { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
 
     /* Lockbox visual: fanned screenshots */
-    .fan { position: relative; min-height: 380px; display: grid; place-items: center; }
+    .fan { position: relative; min-height: 340px; display: grid; place-items: center; }
     .fan img {
       position: absolute;
       width: clamp(130px, 14vw, 178px);
@@ -281,7 +324,7 @@
     .xp button {
       width: 100%; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left;
       display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 22px; align-items: center; gap: 18px;
-      padding: 20px 4px;
+      padding: 16px 4px;
     }
     .xp .logo { width: 44px; height: 44px; border-radius: 12px; background: #fff; padding: 5px; object-fit: contain; }
     .xp .t { font-size: clamp(15.5px, 1.4vw, 18px); font-weight: 500; }
@@ -317,11 +360,11 @@
     .community .mini .yr { font-family: var(--mono); font-size: 12px; color: var(--faint); }
 
     /* Contact */
-    .contact { text-align: center; padding: clamp(90px, 14vh, 160px) 0 clamp(60px, 9vh, 100px); }
+    .contact { text-align: center; align-items: center; }
+    .community-label { margin: clamp(26px, 4vh, 40px) 0 14px; }
     .contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5vw, 66px); line-height: 1.06; max-width: 15ch; margin: 18px auto 0; }
     .contact p { margin: 20px auto 0; max-width: 32rem; color: var(--sub); }
     .contact .ctas { margin-top: 34px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    footer { border-top: 1px solid var(--line); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 28px; font-size: 13px; color: var(--faint); }
 
     /* reveal on scroll */
@@ -330,6 +373,8 @@
 
     /* ---------------- Responsive ---------------- */
     @media (max-width: 960px) {
+      .nav .wrap { grid-template-columns: 1fr auto; }
+      .nav-links, .pager { display: none; }
       .hero-grid { grid-template-columns: 1fr; }
       .device { margin-top: 10px; }
       .phone { transform: none; }
@@ -338,7 +383,7 @@
       .community { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 720px) {
-      .nav-links { display: none; }
+      .brand .label, .clock { display: none; }
       .minor, .edu, .skills, .community { grid-template-columns: 1fr; }
       .xp button { grid-template-columns: 38px minmax(0, 1fr) 20px; gap: 14px; }
       .xp .logo { width: 38px; height: 38px; }
@@ -357,21 +402,28 @@
 
   <header class="nav" id="nav">
     <div class="wrap">
-      <a class="mono-mark" href="#top" aria-label="Nathan Amankwah, back to top">NA</a>
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="mono-mark">NA</span>
+        <span class="label"><b>Portfolio</b>Solutions / Strategy</span>
+      </a>
       <ul class="nav-links">
         <li><a href="#work">Work</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="btn small" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
+      <div class="nav-right">
+        <span class="label clock">OTT <b id="clock">--:--</b></span>
+        <a class="btn small" href="#contact">Let's talk <span class="arrow">↗</span></a>
+      </div>
     </div>
   </header>
 
+  <ul class="pager" id="pager" aria-label="Pages"></ul>
+
   <main id="top">
     <!-- ================= Hero ================= -->
-    <section class="hero">
+    <section class="hero" id="intro" data-page="Intro" data-nav="">
       <div class="wrap hero-grid">
         <div>
           <p class="label accent eyebrow">Director of Solutions &amp; Strategy · Polarity Lab</p>
@@ -385,6 +437,10 @@
         </div>
 
         <div class="device">
+          <span class="corner tl label">Lockbox · Curate Nine</span>
+          <span class="corner tr label">LB / 01</span>
+          <span class="corner bl label">iOS 17+ · 5.0★</span>
+          <a class="corner br label" href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">App Store ↗</a>
           <div class="phone" id="phone" role="img" aria-label="Lockbox app screens">
             <div class="screen" id="screen">
               <img src="assets/lockbox/shot-2.jpg" alt="" class="on">
@@ -395,10 +451,6 @@
             </div>
           </div>
           <div class="dots" id="dots" aria-label="Choose a screen"></div>
-          <a class="badge glass" href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">
-            <img src="assets/lockbox/icon.jpg" alt="">
-            <span><b>Lockbox</b> · live on the App Store <span class="arrow">↗</span></span>
-          </a>
         </div>
       </div>
 
@@ -408,15 +460,15 @@
           <span class="links">
             <a href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a href="mailto:nathan.amankw@gmail.com">Email ↗</a>
+            <a href="#work">Scroll to explore ↓</a>
           </span>
-          <span>Scroll ↓</span>
         </div>
       </div>
     </section>
 
     <!-- ================= Selected work ================= -->
-    <section class="block" id="work">
-      <div class="wrap">
+    <section class="page" id="work" data-page="Lockbox" data-nav="work">
+      <div class="wrap page-body">
         <div class="head rv">
           <div>
             <p class="label">01 · Selected work</p>
@@ -425,7 +477,6 @@
           <p>Fewer projects, more depth. A live consumer app, the studio behind it, and the systems and research work that taught me how products hold up in the real world.</p>
         </div>
 
-        <div class="work">
           <article class="case glass rv">
             <div>
               <div class="case-top">
@@ -454,7 +505,21 @@
               <img src="assets/lockbox/shot-2.jpg" alt="" loading="lazy">
             </div>
           </article>
+      </div>
+      <div class="wrap">
+        <div class="page-foot label"><span>01 · Selected work</span><span>02 / 08</span></div>
+      </div>
+    </section>
 
+    <section class="page" id="polarity" data-page="Polarity" data-nav="work">
+      <div class="wrap page-body">
+        <div class="head rv">
+          <div>
+            <p class="label">01 · Selected work</p>
+            <h2>The studio behind it</h2>
+          </div>
+          <p>A research-led studio building technology that keeps attention yours.</p>
+        </div>
           <article class="case glass rv">
             <div>
               <div class="case-top">
@@ -476,7 +541,21 @@
               <p class="weeks-cap"><b>You have about 4,000 weeks.</b> Each square is one. Polarity's work is about what fills them.</p>
             </div>
           </article>
+      </div>
+      <div class="wrap">
+        <div class="page-foot label"><span>01 · Selected work</span><span>03 / 08</span></div>
+      </div>
+    </section>
 
+    <section class="page" id="more-work" data-page="Research" data-nav="work">
+      <div class="wrap page-body">
+        <div class="head rv">
+          <div>
+            <p class="label">01 · Selected work</p>
+            <h2>Research &amp; systems</h2>
+          </div>
+          <p>The work behind the work: forecasting models and enterprise finance systems.</p>
+        </div>
           <div class="minor">
             <article class="mini glass rv">
               <p class="label accent">Research · University of Ottawa</p>
@@ -491,13 +570,15 @@
               <div class="chips"><span class="chip">IFS Cloud</span><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Excel</span></div>
             </article>
           </div>
-        </div>
+      </div>
+      <div class="wrap">
+        <div class="page-foot label"><span>01 · Selected work</span><span>04 / 08</span></div>
       </div>
     </section>
 
     <!-- ================= Experience ================= -->
-    <section class="block" id="experience">
-      <div class="wrap">
+    <section class="page" id="experience" data-page="Experience" data-nav="experience">
+      <div class="wrap page-body">
         <div class="head rv">
           <div>
             <p class="label">02 · Experience</p>
@@ -585,11 +666,14 @@
           </li>
         </ul>
       </div>
+      <div class="wrap">
+        <div class="page-foot label"><span>02 · Experience</span><span>05 / 08</span></div>
+      </div>
     </section>
 
     <!-- ================= Education ================= -->
-    <section class="block" id="education">
-      <div class="wrap">
+    <section class="page" id="education" data-page="Education" data-nav="education">
+      <div class="wrap page-body">
         <div class="head rv">
           <div>
             <p class="label">03 · Education</p>
@@ -619,11 +703,14 @@
           </article>
         </div>
       </div>
+      <div class="wrap">
+        <div class="page-foot label"><span>03 · Education</span><span>06 / 08</span></div>
+      </div>
     </section>
 
     <!-- ================= Skills ================= -->
-    <section class="block" id="skills">
-      <div class="wrap">
+    <section class="page" id="skills" data-page="Skills" data-nav="skills">
+      <div class="wrap page-body">
         <div class="head rv">
           <div>
             <p class="label">04 · Skills</p>
@@ -648,18 +735,7 @@
             <div class="chips"><span class="chip">IFS Cloud: Workflow, UX</span><span class="chip">LinkedIn Learning: Python</span><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Financial Statement Analysis</span></div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= Community ================= -->
-    <section class="block" id="community">
-      <div class="wrap">
-        <div class="head rv">
-          <div>
-            <p class="label">05 · Community</p>
-            <h2>Outside of work</h2>
-          </div>
-        </div>
+        <p class="label community-label rv">Community</p>
         <div class="community">
           <article class="mini glass rv">
             <p class="yr">2022 – Present</p>
@@ -678,11 +754,14 @@
           </article>
         </div>
       </div>
+      <div class="wrap">
+        <div class="page-foot label"><span>04 · Skills · Community</span><span>07 / 08</span></div>
+      </div>
     </section>
 
     <!-- ================= Contact ================= -->
-    <section class="contact" id="contact">
-      <div class="wrap rv">
+    <section class="page" id="contact" data-page="Contact" data-nav="">
+      <div class="wrap page-body contact rv">
         <p class="label accent">06 · Contact</p>
         <h2>Let's build something that respects people's attention.</h2>
         <p>Open to roles and conversations in solutions, product, data and business technology. The fastest way to reach me is email.</p>
@@ -692,15 +771,11 @@
           <a class="btn" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
         </div>
       </div>
+      <div class="wrap">
+        <div class="page-foot label"><span>© 2026 Nathan Amankwah · Ottawa, Canada</span><span>08 / 08</span></div>
+      </div>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap">
-      <span>© 2026 Nathan Amankwah</span>
-      <span>Ottawa, Canada</span>
-    </div>
-  </footer>
 
   <script>
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -710,13 +785,35 @@
     const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+    /* Ottawa clock */
+    (function () {
+      const el = document.getElementById('clock');
+      const fmt = new Intl.DateTimeFormat('en-CA', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Toronto' });
+      const tick = () => { el.textContent = fmt.format(new Date()); };
+      tick(); setInterval(tick, 15000);
+    })();
+
+    /* Pages: build the right-edge index and track the page in view */
+    const pages = Array.from(document.querySelectorAll('[data-page]'));
+    const pager = document.getElementById('pager');
+    const pagerLinks = pages.map((pg) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + pg.id;
+      a.innerHTML = '<span>' + pg.dataset.page + '</span><i></i>';
+      li.appendChild(a); pager.appendChild(li);
+      return a;
+    });
     const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+        if (!e.isIntersecting) return;
+        const k = pages.indexOf(e.target);
+        pagerLinks.forEach((a, n) => a.classList.toggle('on', n === k));
+        navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.dataset.nav));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['work', 'experience', 'education', 'skills', 'contact'].forEach((id) => spy.observe(document.getElementById(id)));
+    pages.forEach((pg) => spy.observe(pg));
 
     /* Reveal blocks as they scroll into view */
     const rv = new IntersectionObserver((entries) => {

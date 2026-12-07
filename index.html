@@ -95,6 +95,7 @@
         radial-gradient(55% 40% at 75% 10%, var(--glow), transparent 70%);
     }
     a { color: inherit; }
+    [data-go] { cursor: pointer; }
     img { display: block; max-width: 100%; }
     ::selection { background: rgba(var(--blue), 0.35); }
 
@@ -668,16 +669,16 @@
 
   <header class="nav" id="nav">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="Back to top">
+      <a class="brand" data-go="top" role="link" tabindex="0" aria-label="Back to top">
         <span class="mono-mark">NA</span>
         <span class="label"><b>Nathan Amankwah</b>Functional &amp; Technical Consultant</span>
       </a>
       <ul class="nav-links">
-        <li><a href="#intro">Launch</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a data-go="intro" role="link" tabindex="0">Launch</a></li>
+        <li><a data-go="experience" role="link" tabindex="0">Experience</a></li>
+        <li><a data-go="work" role="link" tabindex="0">Work</a></li>
+        <li><a data-go="education" role="link" tabindex="0">Education</a></li>
+        <li><a data-go="about" role="link" tabindex="0">About</a></li>
       </ul>
       <div class="nav-right">
         <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode">
@@ -699,7 +700,7 @@
           <h1 class="name">Nathan<br>Amankwah<span class="dot">.</span></h1>
           <p class="lede">I build and configure the systems businesses run on: ERP finance systems on IFS Cloud, data models and Power BI dashboards, and now technical strategy at Polarity Lab.</p>
           <div class="ctas">
-            <a class="btn primary" href="#experience">View experience <span class="arrow">↓</span></a>
+            <a class="btn primary" data-go="experience" role="link" tabindex="0">View experience <span class="arrow">↓</span></a>
             <a class="btn" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
           </div>
           <div class="now">
@@ -782,8 +783,8 @@
                   <li><b>uOttawa</b><span>AI forecasting research · 2025</span></li>
                   <li><b>HOIST</b><span>Business Solutions, Finance · 2024</span></li>
                 </ul>
-                <a class="more-link" href="#experience">Full details ↓</a>
-                <a class="phone-btn" href="#about">Hobbies &amp; life outside work <span>→</span></a>
+                <a class="more-link" data-go="experience" role="link" tabindex="0">Full details ↓</a>
+                <a class="phone-btn" data-go="about" role="link" tabindex="0">Hobbies &amp; life outside work <span>→</span></a>
               </div>
 
               <div class="view polarity" data-v="polarity">
@@ -821,7 +822,7 @@
           <span class="links">
             <a href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a href="mailto:nathan.amankw@gmail.com">Email ↗</a>
-            <a href="#experience">Scroll to explore ↓</a>
+            <a data-go="experience" role="link" tabindex="0">Scroll to explore ↓</a>
           </span>
         </div>
       </div>
@@ -1089,14 +1090,20 @@
     /* Clean URL: in-page links scroll without ever adding #section to the address bar */
     (function () {
       const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
-      document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[href^="#"]');
-        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-        const id = a.getAttribute('href').slice(1);
-        const el = id ? document.getElementById(id) : null;
-        e.preventDefault();
+      /* in-page links carry data-go instead of href="#…", so the browser never shows a # link on hover */
+      const go = (a) => {
+        const id = a.dataset.go, el = document.getElementById(id);
         (el && id !== 'top' ? el : document.documentElement).scrollIntoView({ behavior: 'smooth', block: 'start' });
         clean();
+      };
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('[data-go]');
+        if (!a || e.defaultPrevented) return;
+        e.preventDefault(); go(a);
+      });
+      document.addEventListener('keydown', (e) => {
+        const a = e.target.closest && e.target.closest('[data-go]');
+        if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(a); }
       });
       if (location.hash) {
         const el = document.getElementById(location.hash.slice(1));
@@ -1177,7 +1184,7 @@
     const pagerLinks = pages.map((pg) => {
       const li = document.createElement('li');
       const a = document.createElement('a');
-      a.href = '#' + pg.id;
+      a.dataset.go = pg.id; a.setAttribute('role', 'link'); a.tabIndex = 0; a.setAttribute('aria-label', pg.dataset.page);
       a.innerHTML = '<span>' + pg.dataset.page + '</span><i></i>';
       li.appendChild(a); pager.appendChild(li);
       return a;
@@ -1188,7 +1195,7 @@
         if (!e.isIntersecting) return;
         const k = pages.indexOf(e.target);
         pagerLinks.forEach((a, n) => a.classList.toggle('on', n === k));
-        navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.dataset.nav));
+        navLinks.forEach((a) => a.classList.toggle('on', a.dataset.go === e.target.dataset.nav));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     pages.forEach((pg) => spy.observe(pg));

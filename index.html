@@ -238,6 +238,7 @@
     .lb { gap: 0; padding-top: 12px; padding-bottom: 22px; overflow-y: auto; scrollbar-width: none; }
     .lb::-webkit-scrollbar { display: none; }
     .lb-head { display: flex; align-items: center; gap: 12px; }
+    .lb-head img.wht { background: #fff; padding: 5px; object-fit: contain; }
     .lb-head img { width: 38px; height: 38px; border-radius: 13px; box-shadow: 0 8px 18px -8px rgba(0,0,0,0.8); }
     .lb-n { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
     .lb-s { font-size: 11px; color: var(--sub); }
@@ -581,12 +582,23 @@
 
               <div class="view polarity" data-v="polarity">
                 <div class="abar"><button type="button" data-home>‹ Home</button><span>Polarity</span><span></span></div>
-                <div class="pad app-info">
-                  <img class="pl-logo" src="assets/logo-polarity.png" alt="Polarity Lab">
-                  <p class="pl-q">“We're curing brain rot.”</p>
-                  <p class="me-s">A research-led studio building technology that keeps attention yours.</p>
-                  <p class="mine"><b>My part:</b> Director of Solutions &amp; Strategy since Dec 2025, recruited by PI Theodore Addo, MD.</p>
-                  <a class="more-link" href="https://polarity-lab.com/" target="_blank" rel="noopener">polarity-lab.com ↗</a>
+                <div class="pad lb">
+                  <div class="lb-head">
+                    <img class="wht" src="assets/logo-polarity.png" alt="Polarity Lab">
+                    <div><p class="lb-n">Polarity Lab</p><p class="lb-s">research-led studio.</p></div>
+                  </div>
+                  <p class="lb-tag">Building to cure technology mediated disease.</p>
+                  <ol class="lb-steps">
+                    <li><b>research first.</b><span>physicians &amp; researchers.</span></li>
+                    <li><b>apps &amp; shows.</b><span>that keep attention yours.</span></li>
+                    <li><b>lockbox.</b><span>our first product.</span></li>
+                  </ol>
+                  <a class="lb-link" href="https://polarity-lab.com/" target="_blank" rel="noopener">Visit site ↗</a>
+                  <div class="lb-role">
+                    <p class="lb-k">Role</p>
+                    <p class="lb-r">Director of Solutions &amp; Strategy</p>
+                    <p class="lb-d">Recruited by PI Theodore Addo, MD. Since Dec 2025.</p>
+                  </div>
                 </div>
               </div>
 

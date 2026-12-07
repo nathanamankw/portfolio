@@ -224,10 +224,10 @@
     .abar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 32px 12px 10px; font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--line); }
     .abar button, .abar a { justify-self: start; background: none; border: 0; padding: 0; color: rgba(var(--blue), 1); font: inherit; font-size: 11.5px; font-weight: 500; cursor: pointer; text-decoration: none; }
     .abar a { justify-self: end; }
-    .shots { position: relative; flex: 1; }
-    .shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s ease; cursor: pointer; }
-    .shots img.on { opacity: 1; }
-    .lockbox .dots { position: absolute; left: 0; right: 0; bottom: 22px; justify-content: center; }
+    .mini-shots { position: relative; width: 96px; aspect-ratio: 600 / 1300; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); cursor: pointer; }
+    .mini-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s ease; cursor: pointer; }
+    .mini-shots img.on { opacity: 1; }
+    .lockbox .dots { justify-content: center; margin-top: -2px; }
     .dots { display: flex; gap: 6px; }
     .dots button { width: 6px; height: 6px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,0.3); transition: background 0.3s ease, width 0.3s ease; }
     .dots button.on { width: 18px; border-radius: 999px; background: rgba(var(--blue), 0.95); }
@@ -235,10 +235,6 @@
     .avatar { align-self: center; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(150deg, rgba(var(--blue), 1), #2b3f8f); font-weight: 600; font-size: 20px; }
     .me-n { text-align: center; margin-top: 10px; font-family: var(--serif); font-size: 20px; }
     .me-s { text-align: center; font-size: 11px; color: var(--sub); line-height: 1.45; }
-    .me dl { margin-top: 16px; }
-    .me dl div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 11px; }
-    .me dt { color: var(--faint); }
-    .me dd { text-align: right; }
     ul.tl { list-style: none; }
     .tl li { position: relative; display: flex; flex-direction: column; padding: 9px 0 9px 16px; border-left: 1px solid rgba(var(--blue), 0.45); }
     .tl li::before { content: ""; position: absolute; left: -4px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: #0a0d16; border: 1px solid rgba(var(--blue), 1); }
@@ -246,10 +242,27 @@
     .tl b { font-size: 12px; font-weight: 500; }
     .tl span { font-size: 10.5px; color: var(--sub); }
     .more-link { margin: 4px 16px 0; font-size: 11.5px; color: rgba(var(--blue), 1); text-decoration: none; }
-    .polarity .pad { align-items: center; text-align: center; gap: 12px; padding-top: 44px; }
+    .app-info { align-items: center; text-align: center; gap: 10px; padding-top: 16px; }
+    .polarity .app-info { padding-top: 40px; gap: 12px; }
+    .mine { font-size: 10.5px; line-height: 1.45; color: var(--sub); padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.05); text-align: left; }
+    .mine b { color: var(--ink); font-weight: 500; }
+    .card { align-items: stretch; padding-top: 22px; }
+    .acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+    .acts a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 7px; border-radius: 10px; background: rgba(255,255,255,0.07); color: rgba(var(--blue), 1); font-size: 9.5px; text-decoration: none; transition: background 0.2s ease; }
+    .acts a:hover { background: rgba(255,255,255,0.12); }
+    .acts span { display: grid; place-items: center; height: 18px; }
+    .acts svg { width: 17px; height: 17px; }
+    .acts b { font-size: 14px; font-weight: 700; letter-spacing: -0.03em; }
+    .card dl { margin-top: 14px; border-radius: 10px; background: rgba(255,255,255,0.05); padding: 0 10px; }
+    .card dl div { display: flex; flex-direction: column; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 11px; }
+    .card dl div:last-child { border-bottom: 0; }
+    .card dt { font-size: 9.5px; color: var(--faint); }
+    .card dd a { color: rgba(var(--blue), 1); text-decoration: none; }
+    .phone-btn { margin: auto 14px 28px; display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 12px; background: rgba(var(--blue), 0.16); border: 1px solid rgba(var(--blue), 0.35); color: var(--ink); font-size: 11.5px; text-decoration: none; transition: background 0.2s ease; }
+    .phone-btn:hover { background: rgba(var(--blue), 0.26); }
     .pl-logo { width: 64px; height: 64px; border-radius: 16px; background: #fff; padding: 8px; object-fit: contain; }
     .pl-q { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.25; }
-    .polarity .more-link { margin: 0; }
+    .app-info .more-link { margin: 0; }
     .phone-cap { font-size: 10px; }
 
     .hero-foot {
@@ -492,7 +505,7 @@
                 </div>
                 <div class="apps">
                   <button type="button" class="app" data-open="lockbox"><img src="assets/lockbox/icon.jpg" alt=""><span>Lockbox</span></button>
-                  <button type="button" class="app" data-open="me"><span class="ic ic-me">NA</span><span>Me</span></button>
+                  <button type="button" class="app" data-open="me"><span class="ic ic-me">NA</span><span>Contact</span></button>
                   <button type="button" class="app" data-open="career"><span class="ic ic-career"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span><span>Career</span></button>
                   <button type="button" class="app" data-open="polarity"><img class="wht" src="assets/logo-polarity.png" alt=""><span>Polarity</span></button>
                   <a class="app" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener"><span class="ic ic-doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span>Résumé</span></a>
@@ -502,28 +515,38 @@
               </div>
 
               <div class="view lockbox" data-v="lockbox">
-                <div class="abar"><button type="button" data-home>‹ Home</button><span>Lockbox</span><a href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">Get ↗</a></div>
-                <div class="shots" id="shots">
-                  <img src="assets/lockbox/shot-2.jpg" alt="Lockbox screen" class="on">
-                  <img src="assets/lockbox/shot-3.jpg" alt="Lockbox screen" loading="lazy">
-                  <img src="assets/lockbox/shot-4.jpg" alt="Lockbox screen" loading="lazy">
-                  <img src="assets/lockbox/shot-5.jpg" alt="Lockbox screen" loading="lazy">
-                  <img src="assets/lockbox/shot-6.jpg" alt="Lockbox screen" loading="lazy">
+                <div class="abar"><button type="button" data-home>‹ Home</button><span>Lockbox</span><span></span></div>
+                <div class="pad app-info">
+                  <div class="mini-shots" id="shots">
+                    <img src="assets/lockbox/shot-2.jpg" alt="Lockbox screen" class="on">
+                    <img src="assets/lockbox/shot-3.jpg" alt="Lockbox screen" loading="lazy">
+                    <img src="assets/lockbox/shot-4.jpg" alt="Lockbox screen" loading="lazy">
+                    <img src="assets/lockbox/shot-5.jpg" alt="Lockbox screen" loading="lazy">
+                    <img src="assets/lockbox/shot-6.jpg" alt="Lockbox screen" loading="lazy">
+                  </div>
+                  <div class="dots" id="dots" aria-label="Choose a screen"></div>
+                  <p class="pl-q">“Social media you can't fake.”</p>
+                  <p class="me-s">Pick nine photos that feel like you right now, and follow how your friends' nine change.</p>
+                  <p class="mine"><b>My part:</b> product and technical strategy, and keeping iOS builds shipping.</p>
+                  <a class="more-link" href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">App Store ↗</a>
                 </div>
-                <div class="dots" id="dots" aria-label="Choose a screen"></div>
               </div>
 
               <div class="view me" data-v="me">
-                <div class="abar"><button type="button" data-home>‹ Home</button><span>Me</span><span></span></div>
-                <div class="pad">
+                <div class="abar"><button type="button" data-home>‹ Contacts</button><span></span><span></span></div>
+                <div class="pad card">
                   <span class="avatar">NA</span>
                   <p class="me-n">Nathan Amankwah</p>
-                  <p class="me-s">Ottawa, Canada</p>
+                  <p class="me-s">Functional &amp; Technical Consultant<br>Ottawa, Canada</p>
+                  <div class="acts">
+                    <a href="mailto:nathan.amankw@gmail.com"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>mail</a>
+                    <a href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener"><span><b>in</b></span>linkedin</a>
+                    <a href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>résumé</a>
+                  </div>
                   <dl>
-                    <div><dt>Now</dt><dd>Polarity Lab</dd></div>
-                    <div><dt>Studied</dt><dd>BTM &amp; Finance</dd></div>
-                    <div><dt>Focus</dt><dd>Systems · Data · Finance</dd></div>
-                    <div><dt>Outside work</dt><dd>Preschool teacher</dd></div>
+                    <div><dt>email</dt><dd><a href="mailto:nathan.amankw@gmail.com">nathan.amankw@gmail.com</a></dd></div>
+                    <div><dt>work</dt><dd>Polarity Lab</dd></div>
+                    <div><dt>focus</dt><dd>Systems · Data · Finance</dd></div>
                   </dl>
                 </div>
               </div>
@@ -538,14 +561,16 @@
                   <li><b>HOIST</b><span>Business Solutions, Finance · 2024</span></li>
                 </ul>
                 <a class="more-link" href="#experience">Full details ↓</a>
+                <a class="phone-btn" href="#about">Hobbies &amp; life outside work <span>→</span></a>
               </div>
 
               <div class="view polarity" data-v="polarity">
                 <div class="abar"><button type="button" data-home>‹ Home</button><span>Polarity</span><span></span></div>
-                <div class="pad">
+                <div class="pad app-info">
                   <img class="pl-logo" src="assets/logo-polarity.png" alt="Polarity Lab">
                   <p class="pl-q">“We're curing brain rot.”</p>
                   <p class="me-s">A research-led studio building technology that keeps attention yours.</p>
+                  <p class="mine"><b>My part:</b> Director of Solutions &amp; Strategy since Dec 2025, recruited by PI Theodore Addo, MD.</p>
                   <a class="more-link" href="https://polarity-lab.com/" target="_blank" rel="noopener">polarity-lab.com ↗</a>
                 </div>
               </div>

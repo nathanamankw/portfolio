@@ -451,10 +451,10 @@
     /* Lockbox: lab product page */
     .lbx { flex: 1; display: grid; grid-template-columns: minmax(0, 780px) auto; justify-content: center; gap: clamp(40px, 6vw, 110px); align-items: stretch; }
     .lbx-demo { align-self: center; }
-    .lbx-main { --g: clamp(10px, 3.6vh, 36px); min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--g); }
-    #work .head h2 { margin-top: 8px; }
+    .lbx-main { --g: clamp(10px, 4.2vh, 42px); min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--g); }
+    #work .head h2 { margin-top: clamp(8px, 1.8vh, 18px); }
     .lbx .head { margin-bottom: 0; }
-    .lbx-lede { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 23px); line-height: 1.3; max-width: 62ch; margin-top: calc(10px - var(--g)); }
+    .lbx-lede { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 23px); line-height: 1.3; max-width: 62ch; margin-top: calc(clamp(8px, 1.8vh, 18px) - var(--g)); }
     .lbx-org { display: flex; gap: 14px; align-items: center; }
     .lbx-org img { width: 42px; height: 42px; flex: none; border-radius: 11px; background: #fff; padding: 5px; object-fit: contain; }
     .lbx-org b { display: block; font-weight: 500; font-size: 15px; }
@@ -487,7 +487,7 @@
     .ticks span:last-child:hover::after { transform: none; }
     @media (max-height: 820px) and (min-width: 961px) {
       #work .head h2 { font-size: 34px; margin-top: 4px; }
-      .lbx-main { gap: 10px; }
+      .lbx-main { --g: 12px; }
       .lbx-lede { font-size: 17px; }
       .lbx-org img { width: 36px; height: 36px; }
       .lbx-org > div > span { font-size: 12.5px; }

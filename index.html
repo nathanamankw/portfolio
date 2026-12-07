@@ -68,7 +68,10 @@
       --line: rgba(255,255,255,0.09); --panel: rgba(255,255,255,0.035); --blue: 110,168,255;
       color: var(--ink);
     }
-    html[data-theme="light"] .phone { box-shadow: 0 40px 80px -30px rgba(12,18,36,0.45), inset 0 1px 0 rgba(255,255,255,0.2); }
+    html[data-theme="light"] .phone {
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.6), inset 0 1.5px 0 rgba(255,255,255,0.28), inset 0 -1.5px 0 rgba(0,0,0,0.5),
+        0 50px 90px -30px rgba(12,18,36,0.5), 0 18px 30px -18px rgba(12,18,36,0.4);
+    }
     html, body { transition: background-color 0.3s ease, color 0.3s ease; }
 
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -220,22 +223,34 @@
 
     /* phone showing Lockbox */
     .device { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    /* iPhone-style body: brushed titanium band, black glass bezel, dynamic island, side buttons */
     .phone {
+      --pw: clamp(190px, min(19vw, 30vh), 270px);
       position: relative;
-      width: clamp(190px, min(19vw, 30vh), 270px);
+      width: var(--pw);
       aspect-ratio: 600 / 1300;
-      border-radius: 34px;
-      padding: 9px;
-      background: linear-gradient(160deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.08));
-      border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.2);
+      border-radius: calc(var(--pw) * 0.16);
+      padding: calc(var(--pw) * 0.017);
+      background:
+        linear-gradient(90deg, #1b1d21 0%, #8e939c 1.2%, #4a4e56 2.6%, #2a2d33 6%, #2a2d33 94%, #4a4e56 97.4%, #8e939c 98.8%, #1b1d21 100%),
+        #2a2d33;
+      box-shadow:
+        inset 0 0 0 1px rgba(0,0,0,0.6),
+        inset 0 1.5px 0 rgba(255,255,255,0.28),
+        inset 0 -1.5px 0 rgba(0,0,0,0.5),
+        0 0 0 1px rgba(255,255,255,0.06),
+        0 50px 90px -30px rgba(0,0,0,0.85),
+        0 18px 30px -18px rgba(0,0,0,0.7);
       transform: perspective(1200px) rotateY(-9deg) rotateX(3deg);
       transition: transform 0.6s cubic-bezier(.2,.7,.2,1);
     }
     .phone:hover { transform: perspective(1200px) rotateY(-3deg) rotateX(1deg) translateY(-4px); }
     /* Nathan's phone */
     .screen {
-      position: relative; width: 100%; height: 100%; border-radius: 26px; overflow: hidden;
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+      border: calc(var(--pw) * 0.032) solid #020203;
+      border-radius: calc(var(--pw) * 0.143);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.05), inset 0 0 0 1px rgba(255,255,255,0.04);
       background: radial-gradient(120% 75% at 15% 0%, #1d2d55 0%, #0c1222 55%, #05070d 100%);
     }
     .view {
@@ -243,6 +258,26 @@
       opacity: 0; visibility: hidden; transform: scale(0.96);
       transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
     }
+    .screen::after {
+      content: ""; position: absolute; z-index: 6; top: calc(var(--pw) * 0.026); left: 50%; transform: translateX(-50%);
+      width: 33%; height: calc(var(--pw) * 0.085); border-radius: 999px; background: #000;
+      box-shadow: inset calc(var(--pw) * -0.035) 0 0 -1px #000, inset 0 0 0 1px rgba(255,255,255,0.03);
+      pointer-events: none;
+    }
+    .screen::before {
+      content: ""; position: absolute; inset: 0; z-index: 7; pointer-events: none; border-radius: inherit;
+      background: linear-gradient(125deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 28%, transparent 42%);
+    }
+    .hw {
+      position: absolute; width: calc(var(--pw) * 0.014); border-radius: 2px;
+      background: linear-gradient(90deg, #6d727b, #a7adb6 45%, #3a3d44);
+      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.5);
+    }
+    .hw-act, .hw-vu, .hw-vd { left: calc(var(--pw) * -0.012); border-radius: 2px 0 0 2px; }
+    .hw-act { top: 17%; height: 5%; }
+    .hw-vu { top: 25%; height: 8.5%; }
+    .hw-vd { top: 35.5%; height: 8.5%; }
+    .hw-pwr { right: calc(var(--pw) * -0.012); top: 27%; height: 13%; border-radius: 0 2px 2px 0; background: linear-gradient(270deg, #6d727b, #a7adb6 45%, #3a3d44); }
     .view.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.35s ease, transform 0.35s ease; }
     .view:not(.home) { background: #0a0d16; }
     .sbar { display: flex; justify-content: space-between; align-items: center; padding: 13px 20px 0; font-size: 11px; font-weight: 600; }
@@ -327,6 +362,27 @@
     .card dl div:last-child { border-bottom: 0; }
     .card dt { font-size: 9.5px; color: var(--faint); }
     .card dd a { color: rgba(var(--blue), 1); text-decoration: none; }
+    /* app screens never cut content off: they scroll (scrollbar hidden) if it ever runs long */
+    .view:not(.home) { overflow-y: auto; scrollbar-width: none; }
+    .view:not(.home)::-webkit-scrollbar { display: none; }
+    /* smaller phone on shorter screens: tighter app layouts */
+    @media (max-height: 820px) {
+      .abar { padding-top: 28px; }
+      .pad { padding: 12px 14px; }
+      .tl li { padding: 6px 0 6px 14px; }
+      .tl li::before { top: 11px; }
+      .tl b { font-size: 11px; }
+      .tl span { font-size: 9.5px; }
+      .phone-btn { margin-bottom: 20px; padding: 9px 12px; font-size: 10.5px; }
+      .card { padding-top: 14px; }
+      .avatar { width: 48px; height: 48px; font-size: 16px; }
+      .me-n { font-size: 17px; margin-top: 6px; }
+      .me-s { font-size: 9.5px; }
+      .acts { margin-top: 10px; gap: 6px; }
+      .acts a { padding: 6px 0 5px; }
+      .card dl { margin-top: 10px; }
+      .card dl div { padding: 5px 0; font-size: 10px; }
+    }
     .phone-btn { margin: auto 14px 28px; display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 12px; background: rgba(var(--blue), 0.16); border: 1px solid rgba(var(--blue), 0.35); color: var(--ink); font-size: 11.5px; text-decoration: none; transition: background 0.2s ease; }
     .phone-btn:hover { background: rgba(var(--blue), 0.26); }
     .pl-logo { width: 64px; height: 64px; border-radius: 16px; background: #fff; padding: 8px; object-fit: contain; }
@@ -586,6 +642,7 @@
         <!-- Nathan's phone: a small home screen with apps you can open -->
         <div class="device">
           <div class="phone" id="phone" data-view="home">
+            <span class="hw hw-act" aria-hidden="true"></span><span class="hw hw-vu" aria-hidden="true"></span><span class="hw hw-vd" aria-hidden="true"></span><span class="hw hw-pwr" aria-hidden="true"></span>
             <div class="screen">
 
               <div class="view home on" data-v="home">

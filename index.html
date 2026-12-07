@@ -3,29 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0c11">
+  <meta name="theme-color" content="#07090f">
   <meta name="description" content="Nathan Amankwah. Director of Solutions & Strategy at Polarity Lab. Business technology, finance systems and product, from Ottawa.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
   <title>Nathan Amankwah | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #0a0c11;
-      --ink: #eceef3;
-      --sub: rgba(226,230,240,0.62);
-      --faint: rgba(226,230,240,0.38);
-      --line: rgba(255,255,255,0.08);
-      --accent: 128,172,240;
+      --bg: #07090f;
+      --ink: #f2f4f9;
+      --sub: rgba(226,232,248,0.64);
+      --faint: rgba(226,232,248,0.42);
+      --line: rgba(255,255,255,0.09);
+      --panel: rgba(255,255,255,0.035);
+      --blue: 110,168,255;
+      --gold: 232,184,106;
       --serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --pad: clamp(20px, 4.4vw, 80px);
+      --pad: clamp(18px, 5vw, 64px);
+      --max: 1180px;
     }
 
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -33,244 +36,315 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.65;
+      font-size: 16px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    /* ambient light behind the glass */
     body::before {
       content: "";
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background: radial-gradient(50% 40% at 78% 18%, rgba(var(--accent), 0.08), transparent 70%);
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 45% at 72% 8%, rgba(110,150,255,0.16), transparent 70%),
+        radial-gradient(45% 40% at 10% 35%, rgba(90,205,235,0.07), transparent 70%),
+        radial-gradient(50% 40% at 85% 85%, rgba(232,184,106,0.05), transparent 70%);
     }
-    a { color: inherit; text-decoration: none; }
+    a { color: inherit; }
     img { display: block; max-width: 100%; }
-    ::selection { background: rgba(var(--accent), 0.3); }
+    ::selection { background: rgba(var(--blue), 0.35); }
 
-    .wrap { width: 100%; padding: 0 var(--pad); }
-    .mono {
+    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+    .label {
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--faint);
     }
-    .lnk { transition: color 0.2s ease; }
-    .lnk:hover { color: var(--ink); }
+    .label.accent { color: rgba(var(--blue), 1); }
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+    }
 
     /* ---------------- Nav ---------------- */
     .nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-      background: rgba(10,12,17,0.78);
-      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      transition: background 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
     }
-    .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand .mk {
-      display: grid; place-items: center; width: 32px; height: 32px;
-      border: 1px solid rgba(255,255,255,0.7); border-radius: 50%;
-      font-size: 12px; font-weight: 500; letter-spacing: -0.02em;
+    .nav.scrolled {
+      background: rgba(7,9,15,0.72);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom-color: var(--line);
     }
-    .brand .mono { line-height: 1.5; font-size: 10px; }
-    .brand .mono b { display: block; color: var(--ink); font-weight: 500; }
-    .nav ul { display: flex; gap: clamp(16px, 2.4vw, 32px); list-style: none; }
-    .nav ul a { font-family: var(--mono); font-size: 11.5px; color: var(--faint); position: relative; padding: 6px 0; transition: color 0.2s ease; }
-    .nav ul a:hover, .nav ul a.on { color: var(--ink); }
-    .nav ul a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: rgba(var(--accent), 0.9); }
-    .nav .right { display: flex; align-items: center; justify-content: flex-end; gap: 22px; }
-    .talk { font-size: 13px; display: inline-flex; gap: 8px; align-items: center; }
-    .talk:hover { color: rgba(var(--accent), 1); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+    .mono-mark {
+      display: grid; place-items: center;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      font-family: var(--sans); font-weight: 600; font-size: 14px; letter-spacing: -0.02em;
+      text-decoration: none;
+      box-shadow: 0 0 18px rgba(var(--blue), 0.28);
+    }
+    .nav-links { display: flex; gap: clamp(14px, 2.4vw, 30px); list-style: none; }
+    .nav-links a {
+      font-size: 13.5px; color: var(--sub); text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover, .nav-links a.on { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 14px; font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.05);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(255,255,255,0.1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 0 22px rgba(var(--blue), 0.3); }
+    .btn.primary { background: #eef2fb; color: #0a0d15; border-color: transparent; }
+    .btn.primary:hover { background: #fff; box-shadow: 0 0 26px rgba(var(--blue), 0.45); }
+    .btn.small { padding: 8px 15px; font-size: 13px; }
+    .arrow { font-family: var(--mono); font-size: 0.95em; }
 
     /* ---------------- Hero ---------------- */
-    .hero {
-      min-height: 100vh; min-height: 100svh;
-      display: flex; flex-direction: column;
-      padding-top: 64px;
-      position: relative; isolation: isolate;
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 72px 72px;
-      background-position: center top;
-      -webkit-mask-image: radial-gradient(80% 70% at 60% 40%, #000 30%, transparent);
-      mask-image: radial-gradient(80% 70% at 60% 40%, #000 30%, transparent);
-    }
+    .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: 68px; }
     .hero-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
-      gap: clamp(28px, 5vw, 80px);
-      padding-top: clamp(32px, 7vh, 80px);
-      padding-bottom: clamp(32px, 6vh, 64px);
+      gap: clamp(28px, 5vw, 72px);
+      padding-top: clamp(28px, 6vh, 70px);
+      padding-bottom: clamp(28px, 6vh, 60px);
     }
     .eyebrow { display: flex; align-items: center; gap: 12px; }
-    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--faint); }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; flex: none; background: rgba(var(--blue), 0.8); }
     .hero h1 {
-      margin-top: 26px;
-      font-family: var(--serif); font-weight: 400;
-      font-size: clamp(34px, 4vw, 58px);
-      line-height: 1.06; letter-spacing: -0.01em;
-      max-width: 13ch;
+      margin-top: 22px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(36px, 4.5vw, 64px);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
     }
-    .hero h1 em { font-style: italic; color: rgba(var(--accent), 1); }
-    .hero .lede { margin-top: 22px; max-width: 26rem; color: var(--sub); font-size: 15.5px; }
-    .ctas { margin-top: 30px; display: flex; align-items: center; flex-wrap: wrap; gap: 22px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 12px;
-      padding: 12px 18px;
-      background: var(--ink); color: #0a0c11;
-      font-size: 13px; font-weight: 500;
-      border-radius: 3px;
-      transition: background 0.2s ease;
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(100deg, #fff 10%, rgba(var(--blue),1) 55%, rgba(var(--gold),1) 95%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .btn:hover { background: #fff; }
-    .tl { font-size: 13px; padding-bottom: 3px; border-bottom: 1px solid var(--line); display: inline-flex; gap: 8px; transition: border-color 0.2s ease; }
-    .tl:hover { border-color: var(--ink); }
-    .now { margin-top: 36px; display: flex; gap: 12px; }
-    .now .dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 5px; background: #6fe3a0; box-shadow: 0 0 0 0 rgba(111,227,160,0.6); animation: ping 2.6s ease-out infinite; flex: none; }
-    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(111,227,160,0.5); } 100% { box-shadow: 0 0 0 8px rgba(111,227,160,0); } }
-    .now .mono b { display: block; color: var(--sub); font-weight: 400; letter-spacing: 0.04em; text-transform: none; font-size: 12px; margin-top: 2px; }
+    .hero .lede { margin-top: 22px; max-width: 36rem; color: var(--sub); font-size: clamp(15.5px, 1.25vw, 18px); }
+    .hero .ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .now { margin-top: 34px; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--sub); }
+    .pulse { position: relative; width: 8px; height: 8px; margin-top: 7px; flex: none; border-radius: 50%; background: #6fe3a0; }
+    .pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #6fe3a0; animation: ping 2.4s ease-out infinite; }
+    @keyframes ping { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
+    .now b { color: var(--ink); font-weight: 500; }
 
-    /* right side: a framed panel with corner labels */
-    .stage { position: relative; display: grid; place-items: center; padding: 44px 0; }
-    .stage .c { position: absolute; }
-    .stage .tl-c { top: 0; left: 0; }
-    .stage .tr-c { top: 0; right: 0; }
-    .stage .bl-c { bottom: 0; left: 0; }
-    .stage .br-c { bottom: 0; right: 0; }
-    .stage .tl-c::before { content: "●"; margin-right: 8px; color: rgba(var(--accent), 0.9); font-size: 8px; vertical-align: 1px; }
+    /* phone showing Lockbox */
+    .device { display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .phone {
-      width: clamp(190px, 17vw, 250px);
+      position: relative;
+      width: clamp(210px, 21vw, 290px);
       aspect-ratio: 600 / 1300;
-      border-radius: 30px; padding: 7px;
-      background: #15181f;
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 40px 80px -36px rgba(0,0,0,0.9);
+      border-radius: 34px;
+      padding: 9px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8), 0 0 60px rgba(var(--blue), 0.18), inset 0 1px 0 rgba(255,255,255,0.25);
+      transform: perspective(1200px) rotateY(-9deg) rotateX(3deg);
+      transition: transform 0.6s cubic-bezier(.2,.7,.2,1);
       cursor: pointer;
     }
-    .screen { position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #000; }
-    .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
-    .screen img.on { opacity: 1; }
-    .dots { display: flex; gap: 6px; margin-top: 16px; justify-content: center; }
-    .dots button { width: 5px; height: 5px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,0.2); transition: width 0.3s ease, background 0.3s ease; }
-    .dots button.on { width: 16px; border-radius: 3px; background: rgba(var(--accent), 0.9); }
+    .phone:hover { transform: perspective(1200px) rotateY(-3deg) rotateX(1deg) translateY(-4px); }
+    .screen { position: relative; width: 100%; height: 100%; border-radius: 26px; overflow: hidden; background: #000; }
+    .screen img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transform: scale(1.03);
+      transition: opacity 0.9s ease, transform 3.6s ease;
+    }
+    .screen img.on { opacity: 1; transform: scale(1); }
+    .dots { display: flex; gap: 7px; }
+    .dots button {
+      width: 7px; height: 7px; border-radius: 50%; border: 0; cursor: pointer;
+      background: rgba(255,255,255,0.22); transition: background 0.3s ease, width 0.3s ease;
+    }
+    .dots button.on { width: 22px; border-radius: 999px; background: rgba(var(--blue), 0.95); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 999px;
+      font-size: 12.5px; color: var(--sub); text-decoration: none;
+    }
+    .badge img { width: 26px; height: 26px; border-radius: 7px; }
+    .badge b { color: var(--ink); font-weight: 500; }
 
     .hero-foot {
       display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-      padding: 18px 0 22px;
+      padding: 18px 0 26px;
       border-top: 1px solid var(--line);
     }
-    .hero-foot .r { display: flex; gap: 26px; }
+    .hero-foot .links { display: flex; gap: 22px; }
+    .hero-foot a { text-decoration: none; }
+    .hero-foot a:hover { color: var(--ink); }
 
     /* ---------------- Sections ---------------- */
-    section.block { padding-top: clamp(90px, 14vh, 150px); scroll-margin-top: 30px; }
-    .sec-h {
-      display: flex; align-items: center; gap: 16px;
+    section.block { padding: clamp(80px, 12vh, 140px) 0 0; scroll-margin-top: 40px; }
+    .head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vh, 44px); }
+    .head h2 {
       font-family: var(--serif); font-weight: 400;
-      font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--line);
+      font-size: clamp(32px, 4vw, 52px); line-height: 1.05;
+      margin-top: 10px;
     }
-    .sec-h::before { content: ""; width: 20px; height: 1px; background: rgba(var(--accent), 0.9); }
+    .head p { max-width: 30rem; color: var(--sub); font-size: 15px; }
 
-    .rows { list-style: none; }
-    .row { border-bottom: 1px solid var(--line); padding: 28px 0; }
-    .row h3 { font-size: 16px; font-weight: 500; letter-spacing: -0.005em; }
-    .row h3 .sm { color: var(--faint); font-weight: 400; }
-    .row p { margin-top: 8px; max-width: 44rem; color: var(--sub); font-size: 14px; }
-    .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
-    .tags span { font-family: var(--mono); font-size: 11px; color: var(--faint); }
-
-    /* Work rows: text left, link and visual right */
-    .work .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: start; }
-    .work .side { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
-    .go { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--sub); white-space: nowrap; transition: color 0.2s ease; }
-    .go:hover { color: rgba(var(--accent), 1); }
-    .thumbs { display: flex; gap: 8px; }
-    .thumbs img { width: 62px; aspect-ratio: 600 / 1300; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); opacity: 0.85; transition: opacity 0.3s ease, transform 0.3s ease; }
-    .work .row:hover .thumbs img { opacity: 1; }
-    .work .row:hover .thumbs img:nth-child(2) { transform: translateY(-4px); }
-    .head-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .pill { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border: 1px solid rgba(var(--accent), 0.4); color: rgba(var(--accent), 1); border-radius: 3px; }
-    .icon { width: 22px; height: 22px; border-radius: 6px; }
-
-    /* Experience: timeline with expanding rows */
-    .xp { list-style: none; position: relative; }
-    .xp::before { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 1px; background: var(--line); }
-    .xp > li { position: relative; padding-left: 26px; }
-    .xp > li::before {
-      content: ""; position: absolute; left: 0; top: 34px;
-      width: 7px; height: 7px; border-radius: 50%;
-      border: 1px solid var(--faint); background: var(--bg);
+    /* Selected work */
+    .work { display: grid; gap: 22px; }
+    .case {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(22px, 3vw, 44px);
+      padding: clamp(22px, 3vw, 40px);
+      overflow: hidden;
+      position: relative;
     }
-    .xp > li.cur::before { border-color: #6fe3a0; background: #6fe3a0; box-shadow: 0 0 0 3px rgba(111,227,160,0.15); }
-    .xp .in { border-bottom: 1px solid var(--line); }
+    .case-top { display: flex; align-items: center; gap: 14px; }
+    .case-top img { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); }
+    .case h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.05; }
+    .case .tag { font-size: 13px; color: var(--faint); }
+    .case .pitch { margin-top: 20px; font-family: var(--serif); font-style: italic; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.3; }
+    .case .body { margin-top: 14px; color: var(--sub); font-size: 15px; }
+    .role { margin-top: 18px; padding-left: 14px; border-left: 2px solid rgba(var(--blue), 0.6); font-size: 14.5px; color: var(--sub); }
+    .role b { color: var(--ink); font-weight: 500; }
+    .stats { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
+    .stat b { display: block; font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.01em; }
+    .stat span { font-size: 12px; color: var(--faint); line-height: 1.35; display: block; margin-top: 2px; }
+    .case .ctas { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Lockbox visual: fanned screenshots */
+    .fan { position: relative; min-height: 380px; display: grid; place-items: center; }
+    .fan img {
+      position: absolute;
+      width: clamp(130px, 14vw, 178px);
+      aspect-ratio: 600 / 1300;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 30px 60px -24px rgba(0,0,0,0.85);
+      transition: transform 0.7s cubic-bezier(.2,.7,.2,1);
+    }
+    .fan img:nth-child(1) { transform: translateX(-62%) rotate(-9deg) scale(0.92); }
+    .fan img:nth-child(2) { transform: translateX(62%) rotate(9deg) scale(0.92); }
+    .fan img:nth-child(3) { transform: translateY(-2%); z-index: 2; }
+    .case:hover .fan img:nth-child(1) { transform: translateX(-78%) rotate(-13deg) scale(0.92); }
+    .case:hover .fan img:nth-child(2) { transform: translateX(78%) rotate(13deg) scale(0.92); }
+    .case:hover .fan img:nth-child(3) { transform: translateY(-5%); }
+
+    /* Polarity visual: a life in weeks */
+    .weeks-wrap { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .weeks { width: 100%; height: auto; display: block; }
+    .weeks rect { fill: rgba(255,255,255,0.08); transition: fill 0.5s ease; }
+    .weeks rect.spent { fill: rgba(var(--blue), 0.55); }
+    .weeks rect.aimed { fill: rgba(var(--gold), 0.9); }
+    .weeks-cap { font-size: 13px; color: var(--faint); }
+    .weeks-cap b { color: var(--sub); font-weight: 500; }
+
+    .minor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .mini { padding: clamp(20px, 2.4vw, 30px); display: flex; flex-direction: column; gap: 10px; }
+    .mini h4 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; }
+    .mini p { color: var(--sub); font-size: 14.5px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .chip { font-family: var(--mono); font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); background: rgba(255,255,255,0.02); }
+
+    /* Experience */
+    .xp { list-style: none; border-top: 1px solid var(--line); }
+    .xp > li { border-bottom: 1px solid var(--line); }
     .xp button {
       width: 100%; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left;
-      display: grid; grid-template-columns: 150px minmax(0, 1fr) 20px; gap: 24px; align-items: start;
-      padding: 26px 0;
+      display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 22px; align-items: center; gap: 18px;
+      padding: 20px 4px;
     }
-    .xp .d { font-family: var(--mono); font-size: 11px; color: var(--faint); padding-top: 3px; line-height: 1.6; }
-    .xp .d i { display: block; font-style: normal; color: #6fe3a0; margin-top: 4px; }
-    .xp .t { font-size: 16px; font-weight: 500; display: block; }
-    .xp .c { font-size: 13px; color: var(--faint); display: block; margin-top: 2px; }
-    .xp .pm { font-family: var(--mono); font-size: 16px; color: var(--faint); line-height: 1; padding-top: 2px; transition: transform 0.3s ease, color 0.3s ease; }
-    .xp li.open .pm { transform: rotate(45deg); color: rgba(var(--accent), 1); }
+    .xp .logo { width: 44px; height: 44px; border-radius: 12px; background: #fff; padding: 5px; object-fit: contain; }
+    .xp .t { font-size: clamp(15.5px, 1.4vw, 18px); font-weight: 500; }
+    .xp .c { font-size: 14px; color: var(--sub); }
+    .xp .d { font-family: var(--mono); font-size: 12px; color: var(--faint); white-space: nowrap; }
+    .xp .chev { width: 22px; height: 22px; color: var(--faint); transition: transform 0.35s ease; }
+    .xp li.open .chev { transform: rotate(180deg); color: var(--ink); }
     .xp .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease; }
     .xp li.open .more { grid-template-rows: 1fr; }
     .xp .more > div { overflow: hidden; }
-    .xp ul.pts { list-style: none; padding: 0 44px 26px calc(150px + 24px); display: flex; flex-direction: column; gap: 8px; }
-    .xp ul.pts li { position: relative; padding-left: 20px; color: var(--sub); font-size: 14px; }
-    .xp ul.pts li::before { content: "↳"; position: absolute; left: 0; color: rgba(var(--accent), 0.9); font-family: var(--mono); font-size: 12px; top: 1px; }
+    .xp ul.points { list-style: none; padding: 0 4px 22px calc(44px + 22px); display: flex; flex-direction: column; gap: 8px; }
+    .xp ul.points li { position: relative; padding-left: 18px; color: var(--sub); font-size: 15px; }
+    .xp ul.points li::before { content: "▸"; position: absolute; left: 0; color: rgba(var(--blue), 0.9); font-size: 12px; top: 3px; }
+    .xp .where { padding: 0 4px 10px calc(44px + 22px); font-size: 13px; color: var(--faint); }
 
-    /* Education / community: date column rows */
-    .dl .row { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 0; }
-    .dl .d { font-family: var(--mono); font-size: 11px; color: var(--faint); padding-top: 3px; }
-    .dl .row p { margin-top: 4px; }
+    /* Education */
+    .edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .school { padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 8px; }
+    .school .yr { font-family: var(--mono); font-size: 12px; color: rgba(var(--gold), 0.95); letter-spacing: 0.08em; }
+    .school h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; }
+    .school .p { color: var(--sub); font-size: 15px; }
+    .school ul { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .school li { font-size: 14px; color: var(--sub); padding-left: 16px; position: relative; }
+    .school li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 1px; background: var(--faint); }
 
-    /* Skills: label left, items right */
-    .sk .row { display: grid; grid-template-columns: 176px minmax(0, 1fr); padding: 22px 0; align-items: baseline; }
-    .sk .items { display: flex; flex-wrap: wrap; gap: 8px; }
-    .sk .items span { font-family: var(--mono); font-size: 11.5px; color: var(--sub); padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; }
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .skill { padding: clamp(20px, 2.4vw, 28px); }
+    .skill .chips { margin-top: 14px; }
+
+    /* Community */
+    .community { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .community .mini .yr { font-family: var(--mono); font-size: 12px; color: var(--faint); }
 
     /* Contact */
-    .contact { padding: clamp(110px, 16vh, 180px) 0 clamp(60px, 10vh, 110px); }
-    .contact .grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; padding-top: 34px; border-top: 1px solid var(--line); }
-    .contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.06; }
-    .contact h2 em { font-style: italic; color: rgba(var(--accent), 1); }
-    .contact .mail { display: inline-block; margin-top: 22px; font-size: clamp(16px, 1.5vw, 20px); border-bottom: 1px solid var(--line); padding-bottom: 4px; transition: border-color 0.2s ease; }
-    .contact .mail:hover { border-color: var(--ink); }
-    .contact .links { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 24px; border-top: 1px solid var(--line); }
+    .contact { text-align: center; padding: clamp(90px, 14vh, 160px) 0 clamp(60px, 9vh, 100px); }
+    .contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5vw, 66px); line-height: 1.06; max-width: 15ch; margin: 18px auto 0; }
+    .contact p { margin: 20px auto 0; max-width: 32rem; color: var(--sub); }
+    .contact .ctas { margin-top: 34px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    footer { border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 28px; font-size: 13px; color: var(--faint); }
 
     /* reveal on scroll */
-    .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1); }
+    .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
     .rv.in { opacity: 1; transform: none; }
 
     /* ---------------- Responsive ---------------- */
     @media (max-width: 960px) {
-      .nav .wrap { grid-template-columns: 1fr auto; }
-      .nav ul, .clock { display: none; }
       .hero-grid { grid-template-columns: 1fr; }
-      .stage { margin-top: 8px; }
+      .device { margin-top: 10px; }
+      .phone { transform: none; }
+      .case { grid-template-columns: 1fr; }
+      .fan { min-height: 340px; }
+      .community { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 720px) {
-      .work .row { grid-template-columns: 1fr; gap: 16px; }
-      .work .side { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 20px; }
-      .xp button { grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 16px; }
-      .xp .d { grid-column: 1; grid-row: 2; }
-      .xp .pm { grid-column: 2; grid-row: 1; }
-      .xp ul.pts { padding-left: 0; padding-right: 0; }
-      .dl .row, .sk .row { grid-template-columns: 1fr; gap: 8px; }
-      .contact .grid { grid-template-columns: 1fr; }
-      .contact .links { align-items: flex-start; }
-      .hero-foot .r { gap: 18px; }
-      .scroll { display: none; }
+      .nav-links { display: none; }
+      .minor, .edu, .skills, .community { grid-template-columns: 1fr; }
+      .xp button { grid-template-columns: 38px minmax(0, 1fr) 20px; gap: 14px; }
+      .xp .logo { width: 38px; height: 38px; }
+      .xp .d { grid-column: 2; grid-row: 2; margin-top: -6px; }
+      .xp .chev { grid-column: 3; grid-row: 1; }
+      .xp ul.points, .xp .where { padding-left: 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -283,20 +357,15 @@
 
   <header class="nav" id="nav">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="Back to top">
-        <span class="mk">NA</span>
-        <span class="mono"><b>Portfolio</b>Solutions / Strategy</span>
-      </a>
-      <ul>
+      <a class="mono-mark" href="#top" aria-label="Nathan Amankwah, back to top">NA</a>
+      <ul class="nav-links">
         <li><a href="#work">Work</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="right">
-        <span class="mono clock">OTT <span id="clock">--:--</span></span>
-        <a class="talk" href="#contact">Let's talk <span>↗</span></a>
-      </div>
+      <a class="btn small" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
     </div>
   </header>
 
@@ -305,174 +374,215 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="mono eyebrow">Director of Solutions &amp; Strategy</p>
-          <h1>Technology that gives people their <em>attention</em> back.</h1>
-          <p class="lede">Solutions and technical strategy at Polarity Lab. Business Technology &amp; Finance at the University of Ottawa.</p>
+          <p class="label accent eyebrow">Director of Solutions &amp; Strategy · Polarity Lab</p>
+          <h1>I build technology that gives people their <em>attention</em> back.</h1>
+          <p class="lede">I work where business, data and product meet: leading solutions and technical strategy for apps that protect cognitive focus, after building finance systems on IFS Cloud ERP at HOIST. Business Technology Management and Finance, University of Ottawa.</p>
           <div class="ctas">
-            <a class="btn" href="#work">View work <span>↓</span></a>
-            <a class="tl" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé <span>↗</span></a>
+            <a class="btn primary" href="#work">See the work <span class="arrow">↓</span></a>
+            <a class="btn" href="#contact">Get in touch <span class="arrow">→</span></a>
           </div>
-          <div class="now">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="mono">Currently at Polarity Lab<b>Shipping Lockbox on iOS</b></span>
-          </div>
+          <p class="now"><span class="pulse" aria-hidden="true"></span><span>Currently <b>shipping Lockbox</b> at <b>Polarity Lab</b>, a research-led studio built by physicians and researchers.</span></p>
         </div>
 
-        <div class="stage">
-          <span class="c tl-c mono">Lockbox · Curate Nine</span>
-          <span class="c tr-c mono">LB / 01</span>
-          <div>
-            <div class="phone" id="phone" role="img" aria-label="Lockbox app screens">
-              <div class="screen" id="screen">
-                <img src="assets/lockbox/shot-2.jpg" alt="" class="on">
-                <img src="assets/lockbox/shot-3.jpg" alt="" loading="lazy">
-                <img src="assets/lockbox/shot-4.jpg" alt="" loading="lazy">
-                <img src="assets/lockbox/shot-5.jpg" alt="" loading="lazy">
-                <img src="assets/lockbox/shot-6.jpg" alt="" loading="lazy">
-              </div>
+        <div class="device">
+          <div class="phone" id="phone" role="img" aria-label="Lockbox app screens">
+            <div class="screen" id="screen">
+              <img src="assets/lockbox/shot-2.jpg" alt="" class="on">
+              <img src="assets/lockbox/shot-3.jpg" alt="" loading="lazy">
+              <img src="assets/lockbox/shot-4.jpg" alt="" loading="lazy">
+              <img src="assets/lockbox/shot-5.jpg" alt="" loading="lazy">
+              <img src="assets/lockbox/shot-6.jpg" alt="" loading="lazy">
             </div>
-            <div class="dots" id="dots" aria-label="Choose a screen"></div>
           </div>
-          <span class="c bl-c mono">iOS 17+ · 5.0★</span>
-          <a class="c br-c mono lnk" href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">App Store ↗</a>
+          <div class="dots" id="dots" aria-label="Choose a screen"></div>
+          <a class="badge glass" href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">
+            <img src="assets/lockbox/icon.jpg" alt="">
+            <span><b>Lockbox</b> · live on the App Store <span class="arrow">↗</span></span>
+          </a>
         </div>
       </div>
 
       <div class="wrap">
-        <div class="hero-foot mono">
-          <span>◦ Ottawa, Canada</span>
-          <span class="r">
-            <a class="lnk" href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="lnk" href="mailto:nathan.amankw@gmail.com">Email ↗</a>
-            <span class="scroll">Scroll to explore ↓</span>
+        <div class="hero-foot label">
+          <span>Ottawa, Canada</span>
+          <span class="links">
+            <a href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="mailto:nathan.amankw@gmail.com">Email ↗</a>
           </span>
+          <span>Scroll ↓</span>
         </div>
       </div>
     </section>
 
-    <!-- ================= Work ================= -->
+    <!-- ================= Selected work ================= -->
     <section class="block" id="work">
       <div class="wrap">
-        <h2 class="sec-h rv">Work</h2>
-        <ul class="rows work">
-          <li class="row rv">
+        <div class="head rv">
+          <div>
+            <p class="label">01 · Selected work</p>
+            <h2>Things I've helped ship</h2>
+          </div>
+          <p>Fewer projects, more depth. A live consumer app, the studio behind it, and the systems and research work that taught me how products hold up in the real world.</p>
+        </div>
+
+        <div class="work">
+          <article class="case glass rv">
             <div>
-              <div class="head-line">
-                <img class="icon" src="assets/lockbox/icon.jpg" alt="">
-                <h3>Lockbox <span class="sm">· Social media you can't fake</span></h3>
-                <span class="pill">Live</span>
+              <div class="case-top">
+                <img src="assets/lockbox/icon.jpg" alt="Lockbox app icon">
+                <div>
+                  <h3>Lockbox</h3>
+                  <p class="tag">iOS app · Photo &amp; Video · Polarity Lab</p>
+                </div>
               </div>
-              <p>Pick the nine photos that feel like you right now, and follow how your friends' nine change. I lead solutions and technical strategy, and own iOS build reliability.</p>
-              <div class="tags"><span>iOS</span><span>Product strategy</span><span>Build pipelines</span><span>10 releases in 3 weeks</span></div>
-            </div>
-            <div class="side">
-              <div class="go-list">
-                <a class="go" href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">App Store ↗</a>
+              <p class="pitch">“Social media you can't fake.”</p>
+              <p class="body">Pick nine photos that feel like you right now. Your friends do the same, and you follow how each other's nine changes. Clearing your camera roll becomes one decision at a time: keep what matters, let go of the rest.</p>
+              <p class="role"><b>My part:</b> solutions and technical strategy for the product, plus diagnosing iOS build-environment failures through testing and root-cause analysis, then documenting the fixes so the team ships faster.</p>
+              <div class="stats">
+                <div class="stat"><b>10</b><span>releases in under three weeks</span></div>
+                <div class="stat"><b>5.0★</b><span>App Store rating</span></div>
+                <div class="stat"><b>iOS 17+</b><span>free on iPhone</span></div>
               </div>
-              <div class="thumbs" aria-hidden="true">
-                <img src="assets/lockbox/shot-4.jpg" alt="" loading="lazy">
-                <img src="assets/lockbox/shot-2.jpg" alt="" loading="lazy">
-                <img src="assets/lockbox/shot-6.jpg" alt="" loading="lazy">
+              <div class="ctas">
+                <a class="btn small primary" href="https://apps.apple.com/ca/app/lockbox-curate-nine/id6793512386" target="_blank" rel="noopener">App Store <span class="arrow">↗</span></a>
+                <a class="btn small" href="https://socialmediayoucantfake.com/" target="_blank" rel="noopener">Product site <span class="arrow">↗</span></a>
               </div>
             </div>
-          </li>
-          <li class="row rv">
-            <div>
-              <h3>Polarity Lab <span class="sm">· We're curing brain rot</span></h3>
-              <p>A research-led studio building apps and formats that keep attention yours. Recruited by PI Theodore Addo, MD, as Director of Solutions &amp; Strategy.</p>
-              <div class="tags"><span>Strategy</span><span>Product</span><span>Since Dec 2025</span></div>
+            <div class="fan" aria-hidden="true">
+              <img src="assets/lockbox/shot-4.jpg" alt="" loading="lazy">
+              <img src="assets/lockbox/shot-6.jpg" alt="" loading="lazy">
+              <img src="assets/lockbox/shot-2.jpg" alt="" loading="lazy">
             </div>
-            <div class="side"><a class="go" href="https://polarity-lab.com/" target="_blank" rel="noopener">Site ↗</a></div>
-          </li>
-          <li class="row rv">
+          </article>
+
+          <article class="case glass rv">
             <div>
-              <h3>AI Trend Forecasting <span class="sm">· University of Ottawa</span></h3>
-              <p>Predictive models of where the AI industry is heading, weighing economic, regulatory and compute constraints. Under Prof. Rafid Mahmood (NVIDIA).</p>
-              <div class="tags"><span>Python</span><span>R</span><span>ARIMA</span><span>Machine learning</span></div>
+              <div class="case-top">
+                <img src="assets/logo-polarity.png" alt="Polarity Lab logo" style="background:#fff;padding:4px;object-fit:contain">
+                <div>
+                  <h3>Polarity Lab</h3>
+                  <p class="tag">Research-led studio · Providence, RI · Remote</p>
+                </div>
+              </div>
+              <p class="pitch">“We're curing brain rot.”</p>
+              <p class="body">Polarity builds apps, shows and formats aimed at keeping attention yours: technology that counteracts the harm technology causes. Lockbox is the first product out the door.</p>
+              <p class="role"><b>My part:</b> recruited by PI Theodore Addo, MD, to lead solutions and technical strategy as Director of Solutions &amp; Strategy, since December 2025.</p>
+              <div class="ctas">
+                <a class="btn small primary" href="https://polarity-lab.com/" target="_blank" rel="noopener">polarity-lab.com <span class="arrow">↗</span></a>
+              </div>
             </div>
-            <div class="side"><span class="go">Research</span></div>
-          </li>
-          <li class="row rv">
-            <div>
-              <h3>ERP Cloud Migration <span class="sm">· HOIST</span></h3>
-              <p>Finance systems on IFS Cloud: audit-ready reconciliations, a security matrix for 200+ users, and a Power BI skills dashboard for 70+ employees.</p>
-              <div class="tags"><span>IFS Cloud</span><span>Python</span><span>Power BI</span><span>SQL</span></div>
+            <div class="weeks-wrap">
+              <svg class="weeks" id="weeks" role="img" aria-label="A grid of weeks, filling in as they are used"></svg>
+              <p class="weeks-cap"><b>You have about 4,000 weeks.</b> Each square is one. Polarity's work is about what fills them.</p>
             </div>
-            <div class="side"><span class="go">Systems</span></div>
-          </li>
-        </ul>
+          </article>
+
+          <div class="minor">
+            <article class="mini glass rv">
+              <p class="label accent">Research · University of Ottawa</p>
+              <h4>AI trend forecasting</h4>
+              <p>Built predictive models in Python and R under Prof. Rafid Mahmood (NVIDIA Senior Research Scientist) to analyze where the AI industry is heading, weighing economic, regulatory and compute constraints.</p>
+              <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">ARIMA</span><span class="chip">Tidyverse</span><span class="chip">ML</span></div>
+            </article>
+            <article class="mini glass rv">
+              <p class="label accent">Systems · HOIST</p>
+              <h4>ERP cloud migration &amp; finance systems</h4>
+              <p>Three terms on IFS Cloud: reconciliations through a cloud migration, a security matrix for 200+ users, 20+ configuration packages to production, Python API customizations, and a Power BI skills dashboard for 70+ employees.</p>
+              <div class="chips"><span class="chip">IFS Cloud</span><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Excel</span></div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ================= Experience ================= -->
     <section class="block" id="experience">
       <div class="wrap">
-        <h2 class="sec-h rv">Experience</h2>
+        <div class="head rv">
+          <div>
+            <p class="label">02 · Experience</p>
+            <h2>Where I've worked</h2>
+          </div>
+          <p>Tap a role for the details.</p>
+        </div>
+
         <ul class="xp rv" id="xp">
-          <li class="open cur"><div class="in">
+          <li class="open">
             <button type="button" aria-expanded="true">
-              <span class="d">Dec 2025 – Present<i>● Current</i></span>
-              <span><span class="t">Polarity Lab</span><span class="c">Director of Solutions &amp; Strategy · Remote</span></span>
-              <span class="pm">+</span>
+              <img class="logo" src="assets/logo-polarity.png" alt="">
+              <span><span class="t">Director of Solutions &amp; Strategy</span><br><span class="c">Polarity Lab</span></span>
+              <span class="d">Dec 2025 – Present</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="more"><div>
-              <ul class="pts">
-                <li>Lead solutions and technical strategy for apps designed to protect cognitive focus.</li>
-                <li>Diagnose iOS build-environment failures and document the fixes for the team.</li>
+              <p class="where">Providence, RI · Remote</p>
+              <ul class="points">
+                <li>Recruited to the startup by PI Theodore Addo, MD, to lead solutions and technical strategy for applications designed to protect cognitive focus.</li>
+                <li>Diagnose iOS build-environment failures through testing and root-cause analysis, then document fixes and update procedures for the team.</li>
               </ul>
             </div></div>
-          </div></li>
-          <li><div class="in">
+          </li>
+          <li>
             <button type="button" aria-expanded="false">
+              <img class="logo" src="assets/logo-hoist.png" alt="">
+              <span><span class="t">Junior Business Solutions Analyst (Finance)</span><br><span class="c">HOIST</span></span>
               <span class="d">May – Sep 2025</span>
-              <span><span class="t">HOIST</span><span class="c">Junior Business Solutions Analyst, Finance</span></span>
-              <span class="pm">+</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="more"><div>
-              <ul class="pts">
-                <li>Wrote 50+ IFS Cloud work instructions for vouchers, settlements and tax reporting.</li>
-                <li>Built a competency matrix for 70+ employees into a Power BI executive dashboard.</li>
+              <p class="where">Ottawa, ON</p>
+              <ul class="points">
+                <li>Authored 50+ financial work instructions for IFS Cloud ERP, covering vouchers, settlements and tax reporting.</li>
+                <li>Configured closing financial vouchers to keep them compliant with internal controls.</li>
+                <li>Built a skills and competency matrix for 70+ employees and integrated it into a Power BI executive dashboard.</li>
               </ul>
             </div></div>
-          </div></li>
-          <li><div class="in">
+          </li>
+          <li>
             <button type="button" aria-expanded="false">
+              <img class="logo" src="assets/logo-hoist.png" alt="">
+              <span><span class="t">Junior Technical Solutions Analyst</span><br><span class="c">HOIST</span></span>
               <span class="d">Jan – Apr 2025</span>
-              <span><span class="t">HOIST</span><span class="c">Junior Technical Solutions Analyst</span></span>
-              <span class="pm">+</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="more"><div>
-              <ul class="pts">
-                <li>Standardized security for 200+ users; shipped 20+ configuration packages to production.</li>
-                <li>Built Python API customizations and a fixed-assets Business Reporter.</li>
+              <p class="where">Ottawa, ON</p>
+              <ul class="points">
+                <li>Standardized the security matrix for 200+ users and deployed 20+ configuration packages across DEV, UAT and production.</li>
+                <li>Engineered Python-based API customizations and designed a custom fixed-assets Business Reporter in IFS Cloud.</li>
               </ul>
             </div></div>
-          </div></li>
-          <li><div class="in">
+          </li>
+          <li>
             <button type="button" aria-expanded="false">
+              <img class="logo" src="assets/logo-uottawa.png" alt="">
+              <span><span class="t">Undergraduate Researcher, AI Trend Forecasting</span><br><span class="c">University of Ottawa</span></span>
               <span class="d">Jan – Apr 2025</span>
-              <span><span class="t">University of Ottawa</span><span class="c">Undergraduate Researcher, AI Trend Forecasting</span></span>
-              <span class="pm">+</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="more"><div>
-              <ul class="pts">
-                <li>Built Python and R forecasting models under Prof. Rafid Mahmood.</li>
+              <p class="where">Ottawa, ON</p>
+              <ul class="points">
+                <li>Developed Python and R predictive models (ARIMA, machine learning, Tidyverse) under Prof. Rafid Mahmood, NVIDIA Senior Research Scientist.</li>
+                <li>Analyzed AI industry trajectories, assessing economic, regulatory and computational constraints.</li>
               </ul>
             </div></div>
-          </div></li>
-          <li><div class="in">
+          </li>
+          <li>
             <button type="button" aria-expanded="false">
+              <img class="logo" src="assets/logo-hoist.png" alt="">
+              <span><span class="t">Associate Business Solutions Analyst (Finance)</span><br><span class="c">HOIST</span></span>
               <span class="d">May – Dec 2024</span>
-              <span><span class="t">HOIST</span><span class="c">Associate Business Solutions Analyst, Finance</span></span>
-              <span class="pm">+</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="more"><div>
-              <ul class="pts">
-                <li>Reconciled multi-company data through an ERP cloud migration.</li>
-                <li>Built an Excel reconciliation template adopted company-wide.</li>
+              <p class="where">Ottawa, ON</p>
+              <ul class="points">
+                <li>Ran 20+ CRUD testing scenarios and built an Excel reconciliation template that was adopted company-wide.</li>
+                <li>Executed multi-company reconciliations during an ERP cloud migration, validating financial data and keeping it audit-compliant.</li>
               </ul>
             </div></div>
-          </div></li>
+          </li>
         </ul>
       </div>
     </section>
@@ -480,61 +590,113 @@
     <!-- ================= Education ================= -->
     <section class="block" id="education">
       <div class="wrap">
-        <h2 class="sec-h rv">Education</h2>
-        <ul class="rows dl">
-          <li class="row rv">
-            <span class="d">2022 – 2026</span>
-            <div>
-              <h3>University of Ottawa <span class="sm">· Telfer School of Management</span></h3>
-              <p>Honours BCom, double degree in Business Technology Management and Finance. VP Finance, Telfer BIPOC Business Society.</p>
-            </div>
-          </li>
-          <li class="row rv">
-            <span class="d">2016 – 2022</span>
-            <div>
-              <h3>Ashbury College</h3>
-              <p>OSSD &amp; IB Certificate. Student Prefect Representative, Varsity Soccer.</p>
-            </div>
-          </li>
-        </ul>
+        <div class="head rv">
+          <div>
+            <p class="label">03 · Education</p>
+            <h2>Where I studied</h2>
+          </div>
+        </div>
+        <div class="edu">
+          <article class="school glass rv">
+            <p class="yr">2022 – 2026</p>
+            <h3>Honours Bachelor of Commerce</h3>
+            <p class="p">University of Ottawa, Telfer School of Management. Double degree in Business Technology Management and Finance.</p>
+            <ul>
+              <li>VP of Finance, Telfer BIPOC Business Society</li>
+              <li>Director of Internal Relations</li>
+              <li>Member, Finance Society and Business Technology Association</li>
+            </ul>
+          </article>
+          <article class="school glass rv">
+            <p class="yr">2016 – 2022</p>
+            <h3>OSSD &amp; IB Certificate</h3>
+            <p class="p">Ashbury College, Ottawa.</p>
+            <ul>
+              <li>Student Prefect Representative</li>
+              <li>Varsity Soccer</li>
+              <li>Advanced Functions, Calculus and Vectors, Computer Studies</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- ================= Skills ================= -->
     <section class="block" id="skills">
       <div class="wrap">
-        <h2 class="sec-h rv">Skills</h2>
-        <ul class="rows sk">
-          <li class="row rv"><span class="mono">Technical</span><div class="items"><span>SQL</span><span>Python</span><span>R</span><span>IFS Cloud ERP</span><span>APIs</span><span>Power BI</span><span>DevOps</span></div></li>
-          <li class="row rv"><span class="mono">Product</span><div class="items"><span>Full-stack apps</span><span>Databases</span><span>UI/UX</span><span>Prompt engineering</span><span>iOS builds</span></div></li>
-          <li class="row rv"><span class="mono">Business</span><div class="items"><span>Financial analysis</span><span>Consulting</span><span>Reconciliation</span><span>Internal controls</span></div></li>
-          <li class="row rv"><span class="mono">Certified</span><div class="items"><span>IFS Cloud</span><span>Python</span><span>Power BI</span><span>Excel</span><span>Financial Statement Analysis</span></div></li>
-          <li class="row rv"><span class="mono">Community</span><div class="items"><span>Care Centre Ottawa food bank</span><span>Preschool teacher, Bethel Pentecostal</span></div></li>
-        </ul>
+        <div class="head rv">
+          <div>
+            <p class="label">04 · Skills</p>
+            <h2>What I work with</h2>
+          </div>
+        </div>
+        <div class="skills">
+          <article class="skill glass rv">
+            <p class="label accent">Technical</p>
+            <div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">R</span><span class="chip">IFS Cloud ERP</span><span class="chip">API development</span><span class="chip">DevOps</span><span class="chip">Agile testing</span><span class="chip">Power BI</span><span class="chip">Microsoft Office</span></div>
+          </article>
+          <article class="skill glass rv">
+            <p class="label accent">Product &amp; development</p>
+            <div class="chips"><span class="chip">Full-stack apps</span><span class="chip">Databases</span><span class="chip">UI/UX design</span><span class="chip">TUI</span><span class="chip">Prompt engineering</span><span class="chip">iOS build pipelines</span></div>
+          </article>
+          <article class="skill glass rv">
+            <p class="label accent">Business &amp; finance</p>
+            <div class="chips"><span class="chip">Financial analysis</span><span class="chip">Consulting</span><span class="chip">Reconciliation</span><span class="chip">Internal controls</span><span class="chip">Process documentation</span></div>
+          </article>
+          <article class="skill glass rv">
+            <p class="label accent">Certifications</p>
+            <div class="chips"><span class="chip">IFS Cloud: Workflow, UX</span><span class="chip">LinkedIn Learning: Python</span><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Financial Statement Analysis</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Community ================= -->
+    <section class="block" id="community">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <p class="label">05 · Community</p>
+            <h2>Outside of work</h2>
+          </div>
+        </div>
+        <div class="community">
+          <article class="mini glass rv">
+            <p class="yr">2022 – Present</p>
+            <h4>Food Bank Volunteer</h4>
+            <p>Care Centre Ottawa.</p>
+          </article>
+          <article class="mini glass rv">
+            <p class="yr">2018 – Present</p>
+            <h4>Preschool Teacher</h4>
+            <p>Bethel Pentecostal Church.</p>
+          </article>
+          <article class="mini glass rv">
+            <p class="yr">Telfer</p>
+            <h4>VP of Finance</h4>
+            <p>Telfer BIPOC Business Society.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- ================= Contact ================= -->
     <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="grid rv">
-          <div>
-            <p class="mono">Contact</p>
-            <h2 style="margin-top:16px">Let's build something<br>worth your <em>attention</em>.</h2>
-            <a class="mail" href="mailto:nathan.amankw@gmail.com">nathan.amankw@gmail.com ↗</a>
-          </div>
-          <div class="links mono">
-            <a class="lnk" href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="lnk" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé ↗</a>
-            <a class="lnk" href="https://polarity-lab.com/" target="_blank" rel="noopener">Polarity Lab ↗</a>
-          </div>
+      <div class="wrap rv">
+        <p class="label accent">06 · Contact</p>
+        <h2>Let's build something that respects people's attention.</h2>
+        <p>Open to roles and conversations in solutions, product, data and business technology. The fastest way to reach me is email.</p>
+        <div class="ctas">
+          <a class="btn primary" href="mailto:nathan.amankw@gmail.com">nathan.amankw@gmail.com <span class="arrow">↗</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+          <a class="btn" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap mono">
+    <div class="wrap">
       <span>© 2026 Nathan Amankwah</span>
       <span>Ottawa, Canada</span>
     </div>
@@ -543,27 +705,23 @@
   <script>
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* Ottawa clock in the nav */
-    (function () {
-      const el = document.getElementById('clock');
-      const fmt = new Intl.DateTimeFormat('en-CA', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Toronto' });
-      const tick = () => { el.textContent = fmt.format(new Date()); };
-      tick(); setInterval(tick, 15000);
-    })();
-
-    /* Highlight the section in view */
-    const navLinks = Array.from(document.querySelectorAll('.nav ul a'));
+    /* Nav: solid background once scrolled, and highlight the section in view */
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['work', 'experience', 'education', 'skills'].forEach((id) => spy.observe(document.getElementById(id)));
+    ['work', 'experience', 'education', 'skills', 'contact'].forEach((id) => spy.observe(document.getElementById(id)));
 
     /* Reveal blocks as they scroll into view */
     const rv = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -6% 0px' });
+    }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.rv').forEach((el) => rv.observe(el));
 
     /* Phone: cycle through the Lockbox screens */
@@ -583,9 +741,35 @@
         imgs.forEach((im, n) => im.classList.toggle('on', n === i));
         Array.from(dots.children).forEach((d, n) => d.classList.toggle('on', n === i));
       }
-      function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => show(i + 1), 3400); }
+      function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => show(i + 1), 3200); }
       document.getElementById('phone').addEventListener('click', () => { show(i + 1); restart(); });
       show(0); restart();
+    })();
+
+    /* Polarity: a grid of weeks that fills in */
+    (function () {
+      const svg = document.getElementById('weeks');
+      const cols = 52, rows = 14, s = 9, g = 3;
+      svg.setAttribute('viewBox', '0 0 ' + (cols * (s + g) - g) + ' ' + (rows * (s + g) - g));
+      let html = '';
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) html += '<rect x="' + c * (s + g) + '" y="' + r * (s + g) + '" width="' + s + '" height="' + s + '" rx="2"/>';
+      svg.innerHTML = html;
+      const cells = Array.from(svg.querySelectorAll('rect'));
+      const filled = Math.round(cells.length * 0.42);
+      // a fixed sprinkle of "aimed" (gold) weeks among the spent (blue) ones
+      const aimed = (k) => ((k * 37) % 11) < 4;
+      let k = 0, started = false;
+      function step() {
+        for (let n = 0; n < 6 && k < filled; n++, k++) cells[k].setAttribute('class', aimed(k) ? 'aimed' : 'spent');
+        if (k < filled) setTimeout(step, 30);
+      }
+      new IntersectionObserver((es, o) => {
+        if (es[0].isIntersecting && !started) {
+          started = true; o.disconnect();
+          if (reduce) { for (; k < filled; k++) cells[k].setAttribute('class', aimed(k) ? 'aimed' : 'spent'); }
+          else step();
+        }
+      }, { threshold: 0.3 }).observe(svg);
     })();
 
     /* Experience: one role open at a time */

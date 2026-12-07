@@ -436,12 +436,14 @@
     #experience .page-body { padding-top: clamp(14px, 2.6vh, 30px); padding-bottom: clamp(14px, 2.4vh, 28px); }
     #experience .head { margin-bottom: clamp(12px, 2vh, 22px); }
     .xp > li:last-child { border-bottom: 0; }
-    /* on full-screen pages the role list stretches to fill the space down to the footer */
+    /* on full-screen pages the role list shares the spare height with a gap above the footer */
     @media (min-width: 961px) and (min-height: 640px) {
-      #experience .page-body { padding-bottom: 0; }
-      #xp { flex: 1; display: flex; flex-direction: column; }
+      #xp { flex: 1; display: flex; flex-direction: column; border-top: 0; }
       #xp > li { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
-      #xp > li:last-child { border-bottom: 0; }
+      #xp > li:first-child { border-top: 1px solid var(--line); }
+      #xp > li:last-child { border-bottom: 1px solid var(--line); }
+      /* spare height is shared: some under the heading, some between rows, some above the footer */
+      #xp::before, #xp::after { content: ""; flex: 5 1 0; max-height: 96px; }
     }
     @media (max-height: 800px) and (min-width: 961px) {
       #experience .head h2 { font-size: 34px; margin-top: 4px; }

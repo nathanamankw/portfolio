@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07090f">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
   <meta name="description" content="Nathan Amankwah. Functional & technical consultant in systems, data and finance. Ottawa.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
   <title>Nathan Amankwah | Portfolio</title>
@@ -23,12 +24,52 @@
       --line: rgba(255,255,255,0.09);
       --panel: rgba(255,255,255,0.035);
       --blue: 110,168,255;
+      --hi: rgba(255,255,255,0.1);
+      --btn-line: rgba(255,255,255,0.18);
+      --btn-bg: rgba(255,255,255,0.05);
+      --btn-bg-h: rgba(255,255,255,0.1);
+      --btn-hi: rgba(255,255,255,0.16);
+      --nav-bg: rgba(7,9,15,0.72);
+      --mark: rgba(255,255,255,0.85);
+      --tick: rgba(255,255,255,0.3);
+      --chip: rgba(255,255,255,0.02);
+      --ok: #8fe6b4;
+      --glow: rgba(110,150,255,0.10);
       --serif: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --pad: clamp(20px, 5vw, 96px);
       --max: 1600px;
     }
+    html[data-theme="light"] {
+      --bg: #f4f6fa;
+      --ink: #0b1020;
+      --sub: rgba(20,28,48,0.68);
+      --faint: rgba(20,28,48,0.48);
+      --line: rgba(12,18,36,0.11);
+      --panel: rgba(255,255,255,0.62);
+      --blue: 37,99,235;
+      --hi: rgba(255,255,255,0.9);
+      --btn-line: rgba(12,18,36,0.14);
+      --btn-bg: rgba(255,255,255,0.6);
+      --btn-bg-h: rgba(255,255,255,0.95);
+      --btn-hi: rgba(255,255,255,0.9);
+      --nav-bg: rgba(244,246,250,0.78);
+      --mark: rgba(11,16,32,0.85);
+      --tick: rgba(12,18,36,0.25);
+      --chip: rgba(255,255,255,0.5);
+      --ok: #12884c;
+      --glow: rgba(90,140,255,0.16);
+      color-scheme: light;
+    }
+    /* the phone stays dark in both modes */
+    html[data-theme="light"] .phone {
+      --ink: #f2f4f9; --sub: rgba(226,232,248,0.64); --faint: rgba(226,232,248,0.42);
+      --line: rgba(255,255,255,0.09); --panel: rgba(255,255,255,0.035); --blue: 110,168,255;
+      color: var(--ink);
+    }
+    html[data-theme="light"] .phone { box-shadow: 0 40px 80px -30px rgba(12,18,36,0.45), inset 0 1px 0 rgba(255,255,255,0.2); }
+    html, body { transition: background-color 0.3s ease, color 0.3s ease; }
 
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
@@ -48,7 +89,7 @@
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(55% 40% at 75% 10%, rgba(110,150,255,0.10), transparent 70%);
+        radial-gradient(55% 40% at 75% 10%, var(--glow), transparent 70%);
     }
     a { color: inherit; }
     img { display: block; max-width: 100%; }
@@ -69,7 +110,7 @@
       border-radius: 22px;
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+      box-shadow: inset 0 1px 0 var(--hi);
     }
 
     /* ---------------- Nav ---------------- */
@@ -81,7 +122,7 @@
       border-bottom: 1px solid transparent;
     }
     .nav.scrolled {
-      background: rgba(7,9,15,0.72);
+      background: var(--nav-bg);
       -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
       border-bottom-color: var(--line);
@@ -91,12 +132,24 @@
     .brand .label { font-size: 10px; line-height: 1.55; letter-spacing: 0.14em; }
     .brand .label b { display: block; color: var(--ink); font-weight: 500; }
     .nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
-    .clock b { color: var(--sub); font-weight: 400; }
+    .theme-btn {
+      width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+      border-radius: 50%; border: 1px solid var(--btn-line); background: var(--btn-bg); color: var(--ink);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 var(--btn-hi); cursor: pointer;
+      transition: background 0.2s ease, transform 0.3s ease;
+    }
+    .theme-btn:hover { background: var(--btn-bg-h); }
+    .theme-btn:active { transform: rotate(-20deg) scale(0.94); }
+    .theme-btn svg { grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.25s ease, transform 0.35s ease; }
+    .theme-btn .i-moon { opacity: 0; transform: rotate(-60deg) scale(0.6); }
+    [data-theme="light"] .theme-btn .i-sun { opacity: 0; transform: rotate(60deg) scale(0.6); }
+    [data-theme="light"] .theme-btn .i-moon { opacity: 1; transform: none; }
     .mono-mark {
       display: grid; place-items: center;
       width: 40px; height: 40px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.85);
+      border: 1.5px solid var(--mark);
       font-family: var(--sans); font-weight: 600; font-size: 14px; letter-spacing: -0.02em;
       text-decoration: none;
     }
@@ -112,17 +165,19 @@
       border-radius: 999px;
       font-size: 14px; font-weight: 500;
       text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--btn-line);
+      background: var(--btn-bg);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+      box-shadow: inset 0 1px 0 var(--btn-hi);
       transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
       cursor: pointer;
     }
-    .btn:hover { background: rgba(255,255,255,0.1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }
+    .btn:hover { background: var(--btn-bg-h); }
     .btn.primary { background: #eef2fb; color: #0a0d15; border-color: transparent; }
     .btn.primary:hover { background: #fff; }
+    [data-theme="light"] .btn.primary { background: #0b1020; color: #f4f6fa; }
+    [data-theme="light"] .btn.primary:hover { background: #1c2440; }
     .btn.small { padding: 8px 15px; font-size: 13px; }
     .arrow { font-family: var(--mono); font-size: 0.95em; }
 
@@ -317,7 +372,7 @@
     }
     .pager a { display: flex; align-items: center; gap: 10px; text-decoration: none; height: 12px; }
     .pager a span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); opacity: 0; transform: translateX(6px); transition: opacity 0.3s ease, transform 0.3s ease; }
-    .pager a i { width: 10px; height: 1px; background: rgba(255,255,255,0.3); transition: width 0.3s ease, background 0.3s ease; }
+    .pager a i { width: 10px; height: 1px; background: var(--tick); transition: width 0.3s ease, background 0.3s ease; }
     .pager a:hover span { opacity: 1; transform: none; }
     .pager a.on span { color: var(--ink); }
     .pager a.on i { width: 26px; background: rgba(var(--blue), 1); }
@@ -358,7 +413,7 @@
     .ship-stats .links a:hover { border-color: var(--ink); }
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .chip { font-family: var(--mono); font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); background: rgba(255,255,255,0.02); }
+    .chip { font-family: var(--mono); font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); background: var(--chip); }
 
     /* About */
     .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
@@ -366,7 +421,7 @@
     .about-p + .about-p { margin-top: 16px; }
     .file { padding: clamp(22px, 2.4vw, 32px); }
     .file-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-    .status { display: inline-flex; align-items: center; gap: 10px; color: #8fe6b4; }
+    .status { display: inline-flex; align-items: center; gap: 10px; color: var(--ok); }
     .status .dot-live { margin-top: 0; width: 6px; height: 6px; }
     .file dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
     .file dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -441,7 +496,7 @@
       .ship-stats .links { grid-column: 1 / -1; justify-content: flex-start; }
     }
     @media (max-width: 720px) {
-      .brand .label, .clock { display: none; }
+      .brand .label { display: none; }
       .minor { grid-template-columns: 1fr; }
       .rows li { grid-template-columns: 1fr; gap: 4px; }
       .uni { grid-template-columns: 44px minmax(0, 1fr); }
@@ -479,8 +534,10 @@
         <li><a href="#about">About</a></li>
       </ul>
       <div class="nav-right">
-        <span class="label clock">OTT <b id="clock">--:--</b></span>
-        <a class="btn small" href="#contact">Let's talk <span class="arrow">↗</span></a>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -864,9 +921,26 @@
     const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+    /* Light / dark toggle */
+    (function () {
+      const btn = document.getElementById('themeBtn'), root = document.documentElement;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const sync = () => {
+        const light = root.dataset.theme === 'light';
+        btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+        meta.setAttribute('content', light ? '#f4f6fa' : '#07090f');
+      };
+      btn.addEventListener('click', () => {
+        if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
+        try { localStorage.setItem('theme', root.dataset.theme || 'dark'); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+
     /* Ottawa clock */
     (function () {
-      const els = document.querySelectorAll('#clock, .ott-time');
+      const els = document.querySelectorAll('.ott-time');
       const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'America/Toronto' });
       const dfmt = new Intl.DateTimeFormat('en-CA', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Toronto' });
       const dates = document.querySelectorAll('.ott-date');
@@ -875,7 +949,7 @@
         const now = new Date(), parts = fmt.formatToParts(now), d = dfmt.format(now);
         const hm = parts.filter((x) => x.type === 'hour' || x.type === 'minute' || x.type === 'literal' && x.value === ':').map((x) => x.value).join('');
         const ap = (parts.find((x) => x.type === 'dayPeriod') || {}).value || '';
-        els.forEach((e) => { e.textContent = e.id === 'clock' ? hm + ' ' + ap : hm; });
+        els.forEach((e) => { e.textContent = hm; });
         hms.forEach((e) => { e.textContent = hm; });
         aps.forEach((e) => { e.textContent = ap; });
         dates.forEach((e) => { e.textContent = d; });

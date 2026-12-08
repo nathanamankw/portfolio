@@ -545,19 +545,56 @@
     .chip { font-family: var(--mono); font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); background: var(--chip); }
 
     /* About */
-    .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
+    /* About & Contact: intro and contact on the left, interactive hobbies on the right */
+    #about .page-body { justify-content: center; padding-top: clamp(14px, 2.6vh, 30px); padding-bottom: clamp(14px, 2.4vh, 28px); }
+    #about .head { margin-bottom: clamp(18px, 3.4vh, 36px); }
+    .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: center; }
     .about-p { max-width: 34rem; color: var(--sub); font-size: clamp(15.5px, 1.2vw, 17.5px); line-height: 1.7; }
-    .about-p + .about-p { margin-top: 16px; }
-    .file { padding: clamp(22px, 2.4vw, 32px); }
-    .file-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-    .status { display: inline-flex; align-items: center; gap: 10px; color: var(--ok); }
-    .status .dot-live { margin-top: 0; width: 6px; height: 6px; }
-    .file dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-    .file dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
-    .file dt { font-size: 10.5px; }
-    .file dd { font-size: 14.5px; color: var(--ink); }
-    .file dd a { text-decoration: none; border-bottom: 1px solid var(--line); }
-    .file dd a:hover { border-color: var(--ink); }
+    .reach { margin-top: clamp(26px, 5vh, 52px); }
+    .reach h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 44px); line-height: 1.05; }
+    .reach-mail {
+      margin-top: clamp(14px, 2.4vh, 22px); display: inline-flex; align-items: center; gap: 28px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line); text-decoration: none;
+      font-size: clamp(18px, 1.7vw, 24px); transition: border-color 0.25s ease;
+    }
+    .reach-mail .arrow { color: rgba(var(--blue), 1); transition: transform 0.25s ease; }
+    .reach-mail:hover { border-color: rgba(var(--blue), 0.7); }
+    .reach-mail:hover .arrow { transform: translate(3px, -3px); }
+    .reach-status { margin-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 10.5px; }
+    .reach-status .dot-live { margin-top: 0; width: 6px; height: 6px; }
+    .reach-links { margin-top: 12px; display: flex; gap: 24px; font-size: 14px; }
+    .reach-links a { text-decoration: none; color: var(--sub); border-bottom: 1px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }
+    .reach-links a:hover { color: var(--ink); border-color: var(--line); }
+    .hob-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; }
+    .hob-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hob-filter button {
+      font: inherit; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--faint); cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .hob-filter button:hover { color: var(--ink); }
+    .hob-filter button.on { color: rgba(var(--blue), 1); border-color: rgba(var(--blue), 0.5); background: rgba(var(--blue), 0.1); }
+    .hob-list { list-style: none; border-top: 1px solid var(--line); }
+    .hob-list li {
+      position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; column-gap: 14px;
+      padding: clamp(11px, 1.8vh, 16px) 12px; border-bottom: 1px solid var(--line); cursor: default; outline: none;
+      transition: background 0.3s ease, opacity 0.35s ease;
+    }
+    .hob-list li::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(var(--blue), 1);
+      transform: scaleY(0); transform-origin: center; transition: transform 0.3s ease;
+    }
+    .hob-list .n { font-family: var(--mono); font-size: 11px; color: var(--faint); transition: color 0.3s ease; }
+    .hob-list .h { font-size: clamp(16px, 1.4vw, 19px); transition: transform 0.35s cubic-bezier(.2,.7,.2,1); }
+    .hob-list .d { grid-column: 2; font-size: 12.5px; color: var(--sub); max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease, transform 0.35s cubic-bezier(.2,.7,.2,1); }
+    .hob-list .d:empty { display: none; }
+    .hob-list .k { grid-column: 3; grid-row: 1; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); transition: color 0.3s ease; }
+    .hob-list li:hover, .hob-list li:focus-visible { background: linear-gradient(90deg, rgba(var(--blue), 0.1), transparent 75%); }
+    .hob-list li:hover::before, .hob-list li:focus-visible::before { transform: scaleY(1); }
+    .hob-list li:hover .h, .hob-list li:focus-visible .h, .hob-list li:hover .d, .hob-list li:focus-visible .d { transform: translateX(8px); }
+    .hob-list li:hover .d, .hob-list li:focus-visible .d { max-height: 24px; opacity: 1; }
+    .hob-list li:hover .n, .hob-list li:hover .k, .hob-list li:focus-visible .n, .hob-list li:focus-visible .k { color: rgba(var(--blue), 1); }
+    .hob-list li.dim { opacity: 0.22; }
 
     /* Studio, research, systems: three cards */
     /* Experience */
@@ -635,10 +672,6 @@
     .sk-rows ul li::before, .edu-courses li::before { content: "·"; position: absolute; left: -15px; color: var(--faint); }
 
     /* Contact */
-    .contact { text-align: center; align-items: center; }
-    .contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4.2vw, 56px); line-height: 1.08; max-width: 16ch; margin: 18px auto 0; }
-    .contact p { margin: 20px auto 0; max-width: 32rem; color: var(--sub); }
-    .contact .ctas { margin-top: 34px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 28px; font-size: 13px; color: var(--faint); }
 
     /* reveal on scroll */
@@ -669,7 +702,6 @@
       .edu-courses { margin-top: 0; }
       .sk-rows > li { grid-template-columns: 1fr; gap: 6px; }
       .xp .pt { display: none; }
-      .file dl > div { grid-template-columns: 1fr; gap: 2px; }
       .xp button { grid-template-columns: 38px minmax(0, 1fr) 20px; gap: 14px; }
       .xp .logo { width: 38px; height: 38px; }
       .xp .pt { margin-left: 10px; vertical-align: 1px; font-size: 9px; padding: 1px 7px; }
@@ -932,7 +964,7 @@
         </ul>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>01 · Experience</span><span>02 / 06</span></div>
+        <div class="page-foot label"><span>01 · Experience</span><span>02 / 05</span></div>
       </div>
     </section>
 
@@ -999,7 +1031,7 @@
         </div>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>02 · Work</span><span>03 / 06</span></div>
+        <div class="page-foot label"><span>02 · Work</span><span>03 / 05</span></div>
       </div>
     </section>
 
@@ -1035,7 +1067,7 @@
         </div>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>03 · Education &amp; Skills</span><span>04 / 06</span></div>
+        <div class="page-foot label"><span>03 · Education &amp; Skills</span><span>04 / 05</span></div>
       </div>
     </section>
 
@@ -1044,50 +1076,49 @@
       <div class="wrap page-body">
         <div class="head rv">
           <div>
-            <p class="label">05 · About</p>
+            <p class="label">05 · About &amp; Contact</p>
             <h2>A bit about me</h2>
           </div>
         </div>
         <div class="about">
-          <div class="rv">
+          <div class="about-l rv">
             <p class="about-p">I'm Nathan, based in Ottawa. I studied Business Technology Management and Finance at the University of Ottawa, and I like working where systems, data and finance meet.</p>
-            <p class="about-p">Outside work, I've taught preschool at my church since 2018 and volunteer at the Care Centre Ottawa food bank.</p>
+            <div class="reach">
+              <h3>Contact</h3>
+              <a class="reach-mail" href="mailto:nathan.amankw@gmail.com"><span>nathan.amankw@gmail.com</span><span class="arrow">↗</span></a>
+              <p class="label reach-status"><span class="dot-live" aria-hidden="true"></span>Ottawa, Canada · Open to work</p>
+              <div class="reach-links">
+                <a href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+              </div>
+            </div>
           </div>
 
-          <aside class="file glass rv" aria-label="Quick facts">
-            <div class="file-top">
-              <span class="label">Personal file</span>
-              <span class="label status"><span class="dot-live" aria-hidden="true"></span>Open to work</span>
+          <div class="hob rv">
+            <div class="hob-top">
+              <span class="label">Outside work</span>
+              <div class="hob-filter" id="hobFilter">
+                <button type="button" data-f="all" class="on">All</button>
+                <button type="button" data-f="community">Community</button>
+                <button type="button" data-f="sport">Sport</button>
+                <button type="button" data-f="outdoors">Outdoors</button>
+                <button type="button" data-f="offscreen">Off-screen</button>
+              </div>
             </div>
-            <dl>
-              <div><dt class="label">Based in</dt><dd>Ottawa, Canada</dd></div>
-              <div><dt class="label">Now</dt><dd>Polarity Lab</dd></div>
-              <div><dt class="label">Studied</dt><dd>BTM &amp; Finance, uOttawa</dd></div>
-              <div><dt class="label">Outside work</dt><dd>Preschool teacher · Food bank</dd></div>
-              <div><dt class="label">Reach me</dt><dd><a href="mailto:nathan.amankw@gmail.com">nathan.amankw@gmail.com</a></dd></div>
-            </dl>
-          </aside>
+            <ol class="hob-list" id="hobList">
+              <li data-k="community" tabindex="0"><span class="n">01</span><span class="h">Preschool Volunteer</span><span class="d">Teaching at my church since 2018</span><span class="k">Community</span></li>
+              <li data-k="community" tabindex="0"><span class="n">02</span><span class="h">Care Centre Ottawa Volunteer</span><span class="d">Food bank</span><span class="k">Community</span></li>
+              <li data-k="sport" tabindex="0"><span class="n">03</span><span class="h">Soccer</span><span class="d"></span><span class="k">Team sport</span></li>
+              <li data-k="sport" tabindex="0"><span class="n">04</span><span class="h">Basketball</span><span class="d"></span><span class="k">Team sport</span></li>
+              <li data-k="outdoors" tabindex="0"><span class="n">05</span><span class="h">Snowboarding</span><span class="d"></span><span class="k">Outdoors</span></li>
+              <li data-k="outdoors" tabindex="0"><span class="n">06</span><span class="h">Running &amp; Biking</span><span class="d"></span><span class="k">Outdoors</span></li>
+              <li data-k="offscreen" tabindex="0"><span class="n">07</span><span class="h">Reading</span><span class="d"></span><span class="k">Off-screen</span></li>
+            </ol>
+          </div>
         </div>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>05 · About</span><span>05 / 06</span></div>
-      </div>
-    </section>
-
-    <!-- ================= Contact ================= -->
-    <section class="page" id="contact" data-page="Contact" data-nav="">
-      <div class="wrap page-body contact rv">
-        <p class="label accent">06 · Contact</p>
-        <h2>Let's build something that respects people's attention.</h2>
-        <p>Open to roles in business systems, ERP consulting, data and finance technology.</p>
-        <div class="ctas">
-          <a class="btn primary" href="mailto:nathan.amankw@gmail.com">nathan.amankw@gmail.com <span class="arrow">↗</span></a>
-          <a class="btn" href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
-          <a class="btn" href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
-        </div>
-      </div>
-      <div class="wrap">
-        <div class="page-foot label"><span>© 2026 Nathan Amankwah · Ottawa, Canada</span><span>06 / 06</span></div>
+        <div class="page-foot label"><span>© 2026 Nathan Amankwah · Ottawa, Canada</span><span>05 / 05</span></div>
       </div>
     </section>
   </main>
@@ -1153,6 +1184,16 @@
       demo.addEventListener('mouseenter', () => clearInterval(timer));
       demo.addEventListener('mouseleave', restart);
       go(0); restart();
+    })();
+
+    /* About: filter the hobbies list */
+    (function () {
+      const btns = Array.from(document.querySelectorAll('#hobFilter button'));
+      const items = Array.from(document.querySelectorAll('#hobList li'));
+      btns.forEach((b) => b.addEventListener('click', () => {
+        btns.forEach((x) => x.classList.toggle('on', x === b));
+        items.forEach((li) => li.classList.toggle('dim', b.dataset.f !== 'all' && li.dataset.k !== b.dataset.f));
+      }));
     })();
 
     /* Light / dark toggle */

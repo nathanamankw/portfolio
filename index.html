@@ -613,6 +613,7 @@
     .edu { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: clamp(18px, 2.4vw, 34px); align-items: start; padding: clamp(18px, 3vh, 30px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .cap { width: 54px; height: 54px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: rgba(var(--blue), 1); background: var(--panel); }
     .cap svg { width: 24px; height: 24px; }
+    .edu-logo { width: 54px; height: 54px; border-radius: 14px; background: #fff; padding: 6px; object-fit: contain; }
     .edu-main .label { font-size: 10.5px; display: flex; gap: 14px; }
     .edu .yr { color: rgba(var(--blue), 1); }
     .edu h3 { margin-top: 8px; font-size: clamp(19px, 1.6vw, 23px); font-weight: 500; letter-spacing: -0.01em; }
@@ -662,7 +663,7 @@
       .eq { grid-template-columns: 1fr; gap: 6px; }
       .eq-op { justify-self: center; line-height: 1; }
       .minor { grid-template-columns: 1fr; }
-      .cap { width: 44px; height: 44px; }
+      .cap, .edu-logo { width: 44px; height: 44px; }
       .edu { grid-template-columns: 44px minmax(0, 1fr); }
       .majors { grid-column: 2; text-align: left; }
       .edu-courses { margin-top: 0; }
@@ -1012,7 +1013,7 @@
           </div>
         </div>
         <div class="edu rv">
-          <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+          <img class="edu-logo" src="assets/logo-uottawa.png" alt="University of Ottawa">
           <div class="edu-main">
             <p class="label"><span class="yr">2022 – 2026</span>Ottawa, Canada</p>
             <h3>University of Ottawa</h3>

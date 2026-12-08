@@ -548,14 +548,55 @@
     /* About & Contact: intro and contact on the left, interactive hobbies on the right */
     #about .page-body { justify-content: center; padding-top: clamp(14px, 2.6vh, 30px); padding-bottom: clamp(14px, 2.4vh, 28px); }
     #about .head { margin-bottom: clamp(18px, 3.4vh, 36px); }
-    .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: center; }
-    .about-p { max-width: 34rem; color: var(--sub); font-size: clamp(15.5px, 1.2vw, 17.5px); line-height: 1.7; }
-    .reach { margin-top: clamp(26px, 5vh, 52px); }
+    .about { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr); gap: clamp(32px, 5vw, 96px); align-items: center; }
+    /* activity tiles */
+    .hob-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: clamp(12px, 2vh, 18px); }
+    .hob-filter button {
+      font: inherit; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--faint); cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .hob-filter button:hover { color: var(--ink); }
+    .hob-filter button.on { color: rgba(var(--blue), 1); border-color: rgba(var(--blue), 0.5); background: rgba(var(--blue), 0.1); }
+    .act-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 14px); }
+    .act-grid li {
+      position: relative; display: flex; align-items: center; gap: 14px; outline: none; cursor: default;
+      padding: clamp(14px, 2.2vh, 20px) clamp(14px, 1.3vw, 18px); border-radius: 16px;
+      border: 1px solid var(--line); background: var(--panel);
+      transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease, opacity 0.35s ease, box-shadow 0.3s ease;
+    }
+    .act-ic {
+      flex: none; width: clamp(44px, 6vh, 56px); height: clamp(44px, 6vh, 56px); display: grid; place-items: center; border-radius: 14px;
+      color: rgba(var(--blue), 1); background: rgba(var(--blue), 0.1); border: 1px solid rgba(var(--blue), 0.22);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .act-ic svg { width: 54%; height: 54%; }
+    .act-t { min-width: 0; display: flex; flex-direction: column; }
+    .act-t b { font-weight: 500; font-size: clamp(14px, 1.15vw, 16px); line-height: 1.25; }
+    .act-k { margin-top: 3px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+    .act-d { font-size: 12px; color: var(--sub); max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease; }
+    .act-grid li:hover, .act-grid li:focus-visible { transform: translateY(-3px); border-color: rgba(var(--blue), 0.45); background: rgba(var(--blue), 0.07); box-shadow: 0 22px 44px -28px rgba(var(--blue), 0.7); }
+    .act-grid li:hover .act-ic, .act-grid li:focus-visible .act-ic { background: rgba(var(--blue), 1); color: #fff; }
+    .act-grid li:hover .act-d, .act-grid li:focus-visible .act-d { max-height: 34px; opacity: 1; margin-top: 3px; }
+    .act-grid li.dim { opacity: 0.2; transform: scale(0.97); }
+    .act-grid li:hover svg, .act-grid li:focus-visible svg { animation: 0.9s ease-in-out both var(--anim, act-bob); }
+    .act-grid li[data-a="spin"] { --anim: act-spin; }
+    .act-grid li[data-a="bounce"] { --anim: act-bounce; }
+    .act-grid li[data-a="beat"] { --anim: act-beat; }
+    .act-grid li[data-a="tilt"] { --anim: act-tilt; }
+    .act-grid li[data-a="roll"] { --anim: act-roll; }
+    @keyframes act-bob { 0%, 100% { transform: none; } 30% { transform: translateY(-4px) rotate(-8deg); } 60% { transform: translateY(0) rotate(6deg); } }
+    @keyframes act-spin { to { transform: rotate(360deg); } }
+    @keyframes act-bounce { 0%, 100% { transform: none; } 25% { transform: translateY(-6px); } 50% { transform: translateY(0) scaleY(0.88); } 70% { transform: translateY(-3px); } }
+    @keyframes act-beat { 0%, 100% { transform: none; } 20% { transform: scale(1.18); } 40% { transform: scale(0.95); } 60% { transform: scale(1.1); } }
+    @keyframes act-tilt { 0%, 100% { transform: none; } 30% { transform: rotate(-14deg); } 65% { transform: rotate(10deg); } }
+    @keyframes act-roll { 0% { transform: none; } 50% { transform: translateX(4px); } 100% { transform: none; } }
+    /* contact */
     .reach h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 44px); line-height: 1.05; }
     .reach-mail {
-      margin-top: clamp(14px, 2.4vh, 22px); display: inline-flex; align-items: center; gap: 28px;
+      margin-top: clamp(14px, 2.4vh, 22px); display: inline-flex; align-items: center; gap: 22px; max-width: 100%;
       padding-bottom: 12px; border-bottom: 1px solid var(--line); text-decoration: none;
-      font-size: clamp(18px, 1.7vw, 24px); transition: border-color 0.25s ease;
+      font-size: clamp(16px, 1.45vw, 21px); transition: border-color 0.25s ease;
     }
     .reach-mail .arrow { color: rgba(var(--blue), 1); transition: transform 0.25s ease; }
     .reach-mail:hover { border-color: rgba(var(--blue), 0.7); }
@@ -565,36 +606,6 @@
     .reach-links { margin-top: 12px; display: flex; gap: 24px; font-size: 14px; }
     .reach-links a { text-decoration: none; color: var(--sub); border-bottom: 1px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }
     .reach-links a:hover { color: var(--ink); border-color: var(--line); }
-    .hob-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; }
-    .hob-filter { display: flex; flex-wrap: wrap; gap: 6px; }
-    .hob-filter button {
-      font: inherit; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--faint); cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-    .hob-filter button:hover { color: var(--ink); }
-    .hob-filter button.on { color: rgba(var(--blue), 1); border-color: rgba(var(--blue), 0.5); background: rgba(var(--blue), 0.1); }
-    .hob-list { list-style: none; border-top: 1px solid var(--line); }
-    .hob-list li {
-      position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; column-gap: 14px;
-      padding: clamp(11px, 1.8vh, 16px) 12px; border-bottom: 1px solid var(--line); cursor: default; outline: none;
-      transition: background 0.3s ease, opacity 0.35s ease;
-    }
-    .hob-list li::before {
-      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(var(--blue), 1);
-      transform: scaleY(0); transform-origin: center; transition: transform 0.3s ease;
-    }
-    .hob-list .n { font-family: var(--mono); font-size: 11px; color: var(--faint); transition: color 0.3s ease; }
-    .hob-list .h { font-size: clamp(16px, 1.4vw, 19px); transition: transform 0.35s cubic-bezier(.2,.7,.2,1); }
-    .hob-list .d { grid-column: 2; font-size: 12.5px; color: var(--sub); max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.35s ease, opacity 0.3s ease, transform 0.35s cubic-bezier(.2,.7,.2,1); }
-    .hob-list .d:empty { display: none; }
-    .hob-list .k { grid-column: 3; grid-row: 1; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); transition: color 0.3s ease; }
-    .hob-list li:hover, .hob-list li:focus-visible { background: linear-gradient(90deg, rgba(var(--blue), 0.1), transparent 75%); }
-    .hob-list li:hover::before, .hob-list li:focus-visible::before { transform: scaleY(1); }
-    .hob-list li:hover .h, .hob-list li:focus-visible .h, .hob-list li:hover .d, .hob-list li:focus-visible .d { transform: translateX(8px); }
-    .hob-list li:hover .d, .hob-list li:focus-visible .d { max-height: 24px; opacity: 1; }
-    .hob-list li:hover .n, .hob-list li:hover .k, .hob-list li:focus-visible .n, .hob-list li:focus-visible .k { color: rgba(var(--blue), 1); }
-    .hob-list li.dim { opacity: 0.22; }
 
     /* Studio, research, systems: three cards */
     /* Experience */
@@ -686,6 +697,7 @@
       .device { margin-top: 10px; }
       .phone { transform: none; }
       .about { grid-template-columns: 1fr; }
+      .act-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lbx { grid-template-columns: 1fr; }
       .lbx-demo { margin-top: 12px; }
       .ship-stats { grid-template-columns: repeat(3, auto); }
@@ -1077,43 +1089,66 @@
         <div class="head rv">
           <div>
             <p class="label">05 · About &amp; Contact</p>
-            <h2>A bit about me</h2>
+            <h2>Activities Outside of Work</h2>
           </div>
         </div>
         <div class="about">
-          <div class="about-l rv">
-            <p class="about-p">I'm Nathan, based in Ottawa. I studied Business Technology Management and Finance at the University of Ottawa, and I like working where systems, data and finance meet.</p>
-            <div class="reach">
-              <h3>Contact</h3>
-              <a class="reach-mail" href="mailto:nathan.amankw@gmail.com"><span>nathan.amankw@gmail.com</span><span class="arrow">↗</span></a>
-              <p class="label reach-status"><span class="dot-live" aria-hidden="true"></span>Ottawa, Canada · Open to work</p>
-              <div class="reach-links">
-                <a href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé ↗</a>
-              </div>
+          <div class="acts-wrap rv">
+            <div class="hob-filter" id="hobFilter">
+              <button type="button" data-f="all" class="on">All</button>
+              <button type="button" data-f="community">Community</button>
+              <button type="button" data-f="sport">Sport</button>
+              <button type="button" data-f="outdoors">Outdoors</button>
+              <button type="button" data-f="offscreen">Off-screen</button>
             </div>
+            <ul class="act-grid" id="hobList">
+              <li data-k="community" data-a="bob" tabindex="0">
+                <span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-1.6 1.1-2.6 2.6-2.6"/><circle cx="9.5" cy="12.5" r=".7" fill="currentColor" stroke="none"/><circle cx="14.5" cy="12.5" r=".7" fill="currentColor" stroke="none"/><path d="M10 15.8c1.2.9 2.8.9 4 0"/></svg></span>
+                <span class="act-t"><b>Preschool Volunteer</b><span class="act-k">Community</span><span class="act-d">Teaching at my church since 2018</span></span>
+              </li>
+              <li data-k="community" data-a="beat" tabindex="0">
+                <span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M9 11.5h6M12 8.5v6"/></svg></span>
+                <span class="act-t"><b>Care Centre Ottawa Volunteer</b><span class="act-k">Community</span><span class="act-d">Food bank</span></span>
+              </li>
+              <li data-k="sport" data-a="spin" tabindex="0">
+                <span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 8.2V3.2M15.3 10.6l4.6-1.5M14 14.5l2.8 3.9M10 14.5l-2.8 3.9M8.7 10.6L4.1 9.1"/></svg></span>
+                <span class="act-t"><b>Soccer</b><span class="act-k">Sport</span></span>
+              </li>
+              <li data-k="sport" data-a="bounce" tabindex="0">
+                <span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/><path d="M5.7 5.7c3.2 3.2 3.2 9.4 0 12.6M18.3 5.7c-3.2 3.2-3.2 9.4 0 12.6"/></svg></span>
+                <span class="act-t"><b>Basketball</b><span class="act-k">Sport</span></span>
+              </li>
+              <li data-k="sport" data-a="bob" tabindex="0">
+                <span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M8 4v3.2M16 4v3.2"/><circle cx="12" cy="10" r="1.9"/><path d="M8 7.2l4 4.8 4-4.8M12 12v4.5M12 16.5l-2.8 4M12 16.5l2.8 4"/></svg></span>
+                <span class="act-t"><b>Calisthenics</b><span class="act-k">Sport</span></span>
+              </li>
+              <li data-k="outdoors" data-a="tilt" tabindex="0">
+                <span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5l6.5-10 3.8 5.4 2.7-3.6 6 8.2z"/><path d="M9 9.5l1.8 2.6 1.4-1.4"/><path d="M4 21.5h16" /></svg></span>
+                <span class="act-t"><b>Snowboarding</b><span class="act-k">Outdoors</span></span>
+              </li>
+              <li data-k="outdoors" data-a="roll" tabindex="0">
+                <span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3.6"/><circle cx="18" cy="16" r="3.6"/><path d="M6 16l3.8-7h5.4L18 16M9.8 9l2.4 7H6M13.5 6h3"/></svg></span>
+                <span class="act-t"><b>Running &amp; Biking</b><span class="act-k">Outdoors</span></span>
+              </li>
+              <li data-k="offscreen" data-a="tilt" tabindex="0">
+                <span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13.5a3.8 3.8 0 0 1-.4-7.6 5.2 5.2 0 0 1 10.8 0 3.8 3.8 0 0 1-.4 7.6z"/><path d="M7 13.5v5.5h10v-5.5M7 16.3h10"/></svg></span>
+                <span class="act-t"><b>Cooking</b><span class="act-k">Off-screen</span></span>
+              </li>
+              <li data-k="offscreen" data-a="bob" tabindex="0">
+                <span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.6C5.6 4 9 4 12 6.1c3-2.1 6.4-2.1 9-.5V19c-2.6-1.6-6-1.6-9 .5-3-2.1-6.4-2.1-9-.5z"/><path d="M12 6.1v13.4"/></svg></span>
+                <span class="act-t"><b>Reading</b><span class="act-k">Off-screen</span></span>
+              </li>
+            </ul>
           </div>
 
-          <div class="hob rv">
-            <div class="hob-top">
-              <span class="label">Outside work</span>
-              <div class="hob-filter" id="hobFilter">
-                <button type="button" data-f="all" class="on">All</button>
-                <button type="button" data-f="community">Community</button>
-                <button type="button" data-f="sport">Sport</button>
-                <button type="button" data-f="outdoors">Outdoors</button>
-                <button type="button" data-f="offscreen">Off-screen</button>
-              </div>
+          <div class="reach rv">
+            <h3>Contact</h3>
+            <a class="reach-mail" href="mailto:nathan.amankw@gmail.com"><span>nathan.amankw@gmail.com</span><span class="arrow">↗</span></a>
+            <p class="label reach-status"><span class="dot-live" aria-hidden="true"></span>Ottawa, Canada · Open to work</p>
+            <div class="reach-links">
+              <a href="https://www.linkedin.com/in/nathan-amankwah/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="assets/Nathan_Amankwah_Professional_Resume_2026.pdf" target="_blank" rel="noopener">Résumé ↗</a>
             </div>
-            <ol class="hob-list" id="hobList">
-              <li data-k="community" tabindex="0"><span class="n">01</span><span class="h">Preschool Volunteer</span><span class="d">Teaching at my church since 2018</span><span class="k">Community</span></li>
-              <li data-k="community" tabindex="0"><span class="n">02</span><span class="h">Care Centre Ottawa Volunteer</span><span class="d">Food bank</span><span class="k">Community</span></li>
-              <li data-k="sport" tabindex="0"><span class="n">03</span><span class="h">Soccer</span><span class="d"></span><span class="k">Team sport</span></li>
-              <li data-k="sport" tabindex="0"><span class="n">04</span><span class="h">Basketball</span><span class="d"></span><span class="k">Team sport</span></li>
-              <li data-k="outdoors" tabindex="0"><span class="n">05</span><span class="h">Snowboarding</span><span class="d"></span><span class="k">Outdoors</span></li>
-              <li data-k="outdoors" tabindex="0"><span class="n">06</span><span class="h">Running &amp; Biking</span><span class="d"></span><span class="k">Outdoors</span></li>
-              <li data-k="offscreen" tabindex="0"><span class="n">07</span><span class="h">Reading</span><span class="d"></span><span class="k">Off-screen</span></li>
-            </ol>
           </div>
         </div>
       </div>

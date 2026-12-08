@@ -436,7 +436,6 @@
     .pager a.on span { color: var(--ink); }
     .pager a.on i { width: 26px; background: rgba(var(--blue), 1); }
     .head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(22px, 3.4vh, 36px); }
-    .head.sub { margin-top: clamp(22px, 3.4vh, 36px); }
     .head h2 {
       font-family: var(--serif); font-weight: 400;
       font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08;
@@ -607,13 +606,12 @@
     .xp ul.points li::before { content: "▸"; position: absolute; left: 0; color: rgba(var(--blue), 0.9); font-size: 12px; top: 3px; }
     .xp .where { padding: 0 4px 10px calc(44px + 22px); font-size: 13px; color: var(--faint); }
 
-    /* Skills: label left, items right, hairline rows */
-    .rows { list-style: none; border-top: 1px solid var(--line); }
-    .rows li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: center; justify-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); }
-    .rows .items { font-family: var(--mono); font-size: 12.5px; color: var(--sub); word-spacing: 2px; }
 
-    /* Education: one university row, courses grouped by thread */
-    .uni { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    /* Education & Skills: degree banner + three thread cards */
+    #education .page-body { padding-top: clamp(14px, 2.6vh, 30px); padding-bottom: clamp(14px, 2.4vh, 28px); }
+    #education .page-body { justify-content: center; }
+    #education .head { margin-bottom: clamp(14px, 2.8vh, 30px); }
+    .uni { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: clamp(14px, 2vh, 20px) clamp(18px, 2vw, 26px); border-radius: 18px; }
     .cap { width: 50px; height: 50px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: rgba(var(--blue), 1); background: var(--panel); }
     .cap svg { width: 24px; height: 24px; }
     .uni .yr { color: rgba(var(--blue), 1); }
@@ -622,9 +620,42 @@
     .big { text-align: right; }
     .big b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; }
     .big .label { font-size: 10.5px; }
-    .courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 12px 0 14px 74px; border-bottom: 1px solid var(--line); }
-    .courses .pt { margin-bottom: 8px; }
-    .courses p { font-size: 13.5px; line-height: 1.4; color: var(--sub); }
+    .threads { margin-top: clamp(14px, 2.8vh, 26px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+    .thread {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; border-radius: 18px;
+      padding: clamp(16px, 2.8vh, 28px) clamp(16px, 1.8vw, 26px);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .thread::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--blue), 0.8), transparent); opacity: 0.6; transition: opacity 0.3s ease; }
+    .thread:hover { transform: translateY(-3px); border-color: rgba(var(--blue), 0.35); box-shadow: 0 24px 50px -30px rgba(var(--blue), 0.5); }
+    .thread:hover::before { opacity: 1; }
+    .thread .pt { align-self: flex-start; }
+    .thread .label { margin-top: clamp(12px, 2.2vh, 20px); font-size: 10px; }
+    .cl { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: clamp(3px, 0.6vh, 6px); }
+    .cl li { font-size: clamp(13px, 1.6vh, 14.5px); line-height: 1.4; color: var(--ink); opacity: 0.86; }
+    .sk { list-style: none; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .sk li { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); background: var(--chip); transition: color 0.2s ease, border-color 0.2s ease; }
+    .thread:hover .sk li { border-color: rgba(var(--blue), 0.3); }
+    .sk li:hover { color: var(--ink); }
+    .thread .sk { margin-top: 8px; }
+    .thread > .label:nth-of-type(2) { margin-top: auto; padding-top: clamp(12px, 1.8vh, 16px); }
+    .cert { margin-top: clamp(14px, 2.8vh, 26px); display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .cert .sk { margin-top: 0; }
+    .cert .sk li { border-color: rgba(var(--blue), 0.3); color: var(--ink); }
+    @media (max-height: 820px) and (min-width: 961px) {
+      #education .head h2 { font-size: 34px; margin-top: 4px; }
+      #education .uni { padding: 10px 18px; }
+      #education .cap { width: 42px; height: 42px; }
+      #education .uni h3 { font-size: 16px; }
+      #education .uni .deg { font-size: 13px; }
+      #education .big b { font-size: 26px; }
+      #education .thread { padding: 12px 16px; }
+      #education .thread .label { margin-top: 8px; }
+      #education .thread > .label:nth-of-type(2) { margin-top: auto; padding-top: 8px; }
+      #education .cl li { font-size: 12.5px; }
+      #education .sk li { font-size: 10px; padding: 2px 8px; }
+      #education .sk { gap: 5px; margin-top: 6px; }
+    }
 
     /* Contact */
     .contact { text-align: center; align-items: center; }
@@ -655,11 +686,10 @@
       .eq { grid-template-columns: 1fr; gap: 6px; }
       .eq-op { justify-self: center; line-height: 1; }
       .minor { grid-template-columns: 1fr; }
-      .rows li { grid-template-columns: 1fr; gap: 4px; }
       .uni { grid-template-columns: 44px minmax(0, 1fr); }
       .cap { width: 44px; height: 44px; }
       .big { grid-column: 2; text-align: left; }
-      .courses { grid-template-columns: 1fr; padding-left: 0; }
+      .threads { grid-template-columns: 1fr; }
       .xp .pt { display: none; }
       .file dl > div { grid-template-columns: 1fr; gap: 2px; }
       .xp button { grid-template-columns: 38px minmax(0, 1fr) 20px; gap: 14px; }
@@ -1000,11 +1030,11 @@
       <div class="wrap page-body">
         <div class="head rv">
           <div>
-            <p class="label">03 · Education</p>
-            <h2>Education</h2>
+            <p class="label">03 · Education &amp; Skills</p>
+            <h2>Education &amp; Skills</h2>
           </div>
         </div>
-        <div class="uni rv">
+        <div class="uni glass rv">
           <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
           <div>
             <p class="label"><span class="yr">2022 – 2026</span> · Ottawa</p>
@@ -1013,27 +1043,36 @@
           </div>
           <div class="big"><b>Double degree</b><span class="label">Business Technology Mgmt · Finance</span></div>
         </div>
-        <div class="courses rv">
-          <div><span class="pt">Systems</span><p>Systems Analysis, Development &amp; Performance</p><p>Management Information Systems</p><p>Business Communications Networks</p><p>Digital Enterprise Systems &amp; Strategies</p><p>Operations Management</p></div>
-          <div><span class="pt">Data</span><p>Business Data Mining</p><p>Statistics for Management</p><p>Applications of Statistical Methods in Business</p></div>
-          <div><span class="pt">Finance</span><p>Corporate Finance</p><p>Equity Valuation</p><p>Fintech</p><p>Alternative Investments &amp; Risk Management</p></div>
+        <div class="threads rv">
+          <article class="thread glass">
+            <span class="pt">Systems</span>
+            <p class="label">Coursework</p>
+            <ul class="cl"><li>Systems Analysis, Development &amp; Performance</li><li>Management Information Systems</li><li>Business Communications Networks</li><li>Digital Enterprise Systems &amp; Strategies</li><li>Operations Management</li></ul>
+            <p class="label">Skills</p>
+            <ul class="sk"><li>IFS Cloud ERP</li><li>Functional &amp; technical consulting</li><li>APIs</li><li>DevOps</li><li>iOS builds</li><li>Full-stack apps</li><li>Databases</li></ul>
+          </article>
+          <article class="thread glass">
+            <span class="pt">Data</span>
+            <p class="label">Coursework</p>
+            <ul class="cl"><li>Business Data Mining</li><li>Statistics for Management</li><li>Applications of Statistical Methods in Business</li></ul>
+            <p class="label">Skills</p>
+            <ul class="sk"><li>SQL</li><li>Python</li><li>R</li><li>Power BI</li><li>Machine learning</li><li>Forecasting</li><li>Data mining</li><li>Statistics</li></ul>
+          </article>
+          <article class="thread glass">
+            <span class="pt">Finance</span>
+            <p class="label">Coursework</p>
+            <ul class="cl"><li>Corporate Finance</li><li>Equity Valuation</li><li>Fintech</li><li>Alternative Investments &amp; Risk Management</li></ul>
+            <p class="label">Skills</p>
+            <ul class="sk"><li>Financial analysis</li><li>Reconciliation</li><li>Internal controls</li><li>Vouchers &amp; settlements</li><li>Tax reporting</li></ul>
+          </article>
         </div>
-
-        <div class="head sub rv" id="skills">
-          <div>
-            <p class="label">04 · Skills</p>
-            <h2>Skills</h2>
-          </div>
+        <div class="cert rv">
+          <span class="label">Certified</span>
+          <ul class="sk"><li>IFS Cloud</li><li>Python</li><li>Power BI</li><li>Excel</li><li>Financial Statement Analysis</li></ul>
         </div>
-        <ul class="rows rv">
-          <li><span class="pt">Systems</span><span class="items">IFS Cloud ERP · Functional &amp; technical consulting · APIs · DevOps · iOS builds · Full-stack apps · Databases</span></li>
-          <li><span class="pt">Data</span><span class="items">SQL · Python · R · Power BI · Machine learning · Forecasting · Data mining · Statistics</span></li>
-          <li><span class="pt">Finance</span><span class="items">Financial analysis · Reconciliation · Internal controls · Vouchers &amp; settlements · Tax reporting</span></li>
-          <li><span class="label">Certified</span><span class="items">IFS Cloud · Python · Power BI · Excel · Financial Statement Analysis</span></li>
-        </ul>
       </div>
       <div class="wrap">
-        <div class="page-foot label"><span>03 · Education · 04 · Skills</span><span>04 / 06</span></div>
+        <div class="page-foot label"><span>03 · Education &amp; Skills</span><span>04 / 06</span></div>
       </div>
     </section>
 

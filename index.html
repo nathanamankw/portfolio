@@ -607,55 +607,27 @@
     .xp .where { padding: 0 4px 10px calc(44px + 22px); font-size: 13px; color: var(--faint); }
 
 
-    /* Education & Skills: degree banner + three thread cards */
-    #education .page-body { padding-top: clamp(14px, 2.6vh, 30px); padding-bottom: clamp(14px, 2.4vh, 28px); }
-    #education .page-body { justify-content: center; }
-    #education .head { margin-bottom: clamp(14px, 2.8vh, 30px); }
-    .uni { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: clamp(14px, 2vh, 20px) clamp(18px, 2vw, 26px); border-radius: 18px; }
-    .cap { width: 50px; height: 50px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: rgba(var(--blue), 1); background: var(--panel); }
+    /* Education & Skills: one compact university row (majors lead), then skill rows */
+    #education .page-body { justify-content: center; padding-top: clamp(14px, 2.6vh, 30px); padding-bottom: clamp(14px, 2.4vh, 28px); }
+    #education .head { margin-bottom: clamp(14px, 2.6vh, 28px); }
+    .edu { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: clamp(18px, 2.4vw, 34px); align-items: start; padding: clamp(18px, 3vh, 30px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .cap { width: 54px; height: 54px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: rgba(var(--blue), 1); background: var(--panel); }
     .cap svg { width: 24px; height: 24px; }
-    .uni .yr { color: rgba(var(--blue), 1); }
-    .uni h3 { font-size: 18px; font-weight: 500; margin-top: 4px; }
-    .uni .deg { color: var(--sub); font-size: 14px; }
-    .big { text-align: right; }
-    .big b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; }
-    .big .label { font-size: 10.5px; }
-    .threads { margin-top: clamp(14px, 2.8vh, 26px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
-    .thread {
-      position: relative; overflow: hidden; display: flex; flex-direction: column; border-radius: 18px;
-      padding: clamp(16px, 2.8vh, 28px) clamp(16px, 1.8vw, 26px);
-      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .thread::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--blue), 0.8), transparent); opacity: 0.6; transition: opacity 0.3s ease; }
-    .thread:hover { transform: translateY(-3px); border-color: rgba(var(--blue), 0.35); box-shadow: 0 24px 50px -30px rgba(var(--blue), 0.5); }
-    .thread:hover::before { opacity: 1; }
-    .thread .pt { align-self: flex-start; }
-    .thread .label { margin-top: clamp(12px, 2.2vh, 20px); font-size: 10px; }
-    .cl { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: clamp(3px, 0.6vh, 6px); }
-    .cl li { font-size: clamp(13px, 1.6vh, 14.5px); line-height: 1.4; color: var(--ink); opacity: 0.86; }
-    .sk { list-style: none; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .sk li { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--sub); background: var(--chip); transition: color 0.2s ease, border-color 0.2s ease; }
-    .thread:hover .sk li { border-color: rgba(var(--blue), 0.3); }
-    .sk li:hover { color: var(--ink); }
-    .thread .sk { margin-top: 8px; }
-    .thread > .label:nth-of-type(2) { margin-top: auto; padding-top: clamp(12px, 1.8vh, 16px); }
-    .cert { margin-top: clamp(14px, 2.8vh, 26px); display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .cert .sk { margin-top: 0; }
-    .cert .sk li { border-color: rgba(var(--blue), 0.3); color: var(--ink); }
-    @media (max-height: 820px) and (min-width: 961px) {
-      #education .head h2 { font-size: 34px; margin-top: 4px; }
-      #education .uni { padding: 10px 18px; }
-      #education .cap { width: 42px; height: 42px; }
-      #education .uni h3 { font-size: 16px; }
-      #education .uni .deg { font-size: 13px; }
-      #education .big b { font-size: 26px; }
-      #education .thread { padding: 12px 16px; }
-      #education .thread .label { margin-top: 8px; }
-      #education .thread > .label:nth-of-type(2) { margin-top: auto; padding-top: 8px; }
-      #education .cl li { font-size: 12.5px; }
-      #education .sk li { font-size: 10px; padding: 2px 8px; }
-      #education .sk { gap: 5px; margin-top: 6px; }
-    }
+    .edu-main .label { font-size: 10.5px; display: flex; gap: 14px; }
+    .edu .yr { color: rgba(var(--blue), 1); }
+    .edu h3 { margin-top: 8px; font-size: clamp(19px, 1.6vw, 23px); font-weight: 500; letter-spacing: -0.01em; }
+    .edu .deg { margin-top: 4px; color: var(--sub); font-size: 15px; }
+    .edu-courses { grid-column: 2 / -1; list-style: none; margin-top: clamp(-6px, -0.6vh, 0px); display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .edu-courses li { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+    .majors { text-align: right; padding-top: 2px; }
+    .majors b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.12; }
+    .majors .label { display: block; margin-top: 10px; font-size: 10.5px; }
+    .skills { margin-top: clamp(20px, 3.4vh, 36px); }
+    .sk-rows { list-style: none; margin-top: 12px; }
+    .sk-rows > li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; align-items: center; justify-items: start; padding: clamp(8px, 1.3vh, 12px) 0; border-bottom: 1px solid var(--line); }
+    .sk-rows > li:first-child { border-top: 1px solid var(--line); }
+    .sk-rows ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .sk-rows ul li { font-family: var(--mono); font-size: 12px; color: var(--sub); }
 
     /* Contact */
     .contact { text-align: center; align-items: center; }
@@ -686,10 +658,11 @@
       .eq { grid-template-columns: 1fr; gap: 6px; }
       .eq-op { justify-self: center; line-height: 1; }
       .minor { grid-template-columns: 1fr; }
-      .uni { grid-template-columns: 44px minmax(0, 1fr); }
       .cap { width: 44px; height: 44px; }
-      .big { grid-column: 2; text-align: left; }
-      .threads { grid-template-columns: 1fr; }
+      .edu { grid-template-columns: 44px minmax(0, 1fr); }
+      .majors { grid-column: 2; text-align: left; }
+      .edu-courses { margin-top: 0; }
+      .sk-rows > li { grid-template-columns: 1fr; gap: 6px; }
       .xp .pt { display: none; }
       .file dl > div { grid-template-columns: 1fr; gap: 2px; }
       .xp button { grid-template-columns: 38px minmax(0, 1fr) 20px; gap: 14px; }
@@ -1031,44 +1004,31 @@
         <div class="head rv">
           <div>
             <p class="label">03 · Education &amp; Skills</p>
-            <h2>Education &amp; Skills</h2>
+            <h2>Education</h2>
           </div>
         </div>
-        <div class="uni glass rv">
+        <div class="edu rv">
           <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
-          <div>
-            <p class="label"><span class="yr">2022 – 2026</span> · Ottawa</p>
+          <div class="edu-main">
+            <p class="label"><span class="yr">2022 – 2026</span>Ottawa, Canada</p>
             <h3>University of Ottawa</h3>
-            <p class="deg">Honours BCom, Telfer School of Management</p>
+            <p class="deg">Honours BCom · Telfer School of Management</p>
           </div>
-          <div class="big"><b>Double degree</b><span class="label">Business Technology Mgmt · Finance</span></div>
+          <div class="majors">
+            <b>Business Technology Management<br>&amp; Finance</b>
+            <span class="label">Double major · Honours BCom</span>
+          </div>
+          <ul class="edu-courses"><li>Systems Analysis, Development &amp; Performance</li><li>Management Information Systems</li><li>Business Communications Networks</li><li>Digital Enterprise Systems &amp; Strategies</li><li>Operations Management</li><li>Business Data Mining</li><li>Statistics for Management</li><li>Applications of Statistical Methods in Business</li><li>Corporate Finance</li><li>Equity Valuation</li><li>Fintech</li><li>Alternative Investments &amp; Risk Management</li></ul>
         </div>
-        <div class="threads rv">
-          <article class="thread glass">
-            <span class="pt">Systems</span>
-            <p class="label">Coursework</p>
-            <ul class="cl"><li>Systems Analysis, Development &amp; Performance</li><li>Management Information Systems</li><li>Business Communications Networks</li><li>Digital Enterprise Systems &amp; Strategies</li><li>Operations Management</li></ul>
-            <p class="label">Skills</p>
-            <ul class="sk"><li>IFS Cloud ERP</li><li>Functional &amp; technical consulting</li><li>APIs</li><li>DevOps</li><li>iOS builds</li><li>Full-stack apps</li><li>Databases</li></ul>
-          </article>
-          <article class="thread glass">
-            <span class="pt">Data</span>
-            <p class="label">Coursework</p>
-            <ul class="cl"><li>Business Data Mining</li><li>Statistics for Management</li><li>Applications of Statistical Methods in Business</li></ul>
-            <p class="label">Skills</p>
-            <ul class="sk"><li>SQL</li><li>Python</li><li>R</li><li>Power BI</li><li>Machine learning</li><li>Forecasting</li><li>Data mining</li><li>Statistics</li></ul>
-          </article>
-          <article class="thread glass">
-            <span class="pt">Finance</span>
-            <p class="label">Coursework</p>
-            <ul class="cl"><li>Corporate Finance</li><li>Equity Valuation</li><li>Fintech</li><li>Alternative Investments &amp; Risk Management</li></ul>
-            <p class="label">Skills</p>
-            <ul class="sk"><li>Financial analysis</li><li>Reconciliation</li><li>Internal controls</li><li>Vouchers &amp; settlements</li><li>Tax reporting</li></ul>
-          </article>
-        </div>
-        <div class="cert rv">
-          <span class="label">Certified</span>
-          <ul class="sk"><li>IFS Cloud</li><li>Python</li><li>Power BI</li><li>Excel</li><li>Financial Statement Analysis</li></ul>
+
+        <div class="skills rv">
+          <p class="label">04 · Skills</p>
+          <ul class="sk-rows">
+          <li><span class="pt">Systems</span><ul><li>IFS Cloud ERP</li><li>Functional &amp; technical consulting</li><li>APIs</li><li>DevOps</li><li>iOS builds</li><li>Full-stack apps</li><li>Databases</li></ul></li>
+          <li><span class="pt">Data</span><ul><li>SQL</li><li>Python</li><li>R</li><li>Power BI</li><li>Machine learning</li><li>Forecasting</li><li>Data mining</li><li>Statistics</li></ul></li>
+          <li><span class="pt">Finance</span><ul><li>Financial analysis</li><li>Reconciliation</li><li>Internal controls</li><li>Vouchers &amp; settlements</li><li>Tax reporting</li></ul></li>
+          <li><span class="label">Certified</span><ul><li>IFS Cloud</li><li>Python</li><li>Power BI</li><li>Excel</li><li>Financial Statement Analysis</li></ul></li>
+          </ul>
         </div>
       </div>
       <div class="wrap">

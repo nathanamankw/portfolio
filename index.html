@@ -628,6 +628,10 @@
     .sk-rows > li:first-child { border-top: 1px solid var(--line); }
     .sk-rows ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; }
     .sk-rows ul li { font-family: var(--mono); font-size: 12px; color: var(--sub); }
+    /* a quiet dot between listed courses and skills */
+    .sk-rows ul, .edu-courses { column-gap: 24px; overflow: hidden; }
+    .sk-rows ul li, .edu-courses li { position: relative; }
+    .sk-rows ul li::before, .edu-courses li::before { content: "·"; position: absolute; left: -15px; color: var(--faint); }
 
     /* Contact */
     .contact { text-align: center; align-items: center; }
@@ -1012,7 +1016,6 @@
           <div class="edu-main">
             <p class="label"><span class="yr">2022 – 2026</span>Ottawa, Canada</p>
             <h3>University of Ottawa</h3>
-            <p class="deg">Honours BCom · Telfer School of Management</p>
           </div>
           <div class="majors">
             <b>Business Technology Management<br>&amp; Finance</b>
@@ -1027,7 +1030,6 @@
           <li><span class="pt">Systems</span><ul><li>IFS Cloud ERP</li><li>Functional &amp; technical consulting</li><li>APIs</li><li>DevOps</li><li>iOS builds</li><li>Full-stack apps</li><li>Databases</li></ul></li>
           <li><span class="pt">Data</span><ul><li>SQL</li><li>Python</li><li>R</li><li>Power BI</li><li>Machine learning</li><li>Forecasting</li><li>Data mining</li><li>Statistics</li></ul></li>
           <li><span class="pt">Finance</span><ul><li>Financial analysis</li><li>Reconciliation</li><li>Internal controls</li><li>Vouchers &amp; settlements</li><li>Tax reporting</li></ul></li>
-          <li><span class="label">Certified</span><ul><li>IFS Cloud</li><li>Python</li><li>Power BI</li><li>Excel</li><li>Financial Statement Analysis</li></ul></li>
           </ul>
         </div>
       </div>
